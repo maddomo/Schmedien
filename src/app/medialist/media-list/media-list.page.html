@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+  <ion-toolbar *ngIf="!showSearchbar">
+    <ion-title>Meine Listen</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showSearchbarClick()">
+        <ion-icon slot="icon-only" name="search"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar *ngIf="showSearchbar">
+    <ion-searchbar 
+      [(ngModel)]="searchText"
+      placeholder="Suche nach deinen Listen"
+      showCancelButton="always"
+      (ionCancel)="closeSearchbarClick()"
+      showClearButton="always"
+    >
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+
+
+  <ion-content [fullscreen]="true">
+    @if(isEmpty){
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Du hast noch keine Leistungen eingetragen </ion-card-title>
+        </ion-card-header>
+      
+        <ion-card-content>
+          
+        </ion-card-content>
+        <ion-button color="primary" (click)="addList()" >Eintrag hinzufügen</ion-button>
+      </ion-card>
+    }
+    @else{
+      @if(filteredLists.length === 0){
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Keine passenden Einträge gefunden</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      }
+      @else{
+        <ion-list>
+          @for (list of filteredLists; track list.id){
+            <ion-item-sliding #item>
+              <ion-item button (click)="goToDetails()">
+                <ion-label class="item-label">
+                  <div class="item-row">
+                    <span>{{ list.name }}</span>
+                    <span class="value">{{ list.value }}</span>
+                  </div>
+                </ion-label>
+                
+              </ion-item>
+              <ion-item-options>
+                <ion-item-option (click)="deleteList(list.id, item)" color="danger"><ion-icon name="trash"></ion-icon></ion-item-option>
+              </ion-item-options>
+            </ion-item-sliding>
+          }
+        </ion-list>
+    }
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="custom-fab">
+    <ion-fab-button>
+      <ion-icon name="add" button (click)="addList()"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

@@ -10,4 +10,8 @@ export const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+  {
+    path: 'media-list',
+    loadComponent: () => import('./medialist/media-list/media-list.page').then( m => m.MediaListPage)
+  },
 ];
