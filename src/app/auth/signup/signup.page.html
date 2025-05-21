@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true">
+  <ion-grid class="center-content">
+    <ion-row>
+      <ion-input
+        placeholder="maxmuster"
+        label="Username"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        placeholder="Max"
+        label="Vorname"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        placeholder="Muster"
+        label="Nachname"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        placeholder="maxmuster@gmail.com"
+        label="Email"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        placeholder="********"
+        type="password"
+        label="Passwort"
+        label-placement="stacked"
+        fill="outline"
+        ><ion-input-password-toggle slot="end"></ion-input-password-toggle
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        placeholder="********"
+        type="password"
+        label="Passwort bestätigen"
+        label-placement="stacked"
+        fill="outline"
+        ><ion-input-password-toggle slot="end"></ion-input-password-toggle
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-button> Registrieren </ion-button>
+    </ion-row>
+    <ion-row>
+      <ion-button (click)="navToSignin()">
+        Du hast schon einen Account?
+      </ion-button>
+    </ion-row>
+  </ion-grid>
+</ion-content>

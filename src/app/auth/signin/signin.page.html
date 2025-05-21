@@ -1,0 +1,32 @@
+<ion-content [fullscreen]="true">
+  <ion-grid class="center-content">
+    <ion-row></ion-row>
+    <ion-row>
+      <ion-input
+        placeholder="Email Adresse"
+        label="Email"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        placeholder="********"
+        type="password"
+        label="Passwort"
+        label-placement="stacked"
+        fill="outline"
+        ><ion-input-password-toggle slot="end"></ion-input-password-toggle
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-button fill="clear" size="small"> Passwort vergessen? </ion-button>
+    </ion-row>
+    <ion-row>
+      <ion-button> Einloggen </ion-button>
+    </ion-row>
+    <ion-row>
+      <ion-button (click)="navToSignup()"> Noch kein Account? </ion-button>
+    </ion-row>
+  </ion-grid>
+</ion-content>
