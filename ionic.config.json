@@ -1,0 +1,7 @@
+{
+  "name": "Schmedien",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
