@@ -1,0 +1,17 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>dashboard-list</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      @for (card of filteredCardList; track card.id) {
+      <ion-col size="6">
+        <app-media-card [card]="card"></app-media-card>
+      </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-content>

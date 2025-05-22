@@ -10,4 +10,11 @@ export const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+  {
+    path: 'dashboard-list',
+    loadComponent: () =>
+      import('./dashboard/dashboard-list/dashboard-list.page').then(
+        (m) => m.DashboardListPage
+      ),
+  },
 ];

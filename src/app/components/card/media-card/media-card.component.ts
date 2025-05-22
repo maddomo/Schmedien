@@ -36,7 +36,7 @@ export class MediaCardComponent {
     title: string;
     type: string;
     description: string;
-    tag?: string;
+    tag?: string[];
     review?: number;
   };
 }

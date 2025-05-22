@@ -13,11 +13,14 @@
       card.type
     }}</ion-card-subtitle>
     <ion-card-title class="card-list-title">{{ card.title }}</ion-card-title>
-    {{ card.description }} @if (card.tag) { @for (tag of card.tag; track tag) {
-    <p class="card-list-tag">
-      <strong>#{{ tag }}</strong>
-    </p>
-    } } @if (card.review !== undefined) {
+    <div class="card-list-description">{{ card.description }}</div>
+    @if (card.tag?.length) {
+    <div class="tag-container">
+      @for (tag of card.tag; track tag) {
+      <span class="tag">#{{ tag }}</span>
+      }
+    </div>
+    } @if (card.review !== undefined) {
     <div class="card-list-stars">
       @for (i of [0, 1, 2, 3, 4]; track i) {
       <ion-icon
