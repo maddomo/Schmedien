@@ -9,8 +9,7 @@ import {
   IonCardSubtitle,
   IonIcon,
 } from '@ionic/angular/standalone';
-import { Card } from '../card.model';
-import { Router } from '@angular/router';
+
 import { Input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 @Component({
