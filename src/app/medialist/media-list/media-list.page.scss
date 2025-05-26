@@ -1,0 +1,16 @@
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  
+  .value {
+    font-weight: bold;
+  }
+
+  .custom-fab {
+    bottom: 30px !important; 
+    right: 30px !important; 
+  }
+  
+  
