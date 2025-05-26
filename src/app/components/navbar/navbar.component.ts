@@ -22,7 +22,7 @@ export class NavbarComponent implements OnInit {
     return this.router.url.startsWith(path);
   }
 
-  navigate(path: string) {
+  navigateTo(path: string) {
     this.router.navigate([path]);
   }
 
