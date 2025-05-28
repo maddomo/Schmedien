@@ -11,6 +11,16 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'signup',
+    loadComponent: () =>
+      import('./auth/signup/signup.page').then((m) => m.SignupPage),
+  },
+  {
+    path: 'signin',
+    loadComponent: () =>
+      import('./auth/signin/signin.page').then((m) => m.SigninPage),
+  },
+  {
     path: 'dashboard-list',
     loadComponent: () =>
       import('./dashboard/dashboard-list/dashboard-list.page').then(
