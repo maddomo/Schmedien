@@ -1,0 +1,129 @@
+<ion-content [fullscreen]="true">
+  <ion-grid class="center-content">
+    <ion-row>
+      <ion-input
+        required
+        [(ngModel)]="username"
+        placeholder="maxmuster"
+        label="Username *"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+      @if (errors.get('usernameEmpty')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('usernameEmpty') }}
+        </p>
+      </ion-text>
+      }
+    </ion-row>
+    <ion-row>
+      <ion-input
+        [(ngModel)]="firstname"
+        placeholder="Max"
+        label="Vorname"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        [(ngModel)]="lastname"
+        placeholder="Muster"
+        label="Nachname"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        required
+        [(ngModel)]="email"
+        placeholder="maxmuster@gmail.com"
+        label="Email *"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+      @if (errors.get('emailEmpty')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('emailEmpty') }}
+        </p>
+      </ion-text>
+      } @else if (errors.get('emailInvalid')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('emailInvalid') }}
+        </p>
+      </ion-text>
+      }
+    </ion-row>
+    <ion-row>
+      <ion-input
+        required
+        [(ngModel)]="password"
+        placeholder="********"
+        type="password"
+        label="Passwort *"
+        label-placement="stacked"
+        fill="outline"
+        ><ion-input-password-toggle slot="end"></ion-input-password-toggle
+      ></ion-input>
+      @if (errors.get('passwordEmpty')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('passwordEmpty') }}
+        </p>
+      </ion-text>
+      } @else if (errors.get('passwordTooShort')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('passwordTooShort') }}
+        </p>
+      </ion-text>
+      }
+    </ion-row>
+    <ion-row>
+      <ion-input
+        required
+        [(ngModel)]="passwordConfirm"
+        placeholder="********"
+        type="password"
+        label="Passwort bestätigen *"
+        label-placement="stacked"
+        fill="outline"
+        (keyup.enter)="signUp()"
+        ><ion-input-password-toggle slot="end"></ion-input-password-toggle
+      ></ion-input>
+      @if (errors.get('passwordNotMatching')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('passwordNotMatching') }}
+        </p>
+      </ion-text>
+      }
+    </ion-row>
+    <ion-row>
+      <ion-button (click)="signUp()"> Registrieren </ion-button>
+    </ion-row>
+    <ion-row>
+      <ion-button (click)="navToSignin()">
+        Du hast schon einen Account?
+      </ion-button>
+    </ion-row>
+    <ion-row
+      ><ion-text class="ion-padding" style="opacity: 40%">
+        *Pflichtfeld
+      </ion-text></ion-row
+    >
+    <ion-row>
+      @if (errors.get('unexpected')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('unexpected') }}
+        </p>
+      </ion-text>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-content>

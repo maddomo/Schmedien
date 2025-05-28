@@ -1,0 +1,33 @@
+.footer-shadow {
+  box-shadow: 0 -2px 8px rgba(100, 100, 100, 0.2);
+  z-index: 10;
+}
+
+ion-buttons {
+  height: 100%;
+  display: flex;
+}
+
+ion-buttons ion-button {
+  height: 100%;
+  flex: 1;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --border-radius: 0;
+  justify-content: center;
+}
+
+ion-button {
+  --ripple-color: transparent;
+}
+
+ion-button ion-icon {
+  font-size: 24px;
+  margin: 0;
+}
+
+ion-button:active ion-icon,
+ion-button:focus ion-icon {
+  transform: scale(0.9);
+  color: var(--ion-color-primary);
+}

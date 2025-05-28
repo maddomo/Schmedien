@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    @if (!filterSearchVisible){
+    <ion-text>
+      <div class="header-text">Choose your favourite Genre</div>
+    </ion-text>
+    }
+
+    <ion-button slot="end" (click)="toggleSearchbar()" class="search-button">
+      <ion-icon name="search"></ion-icon>
+    </ion-button>
+    @if (filterSearchVisible) {
+    <ion-searchbar
+      #filterSearchBar
+      (ionInput)="doFilterSearch($event)"
+      (ionClear)="resetFilterSearch()"
+      showCancelButton="always"
+      placeholder="Modul suchen"
+    >
+    </ion-searchbar>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="tags-scroll-wrapper">
+    <div class="tag-content">
+      @for (tag of filteredTagsList; track tag){
+      <button
+        class="tag"
+        [ngClass]="{ selected: tagsSelectionList.includes(tag) }"
+        (click)="selection(tag)"
+      >
+        {{ tag }}
+      </button>
+      }
+    </div>
+  </div>
+  <div class="type-content">
+    <h3>Tags filtern nach Medien</h3>
+    <div class="type-btn-row">
+      <button
+        class="type-btn"
+        [ngClass]="{'selected': selectedTypes.has(1)}"
+        (click)="tagFilterByType(1)"
+      >
+        Book
+      </button>
+      <button
+        class="type-btn"
+        [ngClass]="{'selected': selectedTypes.has(2)}"
+        (click)="tagFilterByType(2)"
+      >
+        Series/Films
+      </button>
+    </div>
+  </div>
+
+  <button class="btn-save" (click)="dismissWithModule()">Speichern</button>
+</ion-content>

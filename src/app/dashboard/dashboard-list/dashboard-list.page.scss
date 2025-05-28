@@ -1,0 +1,72 @@
+.head {
+  width: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.emptyFilteredList {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.emptyFilteredList h2 {
+  font-size: 1.2rem;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.emptyFilteredList button {
+  background-color: #9838ff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.emptyFilteredList button:hover {
+  background-color: #6e31e0;
+}
+
+.filter-button {
+  --background: #eeeeee;
+  --color: #444;
+  --border-radius: 16px;
+
+  width: 100px;
+  font-weight: 500;
+  text-transform: none;
+  font-size: 0.8rem;
+}
+
+.upper-content {
+  margin-top: 30px;
+  margin-left: 20px;
+  display: flex;
+  gap: 12px;
+  flex-direction: row;
+  -webkit-line-clamp: 1; /* Anzahl der sichtbaren Zeilen */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tag {
+  background: #6e31e0;
+  color: white;
+  border-radius: 16px;
+  padding: 8px 12px; // vertikal und horizontal
+  font-weight: 500;
+  font-size: 1rem;
+  display: inline-flex; // kompakter als `flex`
+  align-items: center;
+  border: 1px solid transparent; // schöner
+  line-height: 1; // verhindert unnötige Höhe
+  height: auto;
+  max-height: 36px;
+  margin-top: 4px;
+}
