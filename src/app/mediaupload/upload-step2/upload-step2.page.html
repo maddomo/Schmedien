@@ -8,36 +8,47 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-<form [formGroup]="form">
-  <p class="section-title">REZENSION</p>
+  <form [formGroup]="form">
+    <p class="section-title">REZENSION</p>
 
-  <ion-card class="form-card">
-    <ion-item>
-      <ion-label position="stacked">Rezension</ion-label>
-      <ion-textarea formControlName="rating" class="ratingTextarea"></ion-textarea>
-    </ion-item>
-  </ion-card>
+    <ion-card class="form-card">
+      <ion-item>
+        <ion-label position="stacked">Rezension</ion-label>
+        <ion-textarea
+          formControlName="rating"
+          class="ratingTextarea"
+        ></ion-textarea>
+      </ion-item>
+    </ion-card>
 
-  <!-- Sterne-Eingabe (1–5) -->
-   <ion-card class="form-card">
-    <ion-item>
-      <div class="star-rating">
-        <ion-button fill="clear" size="small" *ngFor="let star of stars; let i = index" (click)="setRating(i + 1)">
-          <ion-icon [name]="i < rating ? 'star' : 'star-outline'"></ion-icon>
-        </ion-button>
-      </div>
-    </ion-item>
-  </ion-card>
+    <!-- Sterne-Eingabe (1–5) -->
+    <ion-card class="form-card">
+      <ion-item>
+        <div class="star-rating">
+          <ion-button
+            fill="clear"
+            size="small"
+            *ngFor="let star of stars; let i = index"
+            (click)="setRating(i + 1)"
+          >
+            <ion-icon [name]="i < rating ? 'star' : 'star-outline'"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-item>
+    </ion-card>
 
-  <p class="section-title">BESCHREIBUNG</p>
+    <p class="section-title">BESCHREIBUNG</p>
 
-  <ion-card class="form-card">
-    <ion-item>
-      <ion-label position="stacked">Beschreibung</ion-label>
-      <ion-textarea autoGrow="true" formControlName="description"></ion-textarea>
-    </ion-item>
-  </ion-card>
+    <ion-card class="form-card">
+      <ion-item>
+        <ion-label position="stacked">Beschreibung</ion-label>
+        <ion-textarea
+          autoGrow="true"
+          formControlName="description"
+        ></ion-textarea>
+      </ion-item>
+    </ion-card>
 
-  <ion-button expand="block" (click)="submit()">POSTEN</ion-button>
+    <ion-button expand="block" (click)="submit()">POSTEN</ion-button>
   </form>
 </ion-content>

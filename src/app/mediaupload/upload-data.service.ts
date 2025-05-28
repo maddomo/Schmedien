@@ -1,26 +1,22 @@
 import { Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UploadDataService {
-
-
   private formData: any = {};
 
-  constructor() { }
+  constructor() {}
 
-  setData(step: string, data:any){
+  setData(step: string, data: any) {
     this.formData[step] = data;
   }
 
-  getAllData(){
+  getAllData() {
     return this.formData;
   }
 
-  reset(){
+  reset() {
     this.formData = {};
   }
-
-
 }

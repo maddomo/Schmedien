@@ -8,52 +8,89 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  
-<form [formGroup]="form">
-  <div class="image-upload-box" (click)="triggerImageInput()">
-  <img *ngIf="imagePreview" [src]="imagePreview" class="image-preview" />
-  <div *ngIf="!imagePreview" class="plus-sign">+</div>
-  <p class="upload-label">BILD HINZUFÜGEN</p>
-</div>
+  <form [formGroup]="form">
+    <div class="image-upload-box" (click)="triggerImageInput()">
+      <img *ngIf="imagePreview" [src]="imagePreview" class="image-preview" />
+      <div *ngIf="!imagePreview" class="plus-sign">+</div>
+      <p class="upload-label">BILD HINZUFÜGEN</p>
+    </div>
 
-<!-- Unsichtbarer File Input -->
-<input type="file" accept="image/*" #imageInput hidden (change)="onFileSelected($event)" />
+    <!-- Unsichtbarer File Input -->
+    <input
+      type="file"
+      accept="image/*"
+      #imageInput
+      hidden
+      (change)="onFileSelected($event)"
+    />
 
-  <ion-card>
-    <ion-item  button (click)="openTypeSelect()">
-      <ion-label>Typ</ion-label>
-      <ion-select #typeSelect formControlName="type"  slot="end" interface="popover">
-        <ion-select-option value="Film">Film</ion-select-option>
-        <ion-select-option value="Serie">Serie</ion-select-option>
-        <ion-select-option value="Buch">Buch</ion-select-option>
-      </ion-select>
-    </ion-item>
+    <ion-card>
+      <ion-item button (click)="openTypeSelect()">
+        <ion-label>Typ</ion-label>
+        <ion-select
+          #typeSelect
+          formControlName="type"
+          slot="end"
+          interface="popover"
+        >
+          <ion-select-option value="Film">Film</ion-select-option>
+          <ion-select-option value="Serie">Serie</ion-select-option>
+          <ion-select-option value="Buch">Buch</ion-select-option>
+        </ion-select>
+      </ion-item>
 
-    <ion-item (click)="focusInput(titleInput)">
-      <ion-label>Titel</ion-label> 
-      <ion-input #titleInput formControlName="title" type="text"  slot="end" class="align-right"></ion-input>
-      <ion-button fill="clear" slot="end" (click)="onSearchTitle()" size="small">
-        <ion-icon name="search-outline"></ion-icon>
-      </ion-button>
-    </ion-item>
+      <ion-item (click)="focusInput(titleInput)">
+        <ion-label>Titel</ion-label>
+        <ion-input
+          #titleInput
+          formControlName="title"
+          type="text"
+          slot="end"
+          class="align-right"
+        ></ion-input>
+        <ion-button
+          fill="clear"
+          slot="end"
+          (click)="onSearchTitle()"
+          size="small"
+        >
+          <ion-icon name="search-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
 
-    <ion-item (click)="focusInput(authorInput)">
-      <ion-label>Autor</ion-label>
-      <ion-input #authorInput formControlName="author" type="text" slot="end" class="align-right"></ion-input>
-    </ion-item>
+      <ion-item (click)="focusInput(authorInput)">
+        <ion-label>Autor</ion-label>
+        <ion-input
+          #authorInput
+          formControlName="author"
+          type="text"
+          slot="end"
+          class="align-right"
+        ></ion-input>
+      </ion-item>
 
-    <ion-item (click)="focusInput(yearInput)">
-      <ion-label>Erscheinungsjahr</ion-label>
-      <ion-input #yearInput formControlName="year" type="number" slot="end" class="align-right"></ion-input>
-    </ion-item>
+      <ion-item (click)="focusInput(yearInput)">
+        <ion-label>Erscheinungsjahr</ion-label>
+        <ion-input
+          #yearInput
+          formControlName="year"
+          type="number"
+          slot="end"
+          class="align-right"
+        ></ion-input>
+      </ion-item>
 
-    <ion-item (click)="focusInput(tagInput)" >
-      <ion-label>Tags</ion-label>
-      <ion-input #tagInput formControlName="tags" slot="end" class="align-right"></ion-input>
-    </ion-item>
-  </ion-card>
+      <ion-item (click)="focusInput(tagInput)">
+        <ion-label>Tags</ion-label>
+        <ion-input
+          #tagInput
+          formControlName="tags"
+          slot="end"
+          class="align-right"
+        ></ion-input>
+      </ion-item>
+    </ion-card>
 
-  <ion-button expand="block" (click)="nextStep()">WEITER</ion-button>
+    <ion-button expand="block" (click)="nextStep()">WEITER</ion-button>
   </form>
 </ion-content>
-
