@@ -10,13 +10,6 @@
   width: 100%;
 }
 
-.profile-picture {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  margin: 0 auto;
-}
-
 .profile-picture img {
   width: 120px;
   height: 120px;
@@ -25,7 +18,7 @@
   border: 3px solid #ccc;
 }
 
-.profile-picture ion-icon {
+.profile-edit-icon {
   position: absolute;
   bottom: 0;
   right: 0;

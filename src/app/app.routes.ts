@@ -43,6 +43,16 @@ export const routes: Routes = [
   },
   {
     path: 'profile-overview',
-    loadComponent: () => import('./profile/profile-overview/profile-overview.page').then( m => m.ProfileOverviewPage)
+    loadComponent: () =>
+      import('./profile/profile-overview/profile-overview.page').then(
+        (m) => m.ProfileOverviewPage
+      ),
+  },
+  {
+    path: 'usersettings',
+    loadComponent: () =>
+      import('./profile/usersettings/usersettings.page').then(
+        (m) => m.UsersettingsPage
+      ),
   },
 ];
