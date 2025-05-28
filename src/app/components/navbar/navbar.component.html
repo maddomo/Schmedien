@@ -1,33 +1,61 @@
 <ion-footer class="footer-shadow">
   <ion-toolbar color="background">
-
-    <ion-buttons style="display:flex; flex: 1; justify-content: space-between">
-
+    <ion-buttons style="display: flex; flex: 1; justify-content: space-between">
       <!--Dashboard-->
-      <ion-button expand="block" style="flex: 1; justify-content: center;" (click)="navigateTo('home')">
-        <ion-icon [name]="isActive('/home') ? 'home' : 'home-outline'"></ion-icon>
+      <ion-button
+        expand="block"
+        style="flex: 1; justify-content: center"
+        (click)="navigateTo('dashboard-list')"
+      >
+        <ion-icon
+          [name]="isActive('/dashboard-list') ? 'home' : 'home-outline'"
+        ></ion-icon>
       </ion-button>
 
       <!--Lists-->
-      <ion-button class="custom-hover" expand="block" style="flex: 1; justify-content: center;" (click)="navigateTo('media-list')">
-        <ion-icon [name]="isActive('/medialist') ? 'list' : 'list-outline'"></ion-icon>
+      <ion-button
+        class="custom-hover"
+        expand="block"
+        style="flex: 1; justify-content: center"
+        (click)="navigateTo('media-list')"
+      >
+        <ion-icon
+          [name]="isActive('/medialist') ? 'list' : 'list-outline'"
+        ></ion-icon>
       </ion-button>
 
       <!--Add-->
-      <ion-button expand="block" style="flex: 1; justify-content: center;" (click)="navigateTo('upload-step1')">
-        <ion-icon [name]="isActive('/add') ? 'add-circle' : 'add-circle-outline'"></ion-icon>
+      <ion-button
+        expand="block"
+        style="flex: 1; justify-content: center"
+        (click)="navigateTo('upload-step1')"
+      >
+        <ion-icon
+          [name]="isActive('/add') ? 'add-circle' : 'add-circle-outline'"
+        ></ion-icon>
       </ion-button>
 
       <!--Trade-->
-      <ion-button expand="block" style="flex: 1; justify-content: center;" (click)="navigateTo('home')">
-        <ion-icon [name]="isActive('/trade') ? 'people' : 'people-outline'"></ion-icon>
+      <ion-button
+        expand="block"
+        style="flex: 1; justify-content: center"
+        (click)="navigateTo('home')"
+      >
+        <ion-icon
+          [name]="isActive('/trade') ? 'people' : 'people-outline'"
+        ></ion-icon>
       </ion-button>
 
       <!--Profile-->
-      <ion-button expand="block" style="flex: 1; justify-content: center;" (click)="navigateTo('profile-overview')">
-        <ion-icon [name]="isActive('/profile') ? 'person' : 'person-outline'"></ion-icon>
+      <ion-button
+        expand="block"
+        style="flex: 1; justify-content: center"
+        (click)="navigateTo('profile-overview')"
+      >
+        <ion-icon
+          [name]="isActive('/profile') ? 'person' : 'person-outline'"
+        ></ion-icon>
       </ion-button>
-
     </ion-buttons>
   </ion-toolbar>
 </ion-footer>
