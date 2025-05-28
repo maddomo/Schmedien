@@ -1,7 +1,25 @@
 import { Component } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { search, trash, add, star, starOutline, searchOutline } from "ionicons/icons"
+import {
+  add,
+  trash,
+  share,
+  search,
+  home,
+  homeOutline,
+  person,
+  personOutline,
+  addCircle,
+  addCircleOutline,
+  people,
+  peopleOutline,
+  list,
+  listOutline,
+  star,
+  starOutline,
+  searchOutline
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-root',
@@ -10,6 +28,24 @@ import { search, trash, add, star, starOutline, searchOutline } from "ionicons/i
 })
 export class AppComponent {
   constructor() {
-    addIcons({search, trash, add, star, starOutline, searchOutline})
+    addIcons({
+      add,
+      trash,
+      share,
+      search,
+      home,
+      homeOutline,
+      person,
+      personOutline,
+      addCircle,
+      addCircleOutline,
+      people,
+      peopleOutline,
+      list,
+      listOutline,
+      star,
+      starOutline,
+      searchOutline
+    });
   }
 }
