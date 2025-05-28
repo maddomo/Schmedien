@@ -3,30 +3,64 @@
     <ion-row></ion-row>
     <ion-row>
       <ion-input
+        required
+        [(ngModel)]="email"
         placeholder="Email Adresse"
         label="Email"
         label-placement="stacked"
         fill="outline"
       ></ion-input>
+      @if (errors.get('emailEmpty')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('emailEmpty') }}
+        </p>
+      </ion-text>
+      }
     </ion-row>
     <ion-row>
       <ion-input
+        required
+        [(ngModel)]="password"
         placeholder="********"
         type="password"
         label="Passwort"
         label-placement="stacked"
         fill="outline"
-        ><ion-input-password-toggle slot="end"></ion-input-password-toggle
-      ></ion-input>
+        (keyup.enter)="signIn()"
+        ><ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+      @if (errors.get('passwordEmpty')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('passwordEmpty') }}
+        </p>
+      </ion-text>
+      }
     </ion-row>
     <ion-row>
       <ion-button fill="clear" size="small"> Passwort vergessen? </ion-button>
     </ion-row>
     <ion-row>
-      <ion-button> Einloggen </ion-button>
+      <ion-button (click)="signIn()"> Einloggen </ion-button>
     </ion-row>
     <ion-row>
       <ion-button (click)="navToSignup()"> Noch kein Account? </ion-button>
+    </ion-row>
+    <ion-row>
+      @if (errors.get('unexpected')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('unexpected') }}
+        </p>
+      </ion-text>
+      } @else if (errors.get('wrongCredentials')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('wrongCredentials') }}
+        </p>
+      </ion-text>
+      }
     </ion-row>
   </ion-grid>
 </ion-content>
