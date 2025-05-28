@@ -14,4 +14,8 @@ export const routes: Routes = [
     path: 'media-list',
     loadComponent: () => import('./medialist/media-list/media-list.page').then( m => m.MediaListPage)
   },
+  {
+    path: 'profile-overview',
+    loadComponent: () => import('./profile/profile-overview/profile-overview.page').then( m => m.ProfileOverviewPage)
+  },
 ];
