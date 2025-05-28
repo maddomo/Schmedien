@@ -12,4 +12,10 @@ export class MediaSearchService {
   searchBook(title: string): Observable<any> {
     return this.http.get(`https://www.googleapis.com/books/v1/volumes?q=intitle:${encodeURIComponent(title)}`);
   }
+
+  searchMedia(title: string, type: string): Observable<any> {
+    
+   const apiKey = '';
+    return this.http.get(`https://www.omdbapi.com/?apikey=${apiKey}&t=${encodeURIComponent(title)}&type=${type}`);
+  }
 }

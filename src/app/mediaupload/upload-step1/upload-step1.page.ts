@@ -78,7 +78,27 @@ onSearchTitle(){
   
   if(!title || !type) return;
 
-  if(type === "buch"){
+  if(type === "film" || type === "serie" ){
+    const apiType = type ==="film" ? "movie" : "series";
+    this.mediaSearch.searchMedia(title, apiType).subscribe(data => {
+      if(data && data.response !== "False"){
+        const imageUrl = data.Poster || null;
+        this.imagePreview = imageUrl;
+        this.dataService.setData("description", data.Plot);
+        this.form.patchValue({
+          title: data.Title || "",
+          author: data.Writer || '',
+          year: data.Year || '',
+          tags: data.Genre || '',
+          image: imageUrl
+        })
+      }else{
+        console.log("nichts gefunden")
+      }
+      console.log(data);
+    })
+  }
+  else if(type === "buch"){
       this.mediaSearch.searchBook(title).subscribe(response => {
         const item = response.items?.[0];
         if(item ){
