@@ -1,0 +1,72 @@
+.card-list-card {
+  height: 305px;
+}
+.card-list-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* Anzahl der sichtbaren Zeilen */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+.card-list-genre {
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* Anzahl der sichtbaren Zeilen */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.card-list-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* Anzahl der sichtbaren Zeilen */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.card-list-image {
+  object-fit: cover;
+  border-radius: 8px;
+  display: flex;
+  margin: auto;
+  width: 120px;
+  height: 120px;
+}
+
+.card-list-stars {
+  padding-top: 3px;
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.stars {
+  font-size: 24px;
+  color: gold;
+}
+
+.tag-container {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem; /* Abstand zwischen Tags */
+  margin-top: 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 1; /* Anzahl der sichtbaren Zeilen */
+}
+
+.tag {
+  background-color: #eeeeee;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

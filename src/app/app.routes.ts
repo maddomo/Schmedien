@@ -7,8 +7,22 @@ export const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'dashboard-list',
     pathMatch: 'full',
+  },
+  {
+    path: 'dashboard-list',
+    loadComponent: () =>
+      import('./dashboard/dashboard-list/dashboard-list.page').then(
+        (m) => m.DashboardListPage
+      ),
+  },
+  {
+    path: 'tags-picker',
+    loadComponent: () =>
+      import('./dashboard/filtertags/tags-picker/tags-picker.page').then(
+        (m) => m.TagsPickerPage
+      ),
   },
   {
     path: 'media-list',

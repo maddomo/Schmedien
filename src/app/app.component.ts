@@ -16,6 +16,9 @@ import {
   peopleOutline,
   list,
   listOutline,
+  star,
+  starOutline,
+  filterOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -40,6 +43,9 @@ export class AppComponent {
       peopleOutline,
       list,
       listOutline,
+      starOutline,
+      star,
+      filterOutline,
     });
   }
 }
