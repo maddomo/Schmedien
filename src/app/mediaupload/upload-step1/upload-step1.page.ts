@@ -1,16 +1,18 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, FormBuilder, FormGroup, ReactiveFormsModule  } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonLabel, IonInput, IonSelectOption, IonButton, IonSelect, IonCard, IonButtons, IonBackButton } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonLabel, IonInput, IonSelectOption, IonButton, IonSelect, IonCard, IonButtons, IonBackButton, IonIcon } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
+import { MediaSearchService } from '../media-search.service';
+import { debounceTime } from 'rxjs/operators';
 
 @Component({
   selector: 'app-upload-step1',
   templateUrl: './upload-step1.page.html',
   styleUrls: ['./upload-step1.page.scss'],
   standalone: true,
-  imports: [ IonBackButton, IonButtons, IonCard, IonButton, IonInput, IonLabel, IonItem, IonContent, IonHeader, IonTitle, IonToolbar, IonSelectOption, CommonModule, FormsModule, ReactiveFormsModule, IonSelect]
+  imports: [IonIcon,  IonBackButton, IonButtons, IonCard, IonButton, IonInput, IonLabel, IonItem, IonContent, IonHeader, IonTitle, IonToolbar, IonSelectOption, CommonModule, FormsModule, ReactiveFormsModule, IonSelect]
 })
 export class UploadStep1Page implements OnInit {
 
@@ -23,7 +25,8 @@ export class UploadStep1Page implements OnInit {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private dataService: UploadDataService
+    private dataService: UploadDataService,
+    private mediaSearch: MediaSearchService
   ) {
     this.form = this.fb.group({
       image: [""],
@@ -36,6 +39,7 @@ export class UploadStep1Page implements OnInit {
    }
 
   ngOnInit() {
+
   }
 
   nextStep() {
@@ -43,9 +47,6 @@ export class UploadStep1Page implements OnInit {
     this.router.navigate(["upload-step2"]);
   }
 
-  uploadImage(){
-    console.log("not implemented yet")
-  }
 
   openTypeSelect() {
     this.typeSelect.open();
@@ -69,6 +70,38 @@ onFileSelected(event: Event) {
     };
     reader.readAsDataURL(file);
   }
+}
+
+onSearchTitle(){
+  const title = this.form.get('title')?.value;
+  const type = this.form.get('type')?.value?.toLowerCase(); 
+  
+  if(!title || !type) return;
+
+  if(type === "buch"){
+      this.mediaSearch.searchBook(title).subscribe(response => {
+        const item = response.items?.[0];
+        if(item ){
+          const info = item.volumeInfo;
+          console.log(info);
+          const imageUrl = info.imageLinks?.thumbnail || info.imageLinks?.smallThumbnail || null; 
+          this.imagePreview = imageUrl;
+          this.dataService.setData("description", info.description || "");
+          this.form.patchValue({
+              title: info.title || '',
+              author: (info.authors && info.authors.join(', ')) || '',
+              year: info.publishedDate?.slice(0, 4) || '',
+              tags: (info.categories && info.categories.join(', ')) || '',
+              image: imageUrl
+              
+          })
+        }else {
+          console.log("Kein Buch gefunden")
+        }
+      })
+    }
+    
+   
 }
 
 }

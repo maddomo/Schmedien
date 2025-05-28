@@ -32,6 +32,9 @@
     <ion-item (click)="focusInput(titleInput)">
       <ion-label>Titel</ion-label> 
       <ion-input #titleInput formControlName="title" type="text"  slot="end" class="align-right"></ion-input>
+      <ion-button fill="clear" slot="end" (click)="onSearchTitle()" size="small">
+        <ion-icon name="search-outline"></ion-icon>
+      </ion-button>
     </ion-item>
 
     <ion-item (click)="focusInput(authorInput)">

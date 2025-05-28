@@ -33,6 +33,12 @@ export class UploadStep2Page implements OnInit {
    }
 
   ngOnInit() {
+    const storedDescription = this.dataService.getAllData()?.description;
+    if(storedDescription){
+      this.form.patchValue({
+        description: storedDescription
+      })
+    }
   }
 
   submit(){
