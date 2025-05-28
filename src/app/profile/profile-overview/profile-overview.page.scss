@@ -1,0 +1,60 @@
+.profile-header {
+  margin-bottom: 20px;
+  box-shadow: 0 4px 4px -2px rgba(0, 0, 0, 0.5);
+
+  .profile-header-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .profile-picture-container {
+    position: relative;
+    width: 90px;
+    height: 90px;
+
+    .profile-picture {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ccc;
+    }
+
+    .edit-icon {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      font-size: 24px;
+      background-color: #ccc;
+      border-radius: 50%;
+    }
+  }
+
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 10px;
+
+    .username {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .review-count {
+      margin: 4px 0;
+      font-size: 16px;
+      color: #666;
+    }
+
+    ion-button {
+      margin-top: 10px;
+      align-self: flex-start;
+      font-size: 12px;
+    }
+  }
+}
