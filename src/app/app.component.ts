@@ -18,6 +18,7 @@ import {
   listOutline,
   star,
   starOutline,
+  filterOutline,
   searchOutline,
 } from 'ionicons/icons';
 
@@ -43,8 +44,9 @@ export class AppComponent {
       peopleOutline,
       list,
       listOutline,
-      star,
       starOutline,
+      star,
+      filterOutline,
       searchOutline,
     });
   }

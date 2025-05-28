@@ -1,0 +1,70 @@
+.content_settings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  text-align: center;
+  margin: 0 auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.profile-picture img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ccc;
+}
+
+.profile-edit-icon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 24px;
+  background: white;
+  border-radius: 50%;
+}
+
+.info-block {
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  align-content: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+}
+
+.info-block label {
+  font-weight: bold;
+  display: block;
+  margin-top: 8px;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.info-block p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 4px;
+}
+ion-button {
+  margin: 12px auto 0 auto;
+  width: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: bold;
+  background: #6a20b0;
+}
