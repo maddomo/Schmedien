@@ -1,0 +1,114 @@
+ion-content {
+  --padding-top: 10px;
+
+  --padding-bottom: 0;
+}
+
+.tags-scroll-wrapper {
+  max-height: 300px; // Höhe begrenzen
+  overflow-y: auto; // macht es scrollbar
+  padding: 8px;
+}
+
+.tag-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tag {
+  background: white;
+  color: #444;
+  border-color: #9838ff;
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-weight: 500;
+  font-size: 1rem;
+  display: inline-block;
+  white-space: nowrap;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:active {
+    transform: scale(0.96); // optional: Klick-Feedback
+  }
+
+  &.selected {
+    background-color: #9838ff;
+    color: white;
+    border-color: #9838ff;
+  }
+}
+
+.btn-save {
+  display: block;
+  margin: 24px auto; // zentriert horizontal
+  padding: 10px 24px;
+  background-color: #9838ff; // Ionic Primary
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #6e31e0;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.search-button {
+  --color: #9838ff; // Icon- und Textfarbe
+  --background: transparent; // optional: kein Hintergrund
+  --box-shadow: none; // optional: keine Schatten
+
+  ion-icon {
+    font-size: 24px; // optional: Icon-Größe
+  }
+}
+.header-text {
+  padding-left: 10px;
+}
+.type-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.type-btn {
+  background: white;
+  color: #444;
+  border-color: #9838ff;
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-weight: 500;
+  font-size: 1rem;
+  display: inline-block;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:active {
+    transform: scale(0.96); // optional: Klick-Feedback
+  }
+
+  &.type-btn.selected {
+    background-color: #9838ff;
+    color: white;
+    border-color: #9838ff;
+  }
+}
+.type-btn-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
