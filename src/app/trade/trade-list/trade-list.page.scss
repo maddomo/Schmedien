@@ -59,3 +59,15 @@
   font-size: 14px;
   color: #444;
 }
+
+.user-pic {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.accordion-content {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  padding-left: 15px;
+}

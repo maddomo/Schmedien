@@ -13,33 +13,56 @@
   <div class="trade_list">
     @for (tc of trade_list; track tc.id) {
     <div class="trade_item">
-      <ion-row>
-        <!-- Bild -->
-        <ion-col size="3">
-          <img
-            class="media-pic"
-            [src]=""
-            alt="MediaCover"
-            width="100%"
-            height="100%"
-          />
-        </ion-col>
+      <ion-accordion-group>
+        <ion-accordion value="offer-{{tc.id}}">
+          <!-- Die ganze Zeile als Header klickbar -->
+          <ion-row slot="header" style="cursor: pointer">
+            <!-- Bild -->
+            <ion-col size="3">
+              <img
+                class="media-pic"
+                [src]=""
+                alt="MediaCover"
+                width="100%"
+                height="100%"
+              />
+            </ion-col>
 
-        <!-- Inhalt -->
-        <ion-col size="6">
-          <div class="book-info">
-            <div class="media-type">BUCH</div>
-            <div class="media-title">{{ tc.title }}</div>
-            <div class="media-author">Autor: {{ tc.description }}</div>
-            <div class="media-date">Veröffentlicht: {{ tc.releaseDate }}</div>
+            <!-- Inhalt -->
+            <ion-col size="6">
+              <div class="book-info">
+                <div class="media-type">BUCH</div>
+                <div class="media-title">{{ tc.title }}</div>
+                <div class="media-author">Autor: {{ tc.description }}</div>
+                <div class="media-date">
+                  Veröffentlicht: {{ tc.releaseDate }}
+                </div>
+              </div>
+            </ion-col>
+
+            <!-- Angebotsanzahl -->
+            <ion-col size="3" class="offer">
+              <p>{{ getAmountOfMedia(tc.bookId) }} Angebote &gt;</p>
+            </ion-col>
+          </ion-row>
+
+          <!-- Accordion Inhalt -->
+          <div class="ion-padding" slot="content">
+            @for (user of getAvailableTrades(tc.bookId); track user) {
+            <div class="accordion-content" (click)="null">
+              <img
+                class="user-pic"
+                [src]=""
+                alt="UserCover"
+                width="45px"
+                height="45px"
+              />
+              <p class="user-items">{{ user.username }}</p>
+            </div>
+            }
           </div>
-        </ion-col>
-
-        <!-- Angebote -->
-        <ion-col size="3" class="offer">
-          <p>{{ getAmountOfMedia() }} Angebote &gt;</p>
-        </ion-col>
-      </ion-row>
+        </ion-accordion>
+      </ion-accordion-group>
     </div>
     }
   </div>

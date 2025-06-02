@@ -9,6 +9,10 @@ import {
   IonSearchbar,
   IonRow,
   IonCol,
+  IonAccordionGroup,
+  IonAccordion,
+  IonItem,
+  IonLabel,
 } from '@ionic/angular/standalone';
 
 import { TradeService } from '../trade-service';
@@ -19,6 +23,10 @@ import { TradeService } from '../trade-service';
   styleUrls: ['./trade-list.page.scss'],
   standalone: true,
   imports: [
+    IonLabel,
+    IonItem,
+    IonAccordion,
+    IonAccordionGroup,
     IonCol,
     IonRow,
     IonContent,
@@ -68,8 +76,8 @@ export class TradeListPage implements OnInit {
 
   constructor(private tradeService: TradeService) {}
   ngOnInit() {}
-  getAmountOfMedia(): number {
-    return this.trade_list.length;
+  getAmountOfMedia(media_id: number): number {
+    return this.tradeService.getTradeList(media_id).length;
   }
 
   formatDate(isoDate: string): string {
