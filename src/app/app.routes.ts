@@ -63,4 +63,8 @@ export const routes: Routes = [
     path: 'upload-step2',
     loadComponent: () => import('./mediaupload/upload-step2/upload-step2.page').then( m => m.UploadStep2Page)
   },
+  {
+    path: 'trade-list',
+    loadComponent: () => import('./trade/trade-list/trade-list.page').then( m => m.TradeListPage)
+  },
 ];
