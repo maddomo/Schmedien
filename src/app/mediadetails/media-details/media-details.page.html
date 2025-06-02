@@ -1,0 +1,86 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button>back</ion-back-button>
+    </ion-buttons>
+    <ion-title>medium-title</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!--image-->
+  <div class="image-container">
+    <img src="assets/media-cover.jpg" alt="Cover" />
+  </div>
+  <!--description-->
+  <ion-list>
+    <ion-item>
+      <ion-label>
+        <h2>Autor</h2>
+        <p>Max Mustermann</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <h2>Erscheinungsjahr</h2>
+        <p>2023</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <h2>Bewertung</h2>
+            <div class="card-list-stars">
+      @for (i of [0, 1, 2, 3, 4]; track i) {
+      <ion-icon
+        [name]="'star-outline'"
+        class="stars"
+      ></ion-icon>
+      }
+    </div>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h2>Beschreibung</h2>
+        <div class="description-scroll">
+          <p>
+      Eine spannende Geschichte über Mut, Freundschaft und das Unbekannte. <br><br>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. 
+      Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh 
+      elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed 
+      augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.
+          </p>
+        </div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  <!--reviews-->
+  <div class="subtitle">
+    <h2>Rezensionen</h2>
+    <ion-button shape="round" color="primary">
+      <ion-icon name="pencil" slot="start" size="small"></ion-icon>
+      Rezension schreiben
+    </ion-button>
+  </div>
+    <div class="profile-content">
+    @if(mediaReviews.length === 0){
+    <div class="emptyFilteredList">
+      <h2>Keine Rezensionen vorhanden.</h2>
+    </div>
+    }
+    <ion-grid>
+      <ion-row>
+        @for (card of mediaReviews; track card.id) {
+        <ion-col size="6">
+          <app-media-card [card]="card"></app-media-card>
+        </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  </div>
+
+</ion-content>
+
+<app-navbar></app-navbar>
