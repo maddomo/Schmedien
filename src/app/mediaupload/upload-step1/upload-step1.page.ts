@@ -139,7 +139,7 @@ export class UploadStep1Page implements OnInit {
           } else {
             console.log('nichts gefunden');
           }
-          console.log(data.Year);
+          console.log(data);
         }
       );
     } else if (type === 'buch') {
