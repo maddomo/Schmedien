@@ -28,6 +28,7 @@ import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
 import { debounceTime } from 'rxjs/operators';
+import { EdgefunctionUploadService } from '../edgefunction-upload.service';
 
 @Component({
   selector: 'app-upload-step1',
@@ -66,7 +67,8 @@ export class UploadStep1Page implements OnInit {
     private fb: FormBuilder,
     private router: Router,
     private dataService: UploadDataService,
-    private mediaSearch: MediaSearchService
+    private mediaSearch: MediaSearchService,
+    private edgeMovieApi: EdgefunctionUploadService
   ) {
     this.form = this.fb.group({
       image: [''],
@@ -113,7 +115,7 @@ export class UploadStep1Page implements OnInit {
     }
   }
 
-  onSearchTitle() {
+  async onSearchTitle() {
     const title = this.form.get('title')?.value;
     const type = this.form.get('type')?.value?.toLowerCase();
 
@@ -121,23 +123,25 @@ export class UploadStep1Page implements OnInit {
 
     if (type === 'film' || type === 'serie') {
       const apiType = type === 'film' ? 'movie' : 'series';
-      this.mediaSearch.searchMedia(title, apiType).subscribe((data) => {
-        if (data && data.response !== 'False') {
-          const imageUrl = data.Poster || null;
-          this.imagePreview = imageUrl;
-          this.dataService.setData('description', data.Plot);
-          this.form.patchValue({
-            title: data.Title || '',
-            author: data.Writer || '',
-            year: data.Year || '',
-            tags: data.Genre || '',
-            image: imageUrl,
-          });
-        } else {
-          console.log('nichts gefunden');
+      (await this.edgeMovieApi.searchMedia(title, apiType)).subscribe(
+        (data) => {
+          if (data && data.response !== 'False') {
+            const imageUrl = data.Poster || null;
+            this.imagePreview = imageUrl;
+            this.dataService.setData('description', data.Plot);
+            this.form.patchValue({
+              title: data.Title,
+              author: data.Writer,
+              year: data.Year,
+              tags: data.Genre,
+              image: imageUrl,
+            });
+          } else {
+            console.log('nichts gefunden');
+          }
+          console.log(data.Year);
         }
-        console.log(data);
-      });
+      );
     } else if (type === 'buch') {
       this.mediaSearch.searchBook(title).subscribe((response) => {
         const item = response.items?.[0];

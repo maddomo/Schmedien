@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { ClientService } from '../supabase/client.service';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { AuthService } from '../supabase/auth.service';
+import { from, Observable } from 'rxjs';
 
 type MediaData = {
   title: string;
@@ -46,5 +47,26 @@ export class EdgefunctionUploadService {
       throw new Error(data.error || 'Request failed');
     }
     return data;
+  }
+
+  async searchMedia(title: string, type: string): Promise<Observable<any>> {
+    const token = await this.authService.session();
+    const url = `https://hdgspoapahmnkjkjeiyi.supabase.co/functions/v1/movie-series-api/searchMedia?title=${encodeURIComponent(
+      title
+    )}&type=${encodeURIComponent(type)}`;
+
+    return from(
+      fetch(url, {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${token.data.session?.access_token}`,
+        },
+      }).then((res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP Fehler: ${res.status}`);
+        }
+        return res.json();
+      })
+    );
   }
 }
