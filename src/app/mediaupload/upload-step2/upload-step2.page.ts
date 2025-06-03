@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MediaUploadQueryService } from 'src/app/supabase/database-queries/media-upload-query.service';
+import { EdgefunctionUploadService } from '../edgefunction-upload.service';
 import {
   FormsModule,
   FormBuilder,
@@ -56,8 +56,7 @@ export class UploadStep2Page implements OnInit {
     private fb: FormBuilder,
     private router: Router,
     private dataService: UploadDataService,
-    private mediaUploadQueryService: MediaUploadQueryService
-
+    private edgeFunctionUploadService: EdgefunctionUploadService
   ) {
     this.step1Data = this.dataService.getAllData().step1 || {};
     this.form = this.fb.group({
@@ -81,41 +80,24 @@ export class UploadStep2Page implements OnInit {
       ...this.step1Data,
       ...this.form.value,
     };
-    const title = finalData.title;
-    const author = finalData.author;
-    const type = finalData.type;
-    const releasedate = finalData.year;
-    const genre = finalData.tags || finalData.genre;
-    const description = this.form.value.description;
+    const mediaData = {
+      title: finalData.title,
+      author: finalData.author,
+      type: finalData.type,
+      releasedate: finalData.year,
+      genre: finalData.tags,
+      description: this.form.value.description,
+      rating: this.form.value.rating,
+      ratingStars: this.form.value.ratingStars,
+    };
 
-    const exists = await this.mediaUploadQueryService.checkMedia(title);
-
-    if (!exists) {
-      let authorId = await this.mediaUploadQueryService.getAuthorId(author);
-      if (!authorId) {
-        await this.mediaUploadQueryService.insertAuthor(author);
-
-        authorId = await this.mediaUploadQueryService.getAuthorId(author);
-      }
-
-      await this.mediaUploadQueryService.insertMedia(
-        type,
-        releasedate,
-        title,
-        genre,
-        description,
-        author
-      );
-      console.log('sollte hochladen');
+    try {
+      await this.edgeFunctionUploadService.mediaUpload(mediaData);
+      console.log('Upload Erfolgreich');
+    } catch (error) {
+      console.error('Fehler beim Hoclasem', error);
     }
-
-    await this.mediaUploadQueryService.insertReview(
-      title,
-      this.form.value.rating,
-      this.form.value.ratingStars
-    );
   }
-
 
   back() {
     this.router.navigate(['upload-step1']);
