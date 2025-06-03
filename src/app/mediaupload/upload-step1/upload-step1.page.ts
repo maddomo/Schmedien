@@ -5,6 +5,7 @@ import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
 import {
   IonContent,
@@ -21,6 +22,7 @@ import {
   IonButtons,
   IonBackButton,
   IonIcon,
+  IonText,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
@@ -33,6 +35,7 @@ import { debounceTime } from 'rxjs/operators';
   styleUrls: ['./upload-step1.page.scss'],
   standalone: true,
   imports: [
+    IonText,
     IonIcon,
     IonBackButton,
     IonButtons,
@@ -67,17 +70,21 @@ export class UploadStep1Page implements OnInit {
   ) {
     this.form = this.fb.group({
       image: [''],
-      type: [''],
-      title: [''],
-      author: [''],
-      year: [''],
-      tags: [''],
+      type: ['', Validators.required],
+      title: ['', Validators.required],
+      author: ['', Validators.required],
+      year: ['', Validators.required],
+      tags: ['', Validators.required],
     });
   }
 
   ngOnInit() {}
 
   nextStep() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched(); // Zeigt die Fehler
+      return;
+    }
     this.dataService.setData('step1', this.form.value);
     this.router.navigate(['upload-step2']);
   }

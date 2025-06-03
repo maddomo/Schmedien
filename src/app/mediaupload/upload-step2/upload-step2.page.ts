@@ -6,6 +6,7 @@ import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
 import {
   IonContent,
@@ -20,6 +21,7 @@ import {
   IonIcon,
   IonButtons,
   IonBackButton,
+  IonText,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
@@ -29,6 +31,7 @@ import { UploadDataService } from '../upload-data.service';
   styleUrls: ['./upload-step2.page.scss'],
   standalone: true,
   imports: [
+    IonText,
     IonBackButton,
     IonButtons,
     IonIcon,
@@ -60,9 +63,12 @@ export class UploadStep2Page implements OnInit {
   ) {
     this.step1Data = this.dataService.getAllData().step1 || {};
     this.form = this.fb.group({
-      rating: [''],
-      ratingStars: [''],
-      description: [''],
+      rating: ['', Validators.required],
+      ratingStars: [
+        '',
+        [Validators.required, Validators.min(0), Validators.max(5)],
+      ],
+      description: ['', Validators.required],
     });
   }
 
@@ -76,6 +82,11 @@ export class UploadStep2Page implements OnInit {
   }
 
   async submit() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched(); // Zeigt die Fehler
+      return;
+    }
+
     const finalData = {
       ...this.step1Data,
       ...this.form.value,
