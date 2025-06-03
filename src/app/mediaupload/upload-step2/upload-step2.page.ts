@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MediaUploadQueryService } from 'src/app/supabase/database-queries/media-upload-query.service';
 import {
   FormsModule,
   FormBuilder,
@@ -54,7 +55,9 @@ export class UploadStep2Page implements OnInit {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private dataService: UploadDataService
+    private dataService: UploadDataService,
+    private mediaUploadQueryService: MediaUploadQueryService
+
   ) {
     this.step1Data = this.dataService.getAllData().step1 || {};
     this.form = this.fb.group({
@@ -73,14 +76,46 @@ export class UploadStep2Page implements OnInit {
     }
   }
 
-  submit() {
+  async submit() {
     const finalData = {
       ...this.step1Data,
       ...this.form.value,
     };
+    const title = finalData.title;
+    const author = finalData.author;
+    const type = finalData.type;
+    const releasedate = finalData.year;
+    const genre = finalData.tags || finalData.genre;
+    const description = this.form.value.description;
 
-    console.log('Gesamte Daten: ', finalData);
+    const exists = await this.mediaUploadQueryService.checkMedia(title);
+
+    if (!exists) {
+      let authorId = await this.mediaUploadQueryService.getAuthorId(author);
+      if (!authorId) {
+        await this.mediaUploadQueryService.insertAuthor(author);
+
+        authorId = await this.mediaUploadQueryService.getAuthorId(author);
+      }
+
+      await this.mediaUploadQueryService.insertMedia(
+        type,
+        releasedate,
+        title,
+        genre,
+        description,
+        author
+      );
+      console.log('sollte hochladen');
+    }
+
+    await this.mediaUploadQueryService.insertReview(
+      title,
+      this.form.value.rating,
+      this.form.value.ratingStars
+    );
   }
+
 
   back() {
     this.router.navigate(['upload-step1']);

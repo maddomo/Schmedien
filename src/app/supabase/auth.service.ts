@@ -29,6 +29,6 @@ export class AuthService {
     return await this.supabase.auth.signOut();
   }
   async session() {
-    return this.supabase.auth.getSession();
+    return await this.supabase.auth.getSession();
   }
 }
