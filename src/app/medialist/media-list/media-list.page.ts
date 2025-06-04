@@ -117,8 +117,8 @@ export class MediaListPage implements OnInit {
     this.searchText = '';
   }
 
-  goToDetails() {
-    console.log('not implemented yet');
+  goToDetails(id: string) {
+    this.router.navigate(['media-list-details', { id: id }]);
   }
 
   get filteredLists(): MediaItem[] {
@@ -132,7 +132,7 @@ export class MediaListPage implements OnInit {
   }
 
   //liste löschen
-  async deleteList(id: string | null, slidingItem: IonItemSliding) {
+  async deleteList(id: string, slidingItem: IonItemSliding) {
     const alert = await this.alertCtrl.create({
       header: 'Wollen Sie die Liste wirklich löschen?',
       message: '',
@@ -147,8 +147,10 @@ export class MediaListPage implements OnInit {
         {
           text: 'Löschen',
           role: 'destructive',
-          handler: () => {
-            console.log('not implemented yet');
+          handler: async () => {
+            await this.mediaListQuery.deleteList(id);
+            this.ngOnInit();
+
             slidingItem.close();
           },
         },

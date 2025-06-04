@@ -19,4 +19,13 @@ export class MedialistListQuerieService {
     if (error) throw error;
     return data;
   }
+
+  async deleteList(listid: string) {
+    const { data, error } = await this.supabase
+      .from('MediaList')
+      .delete()
+      .eq('id', listid);
+    if (error) throw error;
+    return data;
+  }
 }
