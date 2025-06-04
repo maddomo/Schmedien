@@ -57,10 +57,16 @@ export const routes: Routes = [
   },
   {
     path: 'upload-step1',
-    loadComponent: () => import('./mediaupload/upload-step1/upload-step1.page').then( m => m.UploadStep1Page)
+    loadComponent: () =>
+      import('./mediaupload/upload-step1/upload-step1.page').then(
+        (m) => m.UploadStep1Page
+      ),
   },
   {
     path: 'upload-step2',
-    loadComponent: () => import('./mediaupload/upload-step2/upload-step2.page').then( m => m.UploadStep2Page)
+    loadComponent: () =>
+      import('./mediaupload/upload-step2/upload-step2.page').then(
+        (m) => m.UploadStep2Page
+      ),
   },
 ];

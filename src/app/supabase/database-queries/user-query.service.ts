@@ -17,7 +17,7 @@ export class UserQueryService {
     lastname: string,
     email: string
   ) {
-    this.supabase.from('User').insert({
+    return this.supabase.from('User').insert({
       id: id,
       username: username,
       firstname: firstname,

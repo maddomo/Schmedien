@@ -12,6 +12,7 @@ import {
 } from '@ionic/angular/standalone';
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
 import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
+import { AuthService } from 'src/app/supabase/auth.service';
 
 @Component({
   selector: 'app-profile-overview',
@@ -32,7 +33,7 @@ import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
   ],
 })
 export class ProfileOverviewPage implements OnInit {
-  constructor(private router: Router) {}
+  constructor(private router: Router, private authService: AuthService) {}
 
   public dummyCards = [
     {
@@ -119,6 +120,11 @@ export class ProfileOverviewPage implements OnInit {
 
   editProfile() {
     this.router.navigate(['usersettings']);
+  }
+
+  logout() {
+    this.router.navigate(['signin']);
+    this.authService.signOut();
   }
 
   ngOnInit() {}

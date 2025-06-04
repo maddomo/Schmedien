@@ -13,6 +13,7 @@ import {
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { UserQueryService } from 'src/app/supabase/database-queries/user-query.service';
+import { options } from 'ionicons/icons';
 
 @Component({
   selector: 'app-signup',
@@ -90,9 +91,14 @@ export class SignupPage implements OnInit {
     // If no errors, proceed with sign-up
     if (this.errors.size === 0) {
       await this.authService
-        .signUpNewUser(this.email, this.password)
+        .signUpNewUser(this.email, this.password, {
+          data: {
+            username: this.username,
+            firstname: this.firstname,
+            lastname: this.lastname,
+          },
+        })
         .then((resp) => {
-          // manually enter username, email ... into db
           const user = resp.data.user;
           if (!user || !user.id) {
             this.errors.set(
@@ -101,15 +107,8 @@ export class SignupPage implements OnInit {
             );
             return;
           }
-          this.databaseService.insertUser(
-            user?.id,
-            this.username,
-            this.firstname,
-            this.lastname,
-            this.email
-          );
-          // navigate to home page
-          this.router.navigate(['home']);
+          // navigate to confirm email page
+          this.router.navigate(['confirm-email']);
         })
         .catch(() =>
           this.errors.set(
