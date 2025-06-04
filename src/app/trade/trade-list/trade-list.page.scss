@@ -68,6 +68,21 @@
 .accordion-content {
   display: flex;
   flex-direction: row;
-  gap: 15px;
-  padding-left: 15px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.accordion-btn {
+  --background: #9838ff;
+  --color: white;
+  --border-radius: 12px;
+  font-weight: bold;
+  padding: 0 12px;
+  height: 36px;
+  font-size: 13px;
+  line-height: 16px;
+  text-transform: none;
+  flex: 0 0 auto;
 }

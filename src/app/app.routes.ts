@@ -67,4 +67,8 @@ export const routes: Routes = [
     path: 'trade-list',
     loadComponent: () => import('./trade/trade-list/trade-list.page').then( m => m.TradeListPage)
   },
+  {
+    path: 'chat',
+    loadComponent: () => import('./trade/chat/chat.page').then( m => m.ChatPage)
+  },
 ];

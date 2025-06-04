@@ -1,6 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ModalController } from '@ionic/angular';
+
 import {
   IonContent,
   IonHeader,
@@ -13,9 +15,11 @@ import {
   IonAccordion,
   IonItem,
   IonLabel,
+  IonButton,
 } from '@ionic/angular/standalone';
 
 import { TradeService } from '../trade-service';
+import { ChatPage } from '../chat/chat.page';
 
 @Component({
   selector: 'app-trade-list',
@@ -23,6 +27,7 @@ import { TradeService } from '../trade-service';
   styleUrls: ['./trade-list.page.scss'],
   standalone: true,
   imports: [
+    IonButton,
     IonLabel,
     IonItem,
     IonAccordion,
@@ -36,6 +41,7 @@ import { TradeService } from '../trade-service';
     CommonModule,
     FormsModule,
   ],
+  providers: [ModalController],
 })
 export class TradeListPage implements OnInit {
   searchVisible = false;
@@ -74,7 +80,10 @@ export class TradeListPage implements OnInit {
     },
   ];
 
-  constructor(private tradeService: TradeService) {}
+  constructor(
+    private tradeService: TradeService,
+    private modalController: ModalController
+  ) {}
   ngOnInit() {}
   getAmountOfMedia(media_id: number): number {
     return this.tradeService.getTradeList(media_id).length;
@@ -86,5 +95,14 @@ export class TradeListPage implements OnInit {
   }
   getAvailableTrades(media_id: number) {
     return this.tradeService.getTradeList(media_id);
+  }
+  async openChat(user: any) {
+    const modal = await this.modalController.create({
+      component: ChatPage,
+      componentProps: {
+        user: user,
+      },
+    });
+    await modal.present();
   }
 }

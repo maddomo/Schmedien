@@ -49,7 +49,7 @@
           <!-- Accordion Inhalt -->
           <div class="ion-padding" slot="content">
             @for (user of getAvailableTrades(tc.bookId); track user) {
-            <div class="accordion-content" (click)="null">
+            <div class="accordion-content" (click)="openChat(user)">
               <img
                 class="user-pic"
                 [src]=""
@@ -58,6 +58,9 @@
                 height="45px"
               />
               <p class="user-items">{{ user.username }}</p>
+              <ion-button class="accordion-btn" (click)="null">
+                Anfrage <br />senden
+              </ion-button>
             </div>
             }
           </div>
