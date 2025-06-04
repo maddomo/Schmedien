@@ -1,7 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-querie.service';
 import { CreateListEdgeService } from '../create-list-edge.service';
+import { AuthService } from 'src/app/supabase/auth.service';
 import {
   ToastController,
   AlertController,
@@ -30,9 +32,11 @@ import { Router } from '@angular/router';
 import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
 
 interface MediaItem {
+  id: string;
+  createdat: string;
+  updatedat: string;
   name: string;
-  value: number;
-  id: number;
+  description: string;
 }
 
 @Component({
@@ -70,6 +74,8 @@ export class MediaListPage implements OnInit {
   showSearchbar = false;
   searchText = '';
   isEmpty = false;
+  userid = '';
+  listItems: MediaItem[] = [];
   #searchbar: IonSearchbar | undefined;
   @ViewChild(IonSearchbar)
   set searchbar(sb: IonSearchbar) {
@@ -79,23 +85,27 @@ export class MediaListPage implements OnInit {
     }
   }
 
-  dummyListitems = [
-    { name: 'Favorite', value: 12, id: 0 },
-    { name: 'Horror', value: 10, id: 1 },
-    { name: 'Daniels Dummkölpfe', value: 8, id: 2 },
-    { name: 'Mangas', value: 3, id: 3 },
-    { name: 'Star Wars', value: 4, id: 4 },
-  ];
-
   constructor(
     private router: Router,
     private alertCtrl: AlertController,
     private createListService: CreateListEdgeService,
-    private toastCtrl: ToastController
+    private toastCtrl: ToastController,
+    private mediaListQuery: MedialistListQuerieService,
+    private authService: AuthService
   ) {}
 
-  ngOnInit() {
-    this.isEmpty = this.dummyListitems.length === 0;
+  async ngOnInit() {
+    try {
+      const { data, error } = await this.authService.session();
+      if (error) throw error;
+      this.userid = data?.session?.user?.id || '';
+
+      this.listItems = await this.mediaListQuery.getList(this.userid);
+      this.isEmpty = this.listItems.length === 0;
+    } catch (err) {
+      console.error('Fehler beim Laden der Daten:', err);
+      this.isEmpty = true;
+    }
   }
 
   showSearchbarClick() {
@@ -114,15 +124,15 @@ export class MediaListPage implements OnInit {
   get filteredLists(): MediaItem[] {
     const term = this.searchText.toLowerCase().trim();
     if (!term) {
-      return this.dummyListitems;
+      return this.listItems;
     }
-    return this.dummyListitems.filter((list) =>
+    return this.listItems.filter((list) =>
       list.name.toLowerCase().includes(term)
     );
   }
 
   //liste löschen
-  async deleteList(id: number | null, slidingItem: IonItemSliding) {
+  async deleteList(id: string | null, slidingItem: IonItemSliding) {
     const alert = await this.alertCtrl.create({
       header: 'Wollen Sie die Liste wirklich löschen?',
       message: '',
@@ -185,6 +195,7 @@ export class MediaListPage implements OnInit {
             try {
               await this.createListService.createList(alertData);
               console.log('Upload Erfolgreich');
+              this.ngOnInit();
             } catch (error) {
               console.error('Fehler beim Hochladen', error);
             }
