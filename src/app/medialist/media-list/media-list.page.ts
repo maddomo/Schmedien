@@ -1,7 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CreateListEdgeService } from '../create-list-edge.service';
 import {
+  ToastController,
   AlertController,
   IonContent,
   IonHeader,
@@ -85,7 +87,12 @@ export class MediaListPage implements OnInit {
     { name: 'Star Wars', value: 4, id: 4 },
   ];
 
-  constructor(private router: Router, private alertCtrl: AlertController) {}
+  constructor(
+    private router: Router,
+    private alertCtrl: AlertController,
+    private createListService: CreateListEdgeService,
+    private toastCtrl: ToastController
+  ) {}
 
   ngOnInit() {
     this.isEmpty = this.dummyListitems.length === 0;
@@ -140,7 +147,52 @@ export class MediaListPage implements OnInit {
     await alert.present();
   }
 
-  addList() {
-    console.log('not Implemented yet');
+  async addList() {
+    const alert = await this.alertCtrl.create({
+      header: 'Erstelle deine Liste',
+      inputs: [
+        {
+          name: 'name',
+          placeholder: 'Name*',
+        },
+        {
+          name: 'description',
+          type: 'textarea',
+          placeholder: 'Beschreibung',
+        },
+      ],
+      buttons: [
+        {
+          text: 'Abbrechen',
+          role: 'destructive',
+        },
+        {
+          text: 'Erstellen',
+          handler: async (alertData) => {
+            console.log(alertData);
+            const name = alertData.name?.trim();
+
+            if (!name) {
+              const toast = await this.toastCtrl.create({
+                message: 'Name darf nicht leer sein.',
+                duration: 2000,
+                color: 'danger',
+                position: 'bottom',
+              });
+              await toast.present();
+              return false; // Alert bleibt offen
+            }
+            try {
+              await this.createListService.createList(alertData);
+              console.log('Upload Erfolgreich');
+            } catch (error) {
+              console.error('Fehler beim Hochladen', error);
+            }
+            return true;
+          },
+        },
+      ],
+    });
+    await alert.present();
   }
 }
