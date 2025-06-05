@@ -21,6 +21,8 @@ import {
   filterOutline,
   searchOutline,
   arrowForward,
+  closeCircleOutline,
+  swapVerticalOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -50,6 +52,8 @@ export class AppComponent {
       filterOutline,
       searchOutline,
       arrowForward,
+      closeCircleOutline,
+      swapVerticalOutline,
     });
   }
 }

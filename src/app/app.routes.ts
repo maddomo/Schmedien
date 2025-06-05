@@ -57,11 +57,32 @@ export const routes: Routes = [
   },
   {
     path: 'upload-step1',
-    loadComponent: () => import('./mediaupload/upload-step1/upload-step1.page').then( m => m.UploadStep1Page)
+    loadComponent: () =>
+      import('./mediaupload/upload-step1/upload-step1.page').then(
+        (m) => m.UploadStep1Page
+      ),
   },
   {
     path: 'upload-step2',
-    loadComponent: () => import('./mediaupload/upload-step2/upload-step2.page').then( m => m.UploadStep2Page)
+    loadComponent: () =>
+      import('./mediaupload/upload-step2/upload-step2.page').then(
+        (m) => m.UploadStep2Page
+      ),
+  },
+  {
+    path: 'trade-list',
+    loadComponent: () =>
+      import('./trade/trade-list/trade-list.page').then((m) => m.TradeListPage),
+  },
+  {
+    path: 'chat',
+    loadComponent: () =>
+      import('./trade/chat/chat.page').then((m) => m.ChatPage),
+  },
+  {
+    path: 'landingpage',
+    loadComponent: () =>
+      import('./landingpage/landingpage.page').then((m) => m.LandingpagePage),
   },
   {
     path: 'media-list-details',

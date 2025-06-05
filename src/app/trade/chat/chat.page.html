@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="user-info">
+      <img
+        class="user-pic"
+        [src]=""
+        alt="UserCover"
+        width="60px"
+        height="60px"
+      />
+      <ion-title>Chat with {{ user.username }}</ion-title>
+    </div>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content #content fullscreen="true" class="chat-content">
+  <div class="chat-messages">
+    @for (msg of messages; track msg.id) {
+    <div
+      class="chat-bubble"
+      [ngClass]="{ 'mine': msg.fromMe, 'theirs': !msg.fromMe }"
+    >
+      {{ msg.text }}
+    </div>
+    }
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-item>
+      <ion-textarea
+        #messageInput
+        auto-grow="false"
+        [value]="newMessage"
+        (ionInput)="inputMessage($event)"
+        (keydown)="handleKeyDown($event)"
+        placeholder="Schreibe eine Nachricht..."
+        rows="3"
+        style="max-height: 12em; overflow-y: auto"
+        class="chat-textarea"
+      ></ion-textarea>
+      <ion-button class="text-btn" (click)="sendMessage()">Send</ion-button>
+    </ion-item>
+  </ion-toolbar>
+</ion-footer>
