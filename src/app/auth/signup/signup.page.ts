@@ -9,11 +9,11 @@ import {
   IonButton,
   IonInputPasswordToggle,
   IonText,
+  IonToast,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { UserQueryService } from 'src/app/supabase/database-queries/user-query.service';
-import { options } from 'ionicons/icons';
 
 @Component({
   selector: 'app-signup',
@@ -21,6 +21,7 @@ import { options } from 'ionicons/icons';
   styleUrls: ['./signup.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
     IonText,
     IonButton,
     IonRow,
@@ -39,6 +40,8 @@ export class SignupPage implements OnInit {
   email: string = '';
   password: string = '';
   passwordConfirm: string = '';
+  isToastOpen: boolean = false;
+  toastMessage: string = '';
   errors = new Map<string, string>();
   constructor(
     private router: Router,
@@ -101,25 +104,30 @@ export class SignupPage implements OnInit {
         .then((resp) => {
           const user = resp.data.user;
           if (!user || !user.id) {
-            this.errors.set(
-              'unexpected',
-              'Ein unerwarteter Fehler ist aufgetreten'
-            );
+            this.toastMessage =
+              'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.';
+            this.isToastOpen = true;
             return;
           }
-          // navigate to confirm email page
-          this.router.navigate(['confirm-email']);
+          this.toastMessage =
+            'Registrierung erfolgreich, bitte bestätigen Sie Ihre Email-Adresse.';
+          this.isToastOpen = true;
+          setTimeout(() => {
+            this.router.navigate(['signin']);
+          }, 8000);
         })
-        .catch(() =>
-          this.errors.set(
-            'unexpected',
-            'Ein unerwarteter Fehler ist aufgetreten'
-          )
-        );
+        .catch(() => {
+          this.toastMessage =
+            'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.';
+          this.isToastOpen = true;
+        });
     }
   }
   navToSignin() {
     this.router.navigate(['signin']);
+  }
+  setOpen(open: boolean) {
+    this.isToastOpen = open;
   }
   ngOnInit() {}
 }
