@@ -23,6 +23,7 @@ import {
   arrowForward,
   closeCircleOutline,
   swapVerticalOutline,
+  pencil,
 } from 'ionicons/icons';
 
 @Component({
@@ -54,6 +55,7 @@ export class AppComponent {
       arrowForward,
       closeCircleOutline,
       swapVerticalOutline,
+      pencil,
     });
   }
 }

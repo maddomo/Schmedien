@@ -88,4 +88,8 @@ export const routes: Routes = [
     path: 'media-list-details',
     loadComponent: () => import('./medialist/media-list-details/media-list-details.page').then( m => m.MediaListDetailsPage)
   },
+  {
+    path: 'media-details',
+    loadComponent: () => import('./mediadetails/media-details/media-details.page').then( m => m.MediaDetailsPage)
+  },
 ];
