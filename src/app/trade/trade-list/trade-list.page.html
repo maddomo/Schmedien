@@ -1,17 +1,43 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar class="head">
+    @if(!searchVisible){
     <ion-title>trade-list</ion-title>
+    }
+    <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
+      <ion-icon name="search" color="dark"></ion-icon>
+    </ion-button>
+    @if (searchVisible) {
+    <ion-searchbar
+      #searchbar
+      (ionInput)="doSearch($event)"
+      (ionClear)="cancelSearch()"
+      showCancelButton="always"
+      placeholder="Medien Suche"
+    >
+    </ion-searchbar>
+    }
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">trade-list</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="upper-content">
+    <ion-button class="filter-button" (click)="selectTags()">
+      <ion-icon slot="start" name="filter-outline"></ion-icon>
+      Filters
+    </ion-button>
+    @for (tag of tagsList ; track tag){
+    <div class="tag">{{tag}}</div>
+    }
+  </div>
+
+  @if(filteredTradeList.length === 0){
+  <div class="emptyFilteredList">
+    <h2>Das Medium wurde nicht gefunden</h2>
+    <button (click)="resetSearch()">Reset</button>
+  </div>
+  }
   <div class="trade_list">
-    @for (tc of trade_list; track tc.id) {
+    @for (tc of filteredTradeList; track tc.id) {
     <div class="trade_item">
       <ion-accordion-group>
         <ion-accordion value="offer-{{tc.id}}">
@@ -70,3 +96,4 @@
     }
   </div>
 </ion-content>
+<app-navbar></app-navbar>

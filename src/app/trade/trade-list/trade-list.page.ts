@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TagsPickerPage } from 'src/app/dashboard/filtertags/tags-picker/tags-picker.page';
 import { ModalController } from '@ionic/angular';
 
 import {
@@ -13,13 +14,13 @@ import {
   IonCol,
   IonAccordionGroup,
   IonAccordion,
-  IonItem,
-  IonLabel,
   IonButton,
+  IonIcon,
 } from '@ionic/angular/standalone';
 
 import { TradeService } from '../trade-service';
 import { ChatPage } from '../chat/chat.page';
+import { NavbarComponent } from '../../components/navbar/navbar.component';
 
 @Component({
   selector: 'app-trade-list',
@@ -27,19 +28,20 @@ import { ChatPage } from '../chat/chat.page';
   styleUrls: ['./trade-list.page.scss'],
   standalone: true,
   imports: [
+    IonIcon,
     IonButton,
-    IonLabel,
-    IonItem,
     IonAccordion,
     IonAccordionGroup,
     IonCol,
     IonRow,
     IonContent,
     IonHeader,
+    IonSearchbar,
     IonTitle,
     IonToolbar,
     CommonModule,
     FormsModule,
+    NavbarComponent,
   ],
   providers: [ModalController],
 })
@@ -84,6 +86,10 @@ export class TradeListPage implements OnInit {
     private tradeService: TradeService,
     private modalController: ModalController
   ) {}
+
+  filteredTradeList = this.trade_list;
+  tagsList: String[] = [];
+
   ngOnInit() {}
   getAmountOfMedia(media_id: number): number {
     return this.tradeService.getTradeList(media_id).length;
@@ -104,5 +110,68 @@ export class TradeListPage implements OnInit {
       },
     });
     await modal.present();
+  }
+  async selectTags() {
+    const modal = await this.modalController.create({
+      component: TagsPickerPage,
+      cssClass: 'small-modal', // CSS-Klasse definieren
+    });
+    await modal.present();
+
+    const { data: selectedTags } = await modal.onWillDismiss();
+
+    if (selectedTags && selectedTags.length > 0) {
+      this.filteredTradeList = this.trade_list.filter((tl) =>
+        tl.tag.some((t) => selectedTags.includes(t))
+      );
+      this.tagsList = selectedTags;
+    } else {
+      this.filteredTradeList = this.trade_list;
+      this.tagsList = [];
+    }
+
+    console.log('Gefilterte Tags:', selectedTags);
+  }
+
+  toggleSearchbar() {
+    this.searchVisible = !this.searchVisible;
+    setTimeout(() => {
+      this.searchbar?.setFocus();
+    }, 100);
+  }
+
+  doSearch(event: any) {
+    const query = event.target.value?.toLowerCase() || '';
+    if (query === undefined || query === null) {
+      this.filteredTradeList = this.trade_list;
+    }
+
+    if (query === '') {
+      this.filteredTradeList = this.trade_list;
+    }
+    this.filteredTradeList = this.trade_list.filter(
+      (tl) =>
+        tl.title.toLowerCase().includes(query) ||
+        tl.description.toLocaleLowerCase().includes(query)
+    );
+  }
+
+  cancelSearch() {
+    this.searchVisible = !this.searchVisible;
+
+    this.filteredTradeList = this.trade_list;
+    if (this.#searchbar) {
+      this.#searchbar.value = '';
+    }
+  }
+
+  resetSearch() {
+    this.searchVisible = !this.searchVisible;
+
+    this.filteredTradeList = this.trade_list;
+    if (this.#searchbar) {
+      this.#searchbar.value = '';
+    }
+    this.tagsList = [];
   }
 }
