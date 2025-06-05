@@ -122,7 +122,7 @@
   --color: #444;
   --border-radius: 16px;
 
-  width: 90px;
+  width: 80px;
   font-weight: 500;
   text-transform: none;
   font-size: 0.8rem;
@@ -139,20 +139,31 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+  overflow-x: auto; /* horizontal scroll aktivieren */
+  width: auto;
 }
 
 .tag {
   background: #6e31e0;
   color: white;
+  margin-top: 5px;
   border-radius: 16px;
   padding: 8px 12px; // vertikal und horizontal
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.8rem;
   display: inline-flex; // kompakter als `flex`
   align-items: center;
   border: 1px solid transparent; // schöner
-  line-height: 1; // verhindert unnötige Höhe
-  height: auto;
   max-height: 36px;
-  margin-top: 4px;
+  flex-direction: row;
+  gap: 5px;
+}
+.remove-icon {
+  font-size: 1.1rem;
+  width: 16px;
+  height: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

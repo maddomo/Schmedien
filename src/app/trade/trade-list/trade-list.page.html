@@ -26,7 +26,14 @@
       Filters
     </ion-button>
     @for (tag of tagsList ; track tag){
-    <div class="tag">{{tag}}</div>
+    <div class="tag">
+      {{tag}}
+      <ion-icon
+        name="close-circle-outline"
+        class="remove-icon"
+        (click)="removeTags(tag)"
+      ></ion-icon>
+    </div>
     }
   </div>
 

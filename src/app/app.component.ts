@@ -20,6 +20,8 @@ import {
   starOutline,
   filterOutline,
   searchOutline,
+  closeCircleOutline,
+  close,
 } from 'ionicons/icons';
 
 @Component({
@@ -48,6 +50,7 @@ export class AppComponent {
       star,
       filterOutline,
       searchOutline,
+      closeCircleOutline,
     });
   }
 }

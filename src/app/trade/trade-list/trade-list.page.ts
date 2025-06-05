@@ -174,4 +174,13 @@ export class TradeListPage implements OnInit {
     }
     this.tagsList = [];
   }
+  removeTags(tag: String) {
+    this.tagsList = this.tagsList.filter((t) => t !== tag);
+    if (this.tagsList.length === 0) this.filteredTradeList = this.trade_list;
+    else {
+      this.filteredTradeList = this.trade_list.filter((trade) =>
+        trade.tag.some((t) => this.tagsList.includes(t))
+      );
+    }
+  }
 }
