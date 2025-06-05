@@ -59,12 +59,20 @@ h2 {
   padding-bottom: 4px;
 }
 ion-button {
-  margin: 12px auto 0 auto;
-  width: 80%;
+  width: 350px;
+  margin: 0px;
+}
+
+.center-content {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
-  font-weight: bold;
-  background: #6a20b0;
+  height: 100vh; /* Full height to center vertically */
+}
+
+ion-row {
+  width: 350px; /* Limit the width of the input fields */
+  max-width: 90%; /* Ensure responsiveness */
+  margin-bottom: 20px;
 }

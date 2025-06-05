@@ -11,32 +11,55 @@
     </ion-toolbar>
   </ion-header>
 
-  <div class="content_settings">
-    <div class="profile-picture">
-      <img src="" alt="" />
-      <ion-icon name="add-circle-outline" class="profile-edit-icon"></ion-icon>
+  <ion-grid class="center-content">
+    <div class="content_settings">
+      <div class="profile-picture">
+        <img src="" alt="" />
+        <ion-icon
+          name="add-circle-outline"
+          class="profile-edit-icon"
+        ></ion-icon>
+      </div>
     </div>
-
-    <div class="info-block">
-      <h2>Persönliche Informationen</h2>
-      <label>Username</label>
-      <p>maxmuster007</p>
-      <label>Name</label>
-      <p>Max</p>
-      <label>Nachname</label>
-      <p>Mustermann</p>
-    </div>
-
-    <div class="info-block">
-      <h2>E-Mail Adresse</h2>
-      <label>E-Mail</label>
-      <p>maxmuster007l.de</p>
-      <ion-button>E-MAIL ÄNDERN</ion-button>
-    </div>
-
-    <div class="info-block">
-      <h2>Passwort</h2>
-      <ion-button>PASSWORT ÄNDERN</ion-button>
-    </div>
-  </div>
+    <h2>Persönliche Informationen</h2>
+    <ion-row>
+      <ion-input
+        [value]="username"
+        label="Nutzername"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        [value]="firstname"
+        label="Vorname"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        [value]="lastname"
+        label="Nachname"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row
+      ><ion-button (click)="changePersonalData()"
+        >PERSÖNLICHE DATEN ÄNDERN</ion-button
+      ></ion-row
+    >
+    <ion-row></ion-row>
+    <ion-row></ion-row>
+    <ion-row><ion-button fill="outline">EMAIL ÄNDERN</ion-button></ion-row>
+    <ion-row><ion-button fill="outline">PASSWORT ÄNDERN</ion-button></ion-row>
+  </ion-grid>
+  <ion-toast
+    [isOpen]="isToastOpen"
+    [message]="toastMessage"
+    [duration]="3000"
+    (didDismiss)="setOpen(false)"
+  ></ion-toast>
 </ion-content>

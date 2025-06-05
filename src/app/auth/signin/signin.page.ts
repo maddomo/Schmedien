@@ -74,5 +74,13 @@ export class SigninPage implements OnInit {
   navToSignup() {
     this.router.navigate(['signup']);
   }
-  ngOnInit() {}
+  ngOnInit() {
+    // Ensure the user is not logged in when they reach the sign-in page
+    this.authService.session().then((resp) => {
+      if (resp.data.session) {
+        // If the user is already logged in, redirect them to the home page
+        this.router.navigate(['dashboard-list']);
+      }
+    });
+  }
 }

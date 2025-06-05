@@ -29,6 +29,26 @@ export class AuthService {
     return await this.supabase.auth.signOut();
   }
   async session() {
-    return this.supabase.auth.getSession();
+    return await this.supabase.auth.getSession();
+  }
+  async getUser() {
+    return (await this.supabase.auth.getUser()).data.user;
+  }
+  async changePersonalData(
+    username: string,
+    firstname: string,
+    lastname: string
+  ) {
+    const user = await this.getUser();
+    if (!user) {
+      throw new Error('No user is currently logged in.');
+    }
+    return await this.supabase.auth.updateUser({
+      data: {
+        username: username,
+        firstname: firstname,
+        lastname: lastname,
+      },
+    });
   }
 }

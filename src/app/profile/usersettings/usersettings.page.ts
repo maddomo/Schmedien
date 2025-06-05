@@ -8,7 +8,16 @@ import {
   IonToolbar,
   IonIcon,
   IonButton,
+  IonButtons,
+  IonBackButton,
+  IonLabel,
+  IonInput,
+  IonGrid,
+  IonRow,
+  IonToast,
 } from '@ionic/angular/standalone';
+import { AuthService } from 'src/app/supabase/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-usersettings',
@@ -16,6 +25,13 @@ import {
   styleUrls: ['./usersettings.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
+    IonRow,
+    IonGrid,
+    IonInput,
+    IonLabel,
+    IonBackButton,
+    IonButtons,
     IonButton,
     IonIcon,
     IonContent,
@@ -27,7 +43,48 @@ import {
   ],
 })
 export class UsersettingsPage implements OnInit {
-  constructor() {}
+  username: string = '';
+  firstname: string = '';
+  lastname: string = '';
+  email: string = '';
+  isToastOpen: boolean = false;
+  toastMessage: string = '';
+  constructor(private authService: AuthService, private router: Router) {
+    this.authService
+      .getUser()
+      .then((user) => {
+        console.log('User:', user);
+        if (!user) {
+          // If a client still somehow manages to navigate here without being logged in, redirect them to the signup page.
+          this.router.navigate(['/signup']);
+          return;
+        }
+        this.username = user.user_metadata['username'] || '';
+        this.firstname = user.user_metadata['firstname'] || '';
+        this.lastname = user.user_metadata['lastname'] || '';
+        this.email = user.email || '';
+      })
+      .catch((error) => {
+        // Handle error if user fetching fails
+        console.error('Error fetching user:', error);
+      });
+  }
 
+  changePersonalData() {
+    this.authService
+      .changePersonalData(this.username, this.firstname, this.lastname)
+      .then((resp) => {
+        console.log(resp);
+        this.toastMessage = 'Personal data updated successfully!';
+        this.setOpen(true);
+      })
+      .catch((error) => {
+        this.toastMessage = 'Error updating personal data';
+        this.setOpen(true);
+      });
+  }
+  setOpen(isOpen: boolean) {
+    this.isToastOpen = isOpen;
+  }
   ngOnInit() {}
 }
