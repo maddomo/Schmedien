@@ -1,0 +1,29 @@
+import { Injectable } from '@angular/core';
+import { ClientService } from '../client.service';
+import { SupabaseClient } from '@supabase/supabase-js';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ReviewQueryService {
+  private supabase: SupabaseClient;
+  constructor(private clientService: ClientService) {
+    this.supabase = clientService.supabase;
+  }
+
+  async getReview(id: string) {
+    const { data, error } = await this.supabase
+      .from('Review')
+      .select('*')
+      .eq('id', id);
+
+    if (error) throw error;
+    return data;
+  }
+
+  async getAllReviews() {
+    const { data, error } = await this.supabase.from('Review').select('*');
+    if (error) throw error;
+    return data;
+  }
+}

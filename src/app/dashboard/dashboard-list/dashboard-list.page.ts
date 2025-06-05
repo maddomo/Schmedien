@@ -1,6 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {
   IonContent,
   IonHeader,
@@ -132,7 +133,10 @@ export class DashboardListPage {
     },
   ];
 
-  constructor(private modalController: ModalController) {}
+  constructor(
+    private modalController: ModalController,
+    private router: Router
+  ) {}
   filteredCardList = this.CardList;
   tagsList: String[] = [];
 
@@ -198,5 +202,9 @@ export class DashboardListPage {
       this.#searchbar.value = '';
     }
     this.tagsList = [];
+  }
+
+  viewReview(id: number) {
+    this.router.navigate(['review-details', { id: id }]);
   }
 }

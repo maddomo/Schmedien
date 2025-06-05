@@ -43,7 +43,7 @@
     <ion-row>
       @for (card of filteredCardList; track card.id) {
       <ion-col size="6">
-        <app-media-card [card]="card"></app-media-card>
+          <app-media-card (click)="viewReview(card.id)" [card]="card"></app-media-card>
       </ion-col>
       }
     </ion-row>
