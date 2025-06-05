@@ -89,6 +89,7 @@ export class TradeListPage implements OnInit {
 
   filteredTradeList = this.trade_list;
   tagsList: String[] = [];
+  sort_id = 1;
 
   ngOnInit() {}
   getAmountOfMedia(media_id: number): number {
@@ -182,5 +183,20 @@ export class TradeListPage implements OnInit {
         trade.tag.some((t) => this.tagsList.includes(t))
       );
     }
+  }
+  sort(sort_id: number, media_id?: number) {
+    if (sort_id === 1) {
+      this.filteredTradeList = [...this.filteredTradeList].sort((a, b) =>
+        a.title.localeCompare(b.title)
+      );
+    } else if (sort_id === 2) {
+      this.filteredTradeList = [...this.filteredTradeList].sort((a, b) =>
+        b.title.localeCompare(a.title)
+      );
+    }
+  }
+  toggleSortOrder() {
+    this.sort_id = this.sort_id === 1 ? 2 : 1;
+    this.sort(this.sort_id);
   }
 }

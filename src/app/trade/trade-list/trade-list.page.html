@@ -20,6 +20,13 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <div class="upper-sort-content">
+    <div class="sort-container" (click)="toggleSortOrder()">
+      <ion-icon name="swap-vertical-outline" class="sort-icon"></ion-icon>
+      <span class="sort-label">Sort by</span>
+      <span class="sort-order">{{ sort_id === 1 ? 'A - Z' : 'Z - A' }}</span>
+    </div>
+  </div>
   <div class="upper-content">
     <ion-button class="filter-button" (click)="selectTags()">
       <ion-icon slot="start" name="filter-outline"></ion-icon>
