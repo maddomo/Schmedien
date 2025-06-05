@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { EdgefunctionUploadService } from '../edgefunction-upload.service';
 import {
   FormsModule,
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
 import {
   IonContent,
@@ -19,6 +21,7 @@ import {
   IonIcon,
   IonButtons,
   IonBackButton,
+  IonText,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
@@ -28,6 +31,7 @@ import { UploadDataService } from '../upload-data.service';
   styleUrls: ['./upload-step2.page.scss'],
   standalone: true,
   imports: [
+    IonText,
     IonBackButton,
     IonButtons,
     IonIcon,
@@ -54,13 +58,17 @@ export class UploadStep2Page implements OnInit {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private dataService: UploadDataService
+    private dataService: UploadDataService,
+    private edgeFunctionUploadService: EdgefunctionUploadService
   ) {
     this.step1Data = this.dataService.getAllData().step1 || {};
     this.form = this.fb.group({
-      rating: [''],
-      ratingStars: [''],
-      description: [''],
+      rating: ['', Validators.required],
+      ratingStars: [
+        '',
+        [Validators.required, Validators.min(0), Validators.max(5)],
+      ],
+      description: ['', Validators.required],
     });
   }
 
@@ -73,13 +81,33 @@ export class UploadStep2Page implements OnInit {
     }
   }
 
-  submit() {
+  async submit() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched(); // Zeigt die Fehler
+      return;
+    }
+
     const finalData = {
       ...this.step1Data,
       ...this.form.value,
     };
+    const mediaData = {
+      title: finalData.title,
+      author: finalData.author,
+      type: finalData.type,
+      releasedate: finalData.year,
+      genre: finalData.tags,
+      description: this.form.value.description,
+      rating: this.form.value.rating,
+      ratingStars: this.form.value.ratingStars,
+    };
 
-    console.log('Gesamte Daten: ', finalData);
+    try {
+      await this.edgeFunctionUploadService.mediaUpload(mediaData);
+      console.log('Upload Erfolgreich');
+    } catch (error) {
+      console.error('Fehler beim Hoclasem', error);
+    }
   }
 
   back() {
