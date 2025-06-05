@@ -5,6 +5,7 @@ import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
 import {
   IonContent,
@@ -21,11 +22,13 @@ import {
   IonButtons,
   IonBackButton,
   IonIcon,
+  IonText,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
 import { debounceTime } from 'rxjs/operators';
+import { EdgefunctionUploadService } from '../edgefunction-upload.service';
 
 @Component({
   selector: 'app-upload-step1',
@@ -33,6 +36,7 @@ import { debounceTime } from 'rxjs/operators';
   styleUrls: ['./upload-step1.page.scss'],
   standalone: true,
   imports: [
+    IonText,
     IonIcon,
     IonBackButton,
     IonButtons,
@@ -63,21 +67,26 @@ export class UploadStep1Page implements OnInit {
     private fb: FormBuilder,
     private router: Router,
     private dataService: UploadDataService,
-    private mediaSearch: MediaSearchService
+    private mediaSearch: MediaSearchService,
+    private edgeMovieApi: EdgefunctionUploadService
   ) {
     this.form = this.fb.group({
       image: [''],
-      type: [''],
-      title: [''],
-      author: [''],
-      year: [''],
-      tags: [''],
+      type: ['', Validators.required],
+      title: ['', Validators.required],
+      author: ['', Validators.required],
+      year: ['', Validators.required],
+      tags: ['', Validators.required],
     });
   }
 
   ngOnInit() {}
 
   nextStep() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched(); // Zeigt die Fehler
+      return;
+    }
     this.dataService.setData('step1', this.form.value);
     this.router.navigate(['upload-step2']);
   }
@@ -106,7 +115,7 @@ export class UploadStep1Page implements OnInit {
     }
   }
 
-  onSearchTitle() {
+  async onSearchTitle() {
     const title = this.form.get('title')?.value;
     const type = this.form.get('type')?.value?.toLowerCase();
 
@@ -114,23 +123,25 @@ export class UploadStep1Page implements OnInit {
 
     if (type === 'film' || type === 'serie') {
       const apiType = type === 'film' ? 'movie' : 'series';
-      this.mediaSearch.searchMedia(title, apiType).subscribe((data) => {
-        if (data && data.response !== 'False') {
-          const imageUrl = data.Poster || null;
-          this.imagePreview = imageUrl;
-          this.dataService.setData('description', data.Plot);
-          this.form.patchValue({
-            title: data.Title || '',
-            author: data.Writer || '',
-            year: data.Year || '',
-            tags: data.Genre || '',
-            image: imageUrl,
-          });
-        } else {
-          console.log('nichts gefunden');
+      (await this.edgeMovieApi.searchMedia(title, apiType)).subscribe(
+        (data) => {
+          if (data && data.response !== 'False') {
+            const imageUrl = data.Poster || null;
+            this.imagePreview = imageUrl;
+            this.dataService.setData('description', data.Plot);
+            this.form.patchValue({
+              title: data.Title,
+              author: data.Writer,
+              year: data.Year,
+              tags: data.Genre,
+              image: imageUrl,
+            });
+          } else {
+            console.log('nichts gefunden');
+          }
+          console.log(data);
         }
-        console.log(data);
-      });
+      );
     } else if (type === 'buch') {
       this.mediaSearch.searchBook(title).subscribe((response) => {
         const item = response.items?.[0];
