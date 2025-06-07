@@ -8,7 +8,6 @@ import {
   IonGrid,
   IonRow,
   IonInputPasswordToggle,
-  IonImg,
   IonText,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
@@ -21,7 +20,6 @@ import { AuthService } from 'src/app/supabase/auth.service';
   standalone: true,
   imports: [
     IonText,
-    IonImg,
     IonRow,
     IonGrid,
     IonInput,
@@ -49,7 +47,7 @@ export class SigninPage implements OnInit {
       this.errors.set('passwordEmpty', 'Das Passwort darf nicht leer sein');
     }
 
-    // If no errors, proceed with sign-up
+    // If no errors, proceed with sign-in
     if (this.errors.size === 0) {
       await this.authService
         .signInWithEmail(this.email, this.password)
