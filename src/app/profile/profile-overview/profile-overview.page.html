@@ -1,36 +1,39 @@
 <ion-content>
+  @if(isLoading){
+  <div class="loading-info">
+    <h2>Lade Benutzerdaten...</h2>
+  </div>
+  } @else{
   <div class="profile-header ion-padding" color="background">
     <div class="profile-header-content">
-      <ng-container *ngIf="showUserData() as user">
-        <div class="profile-picture-container">
-          <img src="" alt="" class="profile-picture" />
-          <ion-icon
-            name="add-circle"
-            class="edit-icon"
-            color="foreground"
-          ></ion-icon>
-        </div>
+      <div class="profile-picture-container">
+        <img src="" alt="" class="profile-picture" />
+        <ion-icon
+          name="add-circle"
+          class="edit-icon"
+          color="foreground"
+        ></ion-icon>
+      </div>
 
-        <div class="profile-info">
-          <h2 class="username">{{ user.username }}</h2>
-          <p class="review-count">12 Rezensionen</p>
-          <ion-button
-            size="small"
-            fill="outline"
-            color="primary"
-            (click)="editProfile()"
-          >
-            Bearbeiten
-          </ion-button>
-        </div>
-      </ng-container>
+      <div class="profile-info">
+        <h2 class="username">{{ userItem.username }}</h2>
+        <p class="review-count">{{getUserMediaData().length}} Rezensionen</p>
+        <ion-button
+          size="small"
+          fill="outline"
+          color="primary"
+          (click)="editProfile()"
+        >
+          Bearbeiten
+        </ion-button>
+      </div>
     </div>
   </div>
 
   <div class="profile-content">
-    @if(dummyCards.length === 0){
+    @if(getUserMediaData().length === 0){
     <div class="emptyFilteredList">
-      <h2>Das Medium wurde nicht gefunden</h2>
+      <h2>Medien wurde nicht gefunden</h2>
     </div>
     }
     <ion-grid>
@@ -44,5 +47,6 @@
       </ion-row>
     </ion-grid>
   </div>
+  }
 </ion-content>
 <app-navbar></app-navbar>
