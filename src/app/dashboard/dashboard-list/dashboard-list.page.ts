@@ -14,10 +14,8 @@ import {
   IonText,
 } from '@ionic/angular/standalone';
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
-//import { Card } from 'src/app/components/card/card.model';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
 import { ModalController } from '@ionic/angular';
-import { NavbarComponent } from '../../components/navbar/navbar.component';
 @Component({
   selector: 'app-dashboard-list',
   templateUrl: './dashboard-list.page.html',
@@ -38,7 +36,6 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
     MediaCardComponent,
     IonSearchbar,
     TagsPickerPage,
-    NavbarComponent,
   ],
   providers: [ModalController],
 })

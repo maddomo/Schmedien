@@ -11,7 +11,6 @@ import {
   IonCol,
 } from '@ionic/angular/standalone';
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
-import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
 
 @Component({
   selector: 'app-profile-overview',
@@ -28,7 +27,6 @@ import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
     CommonModule,
     FormsModule,
     MediaCardComponent,
-    NavbarComponent,
   ],
 })
 export class ProfileOverviewPage implements OnInit {
