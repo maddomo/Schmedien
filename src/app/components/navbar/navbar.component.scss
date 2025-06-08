@@ -6,7 +6,11 @@ ion-buttons {
   height: 100%;
   display: flex;
 }
-
+ion-tab-bar {
+  --min-height: 56px;
+  display: flex;
+  height: 56px;
+}
 ion-buttons ion-button {
   height: 100%;
   flex: 1;
