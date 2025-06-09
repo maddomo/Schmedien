@@ -19,6 +19,17 @@
           class="ratingTextarea"
         ></ion-textarea>
       </ion-item>
+
+      <ion-item
+        lines="none"
+        *ngIf="form.get('rating')?.invalid && form.get('rating')?.touched"
+      >
+        <ion-label color="danger" class="ion-text-wrap">
+          <ion-text color="danger">
+            <p>Rezension ist erforderlich</p>
+          </ion-text>
+        </ion-label>
+      </ion-item>
     </ion-card>
 
     <!-- Sterne-Eingabe (1–5) -->
@@ -35,6 +46,16 @@
           </ion-button>
         </div>
       </ion-item>
+      <ion-item
+        lines="none"
+        *ngIf="form.get('ratingStars')?.invalid && form.get('ratingStars')?.touched"
+      >
+        <ion-label color="danger" class="ion-text-wrap">
+          <ion-text color="danger">
+            <p>Sternenbewertung ist erforderlich</p>
+          </ion-text>
+        </ion-label>
+      </ion-item>
     </ion-card>
 
     <p class="section-title">BESCHREIBUNG</p>
@@ -46,6 +67,16 @@
           autoGrow="true"
           formControlName="description"
         ></ion-textarea>
+      </ion-item>
+      <ion-item
+        lines="none"
+        *ngIf="form.get('description')?.invalid && form.get('description')?.touched"
+      >
+        <ion-label color="danger" class="ion-text-wrap">
+          <ion-text color="danger">
+            <p>Beschreibung ist erforderlich</p>
+          </ion-text>
+        </ion-label>
       </ion-item>
     </ion-card>
 
