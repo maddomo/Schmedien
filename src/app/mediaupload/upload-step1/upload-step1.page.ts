@@ -27,7 +27,6 @@ import {
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
-import { debounceTime } from 'rxjs/operators';
 import { EdgefunctionUploadService } from '../edgefunction-upload.service';
 
 @Component({
@@ -157,7 +156,7 @@ export class UploadStep1Page implements OnInit {
           this.form.patchValue({
             title: info.title || '',
             author: (info.authors && info.authors.join(', ')) || '',
-            year: info.publishedDate?.slice(0, 4) || '',
+            year: info.publishedDate || '',
             tags: (info.categories && info.categories.join(', ')) || '',
             image: imageUrl,
           });

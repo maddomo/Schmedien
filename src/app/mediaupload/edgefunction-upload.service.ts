@@ -13,6 +13,7 @@ type MediaData = {
   description: string;
   rating: string;
   ratingStars: number;
+  image: string;
 };
 
 @Injectable({
