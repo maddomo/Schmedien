@@ -74,12 +74,17 @@ export class UsersettingsPage implements OnInit {
     this.authService
       .changePersonalData(this.username, this.firstname, this.lastname)
       .then((resp) => {
+        if (!resp.data.user) {
+          this.toastMessage = 'Fehler beim Aktualisieren der Daten';
+          this.setOpen(true);
+          return;
+        }
         console.log(resp);
-        this.toastMessage = 'Personal data updated successfully!';
+        this.toastMessage = 'Persönliche Daten geändert!';
         this.setOpen(true);
       })
-      .catch((error) => {
-        this.toastMessage = 'Error updating personal data';
+      .catch(() => {
+        this.toastMessage = 'Ein unerwarteter Fehler ist aufgetreten';
         this.setOpen(true);
       });
   }

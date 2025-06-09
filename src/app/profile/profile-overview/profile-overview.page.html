@@ -11,8 +11,10 @@
       </div>
 
       <div class="profile-info">
-        <h2 class="username">leckeier2008</h2>
-        <p class="review-count">12 Rezensionen</p>
+        <!-- Dummy data if user is offline, otherwise real data -->
+        <h2 class="username">Max Muster</h2>
+        <p class="review-count">99 Rezensionen</p>
+        @if(isSignedin) {
         <ion-button
           size="small"
           fill="outline"
@@ -20,6 +22,7 @@
           (click)="editProfile()"
           >Bearbeiten</ion-button
         >
+
         <ion-button
           size="small"
           fill="outline"
@@ -27,6 +30,15 @@
           (click)="logout()"
           >Abmelden</ion-button
         >
+        } @else {
+        <ion-button
+          size="small"
+          fill="outline"
+          color="primary"
+          (click)="signin()"
+          >Anmelden</ion-button
+        >
+        }
       </div>
     </div>
   </div>
@@ -47,5 +59,11 @@
       </ion-row>
     </ion-grid>
   </div>
+  <ion-toast
+    [isOpen]="isToastOpen"
+    [message]="toastMessage"
+    [duration]="3000"
+    (didDismiss)="setOpen(false)"
+  ></ion-toast>
 </ion-content>
 <app-navbar></app-navbar>

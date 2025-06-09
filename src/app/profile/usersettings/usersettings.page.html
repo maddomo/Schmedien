@@ -27,6 +27,7 @@
     <h2>Persönliche Informationen</h2>
     <ion-row>
       <ion-input
+        [(ngModel)]="username"
         [value]="username"
         label="Nutzername"
         label-placement="stacked"
@@ -35,6 +36,7 @@
     </ion-row>
     <ion-row>
       <ion-input
+        [(ngModel)]="firstname"
         [value]="firstname"
         label="Vorname"
         label-placement="stacked"
@@ -43,6 +45,7 @@
     </ion-row>
     <ion-row>
       <ion-input
+        [(ngModel)]="lastname"
         [value]="lastname"
         label="Nachname"
         label-placement="stacked"

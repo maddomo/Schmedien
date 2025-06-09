@@ -9,6 +9,7 @@ import {
   IonGrid,
   IonRow,
   IonCol,
+  IonToast,
 } from '@ionic/angular/standalone';
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
 import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
@@ -20,6 +21,7 @@ import { AuthService } from 'src/app/supabase/auth.service';
   styleUrls: ['./profile-overview.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
     IonCol,
     IonRow,
     IonGrid,
@@ -33,7 +35,16 @@ import { AuthService } from 'src/app/supabase/auth.service';
   ],
 })
 export class ProfileOverviewPage implements OnInit {
-  constructor(private router: Router, private authService: AuthService) {}
+  isToastOpen = false;
+  toastMessage = '';
+  // doesn't work properly
+  isSignedin: boolean = false;
+
+  constructor(private router: Router, private authService: AuthService) {
+    authService
+      .session()
+      .then((resp) => (this.isSignedin = !!resp.data.session));
+  }
 
   public dummyCards = [
     {
@@ -123,9 +134,24 @@ export class ProfileOverviewPage implements OnInit {
   }
 
   logout() {
+    this.authService
+      .signOut()
+      .then(() => {
+        this.toastMessage = 'Erfolgreich ausgeloggt!';
+        this.isToastOpen = true;
+        // ADD refresh, if usre data persists
+      })
+      .catch(() => {
+        this.toastMessage = 'Fehler beim Ausloggen';
+        this.isToastOpen = true;
+      });
+  }
+  signin() {
     this.router.navigate(['signin']);
-    this.authService.signOut();
   }
 
+  setOpen(isOpen: boolean) {
+    this.isToastOpen = isOpen;
+  }
   ngOnInit() {}
 }
