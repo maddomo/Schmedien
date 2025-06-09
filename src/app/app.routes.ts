@@ -69,4 +69,33 @@ export const routes: Routes = [
         (m) => m.UploadStep2Page
       ),
   },
+  {
+    path: 'trade-list',
+    loadComponent: () =>
+      import('./trade/trade-list/trade-list.page').then((m) => m.TradeListPage),
+  },
+  {
+    path: 'chat',
+    loadComponent: () =>
+      import('./trade/chat/chat.page').then((m) => m.ChatPage),
+  },
+  {
+    path: 'landingpage',
+    loadComponent: () =>
+      import('./landingpage/landingpage.page').then((m) => m.LandingpagePage),
+  },
+  {
+    path: 'media-list-details',
+    loadComponent: () =>
+      import('./medialist/media-list-details/media-list-details.page').then(
+        (m) => m.MediaListDetailsPage
+      ),
+  },
+  {
+    path: 'media-details',
+    loadComponent: () =>
+      import('./mediadetails/media-details/media-details.page').then(
+        (m) => m.MediaDetailsPage
+      ),
+  },
 ];

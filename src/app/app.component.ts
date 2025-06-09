@@ -20,6 +20,10 @@ import {
   starOutline,
   filterOutline,
   searchOutline,
+  arrowForward,
+  closeCircleOutline,
+  swapVerticalOutline,
+  pencil,
 } from 'ionicons/icons';
 
 @Component({
@@ -48,6 +52,10 @@ export class AppComponent {
       star,
       filterOutline,
       searchOutline,
+      arrowForward,
+      closeCircleOutline,
+      swapVerticalOutline,
+      pencil,
     });
   }
 }

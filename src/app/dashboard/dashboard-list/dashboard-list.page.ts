@@ -199,4 +199,14 @@ export class DashboardListPage {
     }
     this.tagsList = [];
   }
+
+  removeTags(tag: String) {
+    this.tagsList = this.tagsList.filter((t) => t !== tag);
+    if (this.tagsList.length === 0) this.filteredCardList = this.CardList;
+    else {
+      this.filteredCardList = this.CardList.filter((card) =>
+        card.tag.some((t) => this.tagsList.includes(t))
+      );
+    }
+  }
 }
