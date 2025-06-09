@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import {
   IonContent,
   IonButton,
@@ -9,9 +9,12 @@ import {
   IonGrid,
   IonRow,
   IonCol,
+  IonToast,
 } from '@ionic/angular/standalone';
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
 import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
+import { AuthService } from 'src/app/supabase/auth.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-profile-overview',
@@ -19,6 +22,7 @@ import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
   styleUrls: ['./profile-overview.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
     IonCol,
     IonRow,
     IonGrid,
@@ -32,7 +36,17 @@ import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
   ],
 })
 export class ProfileOverviewPage implements OnInit {
-  constructor(private router: Router) {}
+  isToastOpen = false;
+  toastMessage = '';
+  // doesn't work properly
+  isSignedin: boolean = false;
+  private routerSubscription: Subscription | undefined;
+
+  constructor(private router: Router, private authService: AuthService) {
+    authService
+      .session()
+      .then((resp) => (this.isSignedin = !!resp.data.session));
+  }
 
   public dummyCards = [
     {
@@ -121,5 +135,38 @@ export class ProfileOverviewPage implements OnInit {
     this.router.navigate(['usersettings']);
   }
 
-  ngOnInit() {}
+  checkUserSession() {
+    this.authService.session().then((resp) => {
+      this.isSignedin = !!resp.data.session;
+    });
+  }
+
+  logout() {
+    this.authService
+      .signOut()
+      .then(() => {
+        this.toastMessage = 'Erfolgreich ausgeloggt!';
+        this.isToastOpen = true;
+        this.isSignedin = false;
+      })
+      .catch(() => {
+        this.toastMessage = 'Fehler beim Ausloggen';
+        this.isToastOpen = true;
+      });
+  }
+  signin() {
+    this.router.navigate(['signin']);
+  }
+
+  setOpen(isOpen: boolean) {
+    this.isToastOpen = isOpen;
+  }
+  ngOnInit() {
+    // Listen for navigation events
+    this.routerSubscription = this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd && event.url === '/profile-overview') {
+        this.checkUserSession();
+      }
+    });
+  }
 }

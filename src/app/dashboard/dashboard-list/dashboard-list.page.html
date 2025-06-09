@@ -55,5 +55,11 @@
       }
     </ion-row>
   </ion-grid>
+  <ion-toast
+    [isOpen]="isToastOpen"
+    [message]="toastMessage"
+    [duration]="3000"
+    (didDismiss)="setOpen(false)"
+  ></ion-toast>
 </ion-content>
 <app-navbar></app-navbar>
