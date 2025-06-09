@@ -9,20 +9,20 @@
 
 <ion-content class="ion-padding">
   <form [formGroup]="form">
-    <div class="image-upload-box" (click)="triggerImageInput()">
+    <div class="image-upload-box">
       <img *ngIf="imagePreview" [src]="imagePreview" class="image-preview" />
-      <div *ngIf="!imagePreview" class="plus-sign">+</div>
-      <p class="upload-label">BILD HINZUFÜGEN</p>
+      <div
+        *ngIf="imagePreview === 'https://th.bing.com/th/id/R.b2ce5903728e7722f15202afa1bc120e?rik=3Vr%2bHCDLWTjK7g&pid=ImgRaw&r=0'"
+        class="overlay-text"
+      >
+        <ul>
+          <li>Wähle einen Typ</li>
+          <li>Gib deinen Titel ein</li>
+          <li>Drücke das Suchicon</li>
+          <li>Fülle den Rest aus</li>
+        </ul>
+      </div>
     </div>
-
-    <!-- Unsichtbarer File Input -->
-    <input
-      type="file"
-      accept="image/*"
-      #imageInput
-      hidden
-      (change)="onFileSelected($event)"
-    />
 
     <ion-card>
       <ion-item button (click)="openTypeSelect()">

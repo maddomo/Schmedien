@@ -1,6 +1,6 @@
 .image-upload-box {
   width: 100%;
-  height: 350px;
+  height: auto;
   background-color: #ddd;
   border-radius: 20px;
   display: flex;
@@ -9,7 +9,6 @@
   align-items: center;
   margin-bottom: 20px;
   text-align: center;
-  cursor: pointer;
   overflow: hidden;
   position: relative;
 }
@@ -20,9 +19,36 @@
   object-fit: cover;
 }
 
-.plus-sign {
-  font-size: 48px;
-  color: #555;
+/* Overlay mit Liste */
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  background-color: rgba(0, 0, 0, 0.4); /* halbtransparenter Hintergrund */
+  padding: 16px 24px;
+  border-radius: 12px;
+}
+
+/* Liste stylen */
+.overlay-text ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.overlay-text li {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.overlay-text li:last-child {
+  margin-bottom: 0;
 }
 
 .upload-label {

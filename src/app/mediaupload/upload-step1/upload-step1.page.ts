@@ -60,7 +60,8 @@ export class UploadStep1Page implements OnInit {
   @ViewChild('typeSelect') typeSelect!: IonSelect;
   @ViewChild('imageInput') imageInput!: ElementRef<HTMLInputElement>;
 
-  imagePreview: string | null = null;
+  imagePreview: string | null =
+    'https://th.bing.com/th/id/R.b2ce5903728e7722f15202afa1bc120e?rik=3Vr%2bHCDLWTjK7g&pid=ImgRaw&r=0';
 
   constructor(
     private fb: FormBuilder,
@@ -96,10 +97,6 @@ export class UploadStep1Page implements OnInit {
 
   focusInput(input: IonInput) {
     input.setFocus();
-  }
-
-  triggerImageInput() {
-    this.imageInput.nativeElement.click();
   }
 
   onFileSelected(event: Event) {
