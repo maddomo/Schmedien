@@ -40,6 +40,12 @@ export class AuthService {
   async session() {
     return await this.supabase.auth.getSession();
   }
+  async setSession(access_token: string, refresh_token?: string) {
+    return await this.supabase.auth.setSession({
+      access_token: access_token,
+      refresh_token: refresh_token || '',
+    });
+  }
   async getUser() {
     return (await this.supabase.auth.getUser()).data.user;
   }
@@ -58,6 +64,24 @@ export class AuthService {
         firstname: firstname,
         lastname: lastname,
       },
+    });
+  }
+  async changeEmail(email: string) {
+    const user = await this.getUser();
+    if (!user) {
+      throw new Error('No user is currently logged in.');
+    }
+    return await this.supabase.auth.updateUser({
+      email: email,
+    });
+  }
+  async changePassword(password: string) {
+    const user = await this.getUser();
+    if (!user) {
+      throw new Error('No user is currently logged in.');
+    }
+    return await this.supabase.auth.updateUser({
+      password: password,
     });
   }
 }

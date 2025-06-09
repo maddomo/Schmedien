@@ -76,3 +76,16 @@ ion-row {
   max-width: 90%; /* Ensure responsiveness */
   margin-bottom: 20px;
 }
+
+.block {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+ion-modal {
+  --height: 50%;
+  --width: 100%;
+}

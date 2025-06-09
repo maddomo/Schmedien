@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import {
   IonContent,
   IonButton,
@@ -14,6 +14,7 @@ import {
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
 import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
 import { AuthService } from 'src/app/supabase/auth.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-profile-overview',
@@ -39,6 +40,7 @@ export class ProfileOverviewPage implements OnInit {
   toastMessage = '';
   // doesn't work properly
   isSignedin: boolean = false;
+  private routerSubscription: Subscription | undefined;
 
   constructor(private router: Router, private authService: AuthService) {
     authService
@@ -133,13 +135,19 @@ export class ProfileOverviewPage implements OnInit {
     this.router.navigate(['usersettings']);
   }
 
+  checkUserSession() {
+    this.authService.session().then((resp) => {
+      this.isSignedin = !!resp.data.session;
+    });
+  }
+
   logout() {
     this.authService
       .signOut()
       .then(() => {
         this.toastMessage = 'Erfolgreich ausgeloggt!';
         this.isToastOpen = true;
-        // ADD refresh, if usre data persists
+        this.isSignedin = false;
       })
       .catch(() => {
         this.toastMessage = 'Fehler beim Ausloggen';
@@ -153,5 +161,12 @@ export class ProfileOverviewPage implements OnInit {
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;
   }
-  ngOnInit() {}
+  ngOnInit() {
+    // Listen for navigation events
+    this.routerSubscription = this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd && event.url === '/profile-overview') {
+        this.checkUserSession();
+      }
+    });
+  }
 }
