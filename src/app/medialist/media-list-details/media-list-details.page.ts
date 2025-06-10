@@ -6,6 +6,8 @@ import {
   IonHeader,
   IonTitle,
   IonToolbar,
+  IonButtons,
+  IonBackButton,
 } from '@ionic/angular/standalone';
 import { ActivatedRoute } from '@angular/router';
 
@@ -15,6 +17,8 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./media-list-details.page.scss'],
   standalone: true,
   imports: [
+    IonBackButton,
+    IonButtons,
     IonContent,
     IonHeader,
     IonTitle,
@@ -24,10 +28,18 @@ import { ActivatedRoute } from '@angular/router';
   ],
 })
 export class MediaListDetailsPage implements OnInit {
+  listName: string;
+  listId: string | null;
   constructor(private route: ActivatedRoute) {
-    const listId = route.snapshot.paramMap.get('id');
-    console.log(listId);
+    this.listId = '';
+    this.listName = '';
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.route.queryParams.subscribe((params) => {
+      this.listName = params['name'];
+    });
+
+    this.listId = this.route.snapshot.paramMap.get('id');
+  }
 }
