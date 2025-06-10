@@ -30,6 +30,7 @@ interface Medium {
   authorid?: number;
   userid: string;
   Review?: Review;
+  picurl?: string;
 }
 
 interface User {
@@ -90,7 +91,7 @@ export class ProfileOverviewPage implements OnInit {
       );
 
       //this.userItem = await this.userProfilQuery.test();
-      console.log('Benutzerdaten erfolgreich geladen:', this.userItem.username);
+      console.log('Benutzerdaten erfolgreich geladen:', this.userItem);
     } catch (err) {
       console.error('Fehler beim Laden des Benutzers:', err);
     } finally {
@@ -105,6 +106,7 @@ export class ProfileOverviewPage implements OnInit {
         title: medium.title ?? '',
         description: medium.description ?? '',
         type: medium.mediatype ?? '',
+        img: medium.picurl,
         review: Array.isArray(medium.Review)
           ? medium.Review[0]?.score ?? 0
           : medium.Review?.score ?? 0,
