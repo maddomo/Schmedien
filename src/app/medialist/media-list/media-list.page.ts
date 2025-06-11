@@ -115,8 +115,10 @@ export class MediaListPage implements OnInit {
     this.searchText = '';
   }
 
-  goToDetails(id: string) {
-    this.router.navigate(['media-list-details', { id: id }]);
+  goToDetails(id: string, name: string) {
+    this.router.navigate(['media-list-details', { id: id }], {
+      queryParams: { name: name },
+    });
   }
 
   get filteredLists(): MediaItem[] {
