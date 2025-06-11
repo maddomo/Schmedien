@@ -16,6 +16,7 @@ import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { Subscription } from 'rxjs';
+import { ImageService } from 'src/app/supabase/image.service';
 
 interface Review {
   id: number;
@@ -76,12 +77,15 @@ export class ProfileOverviewPage implements OnInit {
   isToastOpen = false;
   toastMessage = '';
   isSignedin: boolean = false;
+  profileImageUrl: string =
+    'https://avatar.iran.liara.run/public/boy?username=Ash';
   private routerSubscription: Subscription | undefined;
 
   constructor(
     private router: Router,
     private authService: AuthService,
-    private userProfilQuery: UserProfilQueriesService
+    private userProfilQuery: UserProfilQueriesService,
+    private imageService: ImageService
   ) {
     authService
       .session()
@@ -184,6 +188,8 @@ export class ProfileOverviewPage implements OnInit {
       this.userItem = await this.userProfilQuery.getUserWithMedia(
         this.userid // change it to userid if session is availabes
       );
+
+      this.profileImageUrl = await this.imageService.getImageUrl(this.userid);
 
       //this.userItem = await this.userProfilQuery.test();
       console.log('Benutzerdaten erfolgreich geladen:', this.userItem);

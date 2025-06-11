@@ -21,7 +21,8 @@ import {
 } from '@ionic/angular/standalone';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { Router } from '@angular/router';
-
+import { Camera, CameraResultType, Photo } from '@capacitor/camera';
+import { ImageService } from 'src/app/supabase/image.service';
 @Component({
   selector: 'app-usersettings',
   templateUrl: './usersettings.page.html',
@@ -34,7 +35,6 @@ import { Router } from '@angular/router';
     IonRow,
     IonGrid,
     IonInput,
-    IonLabel,
     IonBackButton,
     IonButtons,
     IonButton,
@@ -49,6 +49,7 @@ import { Router } from '@angular/router';
   ],
 })
 export class UsersettingsPage implements OnInit {
+  userId: string = '';
   username: string = '';
   firstname: string = '';
   lastname: string = '';
@@ -59,7 +60,13 @@ export class UsersettingsPage implements OnInit {
   errors = new Map<string, string>();
   isToastOpen: boolean = false;
   toastMessage: string = '';
-  constructor(private authService: AuthService, private router: Router) {
+  imageToUpload: string | undefined;
+  profileImageUrl: string | undefined;
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private imageService: ImageService
+  ) {
     this.authService
       .getUser()
       .then((user) => {
@@ -68,17 +75,23 @@ export class UsersettingsPage implements OnInit {
           this.router.navigate(['/signup']);
           return;
         }
+        this.userId = user.id;
         this.username = user.user_metadata['username'] || '';
         this.firstname = user.user_metadata['firstname'] || '';
         this.lastname = user.user_metadata['lastname'] || '';
         this.email = user.email || '';
+        this.imageService.getImageUrl(this.userId).then((url) => {
+          this.profileImageUrl = url;
+        });
       })
       .catch((error) => {
-        // Handle error if user fetching fails
-        console.error('Error fetching user:', error);
+        this.toastMessage = 'Fehler beim Laden der Benutzerdaten';
+        this.setOpen(true);
       });
   }
-
+  setOpen(isOpen: boolean) {
+    this.isToastOpen = isOpen;
+  }
   changePersonalData() {
     // Clear previous errors
     this.errors.clear();
@@ -106,9 +119,7 @@ export class UsersettingsPage implements OnInit {
         });
     }
   }
-  setOpen(isOpen: boolean) {
-    this.isToastOpen = isOpen;
-  }
+
   changePassword() {
     // Clear previous errors
     this.errors.clear();
@@ -177,6 +188,40 @@ export class UsersettingsPage implements OnInit {
         .catch(() => {
           this.toastMessage = 'Ein unerwarteter Fehler ist aufgetreten';
           this.setOpen(true);
+        });
+    }
+  }
+  async takePicture() {
+    await Camera.getPhoto({
+      quality: 90,
+      allowEditing: true,
+      resultType: CameraResultType.Base64,
+    }).then((image) => {
+      if (image && image.base64String) {
+        this.imageToUpload = image.base64String;
+      }
+    });
+  }
+  uploadImage() {
+    if (this.imageToUpload) {
+      this.imageService
+        .uploadImage(this.userId, this.imageToUpload)
+        .then((response) => {
+          if (response.error) {
+            this.toastMessage = 'Fehler beim Hochladen des Bildes';
+            this.setOpen(true);
+            return;
+          }
+          this.toastMessage = 'Profilbild erfolgreich hochgeladen!';
+          this.setOpen(true);
+          // Fetch the updated image URL and force a refresh
+          this.imageService.getImageUrl(this.userId).then((url) => {
+            this.profileImageUrl = `${url}?t=${new Date().getTime()}`; // Append a timestamp to force refresh
+          });
+          setTimeout(() => {
+            // Clear the image after upload
+            this.imageToUpload = undefined;
+          }, 500);
         });
     }
   }
