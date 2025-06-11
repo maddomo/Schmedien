@@ -29,7 +29,6 @@ import {
   IonFabButton,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
-import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
 
 interface MediaItem {
   id: string;
@@ -67,7 +66,6 @@ interface MediaItem {
     IonToolbar,
     CommonModule,
     FormsModule,
-    NavbarComponent,
   ],
 })
 export class MediaListPage implements OnInit {

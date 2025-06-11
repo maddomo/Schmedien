@@ -1,8 +1,8 @@
-<ion-footer class="footer-shadow">
-  <ion-toolbar color="background">
+<ion-tabs>
+  <ion-tab-bar slot="bottom" class="background">
     <ion-buttons style="display: flex; flex: 1; justify-content: space-between">
       <!--Dashboard-->
-      <ion-button
+      <ion-tab-button
         expand="block"
         style="flex: 1; justify-content: center"
         (click)="navigateTo('dashboard-list')"
@@ -10,10 +10,10 @@
         <ion-icon
           [name]="isActive('/dashboard-list') ? 'home' : 'home-outline'"
         ></ion-icon>
-      </ion-button>
+      </ion-tab-button>
 
       <!--Lists-->
-      <ion-button
+      <ion-tab-button
         class="custom-hover"
         expand="block"
         style="flex: 1; justify-content: center"
@@ -22,10 +22,10 @@
         <ion-icon
           [name]="isActive('/medialist') ? 'list' : 'list-outline'"
         ></ion-icon>
-      </ion-button>
+      </ion-tab-button>
 
       <!--Add-->
-      <ion-button
+      <ion-tab-button
         expand="block"
         style="flex: 1; justify-content: center"
         (click)="navigateTo('upload-step1')"
@@ -33,10 +33,10 @@
         <ion-icon
           [name]="isActive('/add') ? 'add-circle' : 'add-circle-outline'"
         ></ion-icon>
-      </ion-button>
+      </ion-tab-button>
 
       <!--Trade-->
-      <ion-button
+      <ion-tab-button
         expand="block"
         style="flex: 1; justify-content: center"
         (click)="navigateTo('trade-list')"
@@ -44,10 +44,10 @@
         <ion-icon
           [name]="isActive('/trade') ? 'people' : 'people-outline'"
         ></ion-icon>
-      </ion-button>
+      </ion-tab-button>
 
       <!--Profile-->
-      <ion-button
+      <ion-tab-button
         expand="block"
         style="flex: 1; justify-content: center"
         (click)="navigateTo('profile-overview')"
@@ -55,7 +55,7 @@
         <ion-icon
           [name]="isActive('/profile') ? 'person' : 'person-outline'"
         ></ion-icon>
-      </ion-button>
+      </ion-tab-button>
     </ion-buttons>
-  </ion-toolbar>
-</ion-footer>
+  </ion-tab-bar>
+</ion-tabs>

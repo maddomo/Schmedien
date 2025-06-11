@@ -9,6 +9,11 @@
         <ion-icon slot="icon-only" name="search"></ion-icon>
       </ion-button>
     </ion-buttons>
+    <ion-buttons slot="start">
+      <ion-button (click)="shareList()">
+        <ion-icon slot="icon-only" name="share-social-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
   <ion-toolbar *ngIf="showSearchbar">
     <ion-searchbar
@@ -45,4 +50,12 @@
       </ion-row>
     </ion-grid>
   </div>
+  <ion-toast>
+    <ion-toast
+      [isOpen]="isToastOpen"
+      message="{{ toastMessage }}"
+      [duration]="3000"
+      (didDismiss)="setOpen(false)"
+    ></ion-toast>
+  </ion-toast>
 </ion-content>

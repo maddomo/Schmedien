@@ -2,18 +2,19 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 import {
-  IonToolbar,
-  IonFooter,
   IonButtons,
-  IonButton,
   IonIcon,
+  IonTabs,
+  IonTabBar,
+  IonTabButton,
 } from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-navbar',
+  standalone: true,
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss'],
-  imports: [IonIcon, IonButton, IonButtons, IonFooter, IonToolbar],
+  imports: [IonTabButton, IonTabBar, IonTabs, IonIcon, IonButtons],
 })
 export class NavbarComponent implements OnInit {
   constructor(public router: Router) {}

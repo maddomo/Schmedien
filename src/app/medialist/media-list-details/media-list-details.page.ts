@@ -14,10 +14,12 @@ import {
   IonButton,
   IonIcon,
   IonSearchbar,
+  IonToast,
 } from '@ionic/angular/standalone';
-import { ActivatedRoute } from '@angular/router';
 import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-querie.service';
 import { MediaCardComponent } from 'src/app/components/card/media-card/media-card.component';
+import { ActivatedRoute } from '@angular/router';
+import { Share } from '@capacitor/share';
 
 interface Review {
   id: number;
@@ -42,6 +44,7 @@ interface Medium {
   styleUrls: ['./media-list-details.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
     IonIcon,
     IonButton,
     IonCol,
@@ -57,6 +60,7 @@ interface Medium {
     FormsModule,
     MediaCardComponent,
     IonSearchbar,
+    IonToast,
   ],
 })
 export class MediaListDetailsPage implements OnInit {
@@ -66,6 +70,8 @@ export class MediaListDetailsPage implements OnInit {
   isLoading = true;
   showSearchbar = false;
   searchText: string = '';
+  toastMessage = '';
+  isToastOpen = false;
   constructor(
     private route: ActivatedRoute,
     private mediaListQuery: MedialistListQuerieService
@@ -142,5 +148,24 @@ export class MediaListDetailsPage implements OnInit {
 
   goToCardDetail(id: string) {
     console.log('not implemented yet', id);
+  }
+  shareList() {
+    Share.canShare().then((canShare) => {
+      if (canShare.value) {
+        Share.share({
+          title: this.listName,
+          text: `Schau dir diese Liste an: http:/localhost:8100/media-list-details;id=${this.listId}`,
+          dialogTitle: 'Liste teilen',
+        })
+          .then((v) => console.log('ok: ', v))
+          .catch((err) => console.log(err));
+      } else {
+        this.toastMessage = 'Teilen auf diesem Gerät ist nicht möglich';
+        this.isToastOpen = true;
+      }
+    });
+  }
+  setOpen(isOpen: boolean) {
+    this.isToastOpen = isOpen;
   }
 }
