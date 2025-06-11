@@ -25,6 +25,7 @@ import {
   closeCircleOutline,
   swapVerticalOutline,
   pencil,
+  shareSocialOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -58,6 +59,7 @@ export class AppComponent {
       closeCircleOutline,
       swapVerticalOutline,
       pencil,
+      shareSocialOutline,
     });
   }
 }

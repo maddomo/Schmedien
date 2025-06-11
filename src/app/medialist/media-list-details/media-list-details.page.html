@@ -1,6 +1,9 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>media-list-details</ion-title>
+    <ion-button (click)="shareList()">
+      <ion-icon slot="icon-only" name="share-social-outline"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
@@ -10,4 +13,12 @@
       <ion-title size="large">media-list-details</ion-title>
     </ion-toolbar>
   </ion-header>
+  <ion-toast>
+    <ion-toast
+      [isOpen]="isToastOpen"
+      message="{{ toastMessage }}"
+      [duration]="3000"
+      (didDismiss)="setOpen(false)"
+    ></ion-toast>
+  </ion-toast>
 </ion-content>

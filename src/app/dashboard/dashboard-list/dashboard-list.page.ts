@@ -12,16 +12,21 @@ import {
   IonButton,
   IonIcon,
   IonText,
+  IonToast,
 } from '@ionic/angular/standalone';
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
 import { ModalController } from '@ionic/angular';
+import { NavbarComponent } from '../../components/navbar/navbar.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from 'src/app/supabase/auth.service';
 @Component({
   selector: 'app-dashboard-list',
   templateUrl: './dashboard-list.page.html',
   styleUrls: ['./dashboard-list.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
     IonText,
     IonIcon,
     IonButton,
@@ -41,6 +46,8 @@ import { ModalController } from '@ionic/angular';
 })
 export class DashboardListPage {
   searchVisible = false;
+  isToastOpen = false;
+  toastMessage = '';
   #searchbar: IonSearchbar | undefined;
   @ViewChild('searchbar', { static: false }) searchbar!:
     | IonSearchbar
@@ -129,7 +136,12 @@ export class DashboardListPage {
     },
   ];
 
-  constructor(private modalController: ModalController) {}
+  constructor(
+    private modalController: ModalController,
+    private route: ActivatedRoute,
+    private authService: AuthService,
+    private router: Router
+  ) {}
   filteredCardList = this.CardList;
   tagsList: String[] = [];
 
@@ -205,5 +217,68 @@ export class DashboardListPage {
         card.tag.some((t) => this.tagsList.includes(t))
       );
     }
+  }
+  ngOnInit() {
+    // Extract query parameters from the URL fragment
+    const fragment = this.route.snapshot.fragment;
+
+    const accessToken = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('access_token'))
+      ?.split('=')[1];
+    const refreshToken = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('refresh_token'))
+      ?.split('=')[1];
+
+    const error = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('error'))
+      ?.split('=')[1];
+    const errorDescription = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('error_description'))
+      ?.split('=')[1];
+
+    const message = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('message'))
+      ?.split('=')[1];
+
+    if (accessToken && refreshToken && message) {
+      // Use the tokens to create a proper session
+      this.authService
+        .setSession(accessToken, refreshToken)
+        .then(() => {
+          this.toastMessage =
+            'Erfolgreich verifiziert oder E-Mail-Adresse geändert! Sie sind nun eingeloggt.';
+          this.isToastOpen = true;
+        })
+        .catch(() => {
+          this.toastMessage = 'Ein Fehler beim Verifizieren ist aufgetreten.';
+          this.isToastOpen = true;
+        });
+    } else if (error && errorDescription) {
+      // Display errors to the user
+      const decodedErrorDescription = decodeURIComponent(
+        errorDescription
+      ).replace(/\+/g, ' ');
+      this.toastMessage = `Ein Fehler ist aufgetreten: ${error}. Beschreibung: ${decodedErrorDescription}`;
+      this.isToastOpen = true;
+    }
+    if (message) {
+      // Display message to the user
+      const decodedMessage = decodeURIComponent(message).replace(/\+/g, ' ');
+      this.toastMessage = decodedMessage;
+      this.isToastOpen = true;
+    }
+    // Clear the fragment from the URL
+    this.router.navigate([], {
+      fragment: undefined,
+      replaceUrl: true,
+    });
+  }
+  setOpen(isOpen: boolean) {
+    this.isToastOpen = isOpen;
   }
 }

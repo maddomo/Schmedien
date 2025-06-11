@@ -1,5 +1,8 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
     <ion-title>Profil</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -11,32 +14,190 @@
     </ion-toolbar>
   </ion-header>
 
-  <div class="content_settings">
-    <div class="profile-picture">
-      <img src="" alt="" />
-      <ion-icon name="add-circle-outline" class="profile-edit-icon"></ion-icon>
+  <ion-grid class="center-content">
+    <div class="content_settings">
+      <div class="profile-header-content">
+        <div class="profile-picture-container">
+          @if(imageToUpload) {
+          <img
+            [src]="'data:image/jpeg;base64,' + imageToUpload"
+            alt="Profilbild"
+            class="profile-picture"
+          />
+          } @else {
+          <img
+            [src]="profileImageUrl"
+            alt="Profilbild"
+            class="profile-picture"
+          />
+          }
+          <ion-icon
+            name="add-circle"
+            class="edit-icon"
+            color="foreground"
+            (click)="takePicture()"
+          ></ion-icon>
+        </div>
+      </div>
+      @if (imageToUpload) {
+      <ion-button
+        style="margin-bottom: -20px; margin-top: 10px; width: 150px"
+        (click)="uploadImage()"
+        >BILD HINZUFÜGEN</ion-button
+      >
+      }
     </div>
-
-    <div class="info-block">
-      <h2>Persönliche Informationen</h2>
-      <label>Username</label>
-      <p>maxmuster007</p>
-      <label>Name</label>
-      <p>Max</p>
-      <label>Nachname</label>
-      <p>Mustermann</p>
-    </div>
-
-    <div class="info-block">
-      <h2>E-Mail Adresse</h2>
-      <label>E-Mail</label>
-      <p>maxmuster007l.de</p>
-      <ion-button>E-MAIL ÄNDERN</ion-button>
-    </div>
-
-    <div class="info-block">
-      <h2>Passwort</h2>
-      <ion-button>PASSWORT ÄNDERN</ion-button>
-    </div>
-  </div>
+    <h2>Persönliche Informationen</h2>
+    <ion-row>
+      <ion-input
+        [(ngModel)]="username"
+        [value]="username"
+        label="Nutzername"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+      @if (errors.get('usernameEmpty')) {
+      <ion-text color="danger">
+        <p class="ion-text-end ion-no-margin ion-padding-end">
+          {{ errors.get('usernameEmpty') }}
+        </p>
+      </ion-text>
+      }
+    </ion-row>
+    <ion-row>
+      <ion-input
+        [(ngModel)]="firstname"
+        [value]="firstname"
+        label="Vorname"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-input
+        [(ngModel)]="lastname"
+        [value]="lastname"
+        label="Nachname"
+        label-placement="stacked"
+        fill="outline"
+      ></ion-input>
+    </ion-row>
+    <ion-row
+      ><ion-button (click)="changePersonalData()"
+        >PERSÖNLICHE DATEN ÄNDERN</ion-button
+      ></ion-row
+    >
+    <ion-row></ion-row>
+    <ion-row></ion-row>
+    <ion-row
+      ><ion-button fill="outline" id="changeEmail"
+        >E-MAIL ÄNDERN</ion-button
+      ></ion-row
+    >
+    <ion-row
+      ><ion-button fill="outline" id="changePassword"
+        >PASSWORT ÄNDERN</ion-button
+      ></ion-row
+    >
+  </ion-grid>
+  <ion-modal
+    trigger="changeEmail"
+    [initialBreakpoint]="1"
+    [breakpoints]="[0, 1]"
+  >
+    <ng-template>
+      <ion-grid class="center-content">
+        <h2>E-Mail Ändern:</h2>
+        <ion-row>
+          <ion-input
+            [(ngModel)]="newEmail"
+            [value]="newEmail"
+            label="Neue E-Mail Adresse"
+            label-placement="stacked"
+            fill="outline"
+            (keyup.enter)="changeEmail()"
+          ></ion-input>
+          @if (errors.get('email')) {
+          <ion-text color="danger">
+            <p class="ion-text-end ion-no-margin ion-padding-end">
+              {{ errors.get('email') }}
+            </p>
+          </ion-text>
+          }
+        </ion-row>
+        <ion-row
+          ><ion-button (click)="changeEmail()"
+            >E-MAIL ÄNDERN</ion-button
+          ></ion-row
+        >
+      </ion-grid>
+    </ng-template>
+  </ion-modal>
+  <ion-modal
+    trigger="changePassword"
+    [initialBreakpoint]="1"
+    [breakpoints]="[0, 1]"
+  >
+    <ng-template>
+      <ion-grid class="center-content">
+        <h2>Passwort Ändern:</h2>
+        <ion-row>
+          <ion-input
+            required
+            [(ngModel)]="password"
+            placeholder="********"
+            type="password"
+            label="Passwort"
+            label-placement="stacked"
+            fill="outline"
+            ><ion-input-password-toggle slot="end"></ion-input-password-toggle
+          ></ion-input>
+          @if (errors.get('passwordEmpty')) {
+          <ion-text color="danger">
+            <p class="ion-text-end ion-no-margin ion-padding-end">
+              {{ errors.get('passwordEmpty') }}
+            </p>
+          </ion-text>
+          } @else if (errors.get('passwordTooShort')) {
+          <ion-text color="danger">
+            <p class="ion-text-end ion-no-margin ion-padding-end">
+              {{ errors.get('passwordTooShort') }}
+            </p>
+          </ion-text>
+          }
+        </ion-row>
+        <ion-row>
+          <ion-input
+            required
+            [(ngModel)]="passwordConfirm"
+            placeholder="********"
+            type="password"
+            label="Passwort bestätigen"
+            label-placement="stacked"
+            fill="outline"
+            (keyup.enter)="changePassword()"
+            ><ion-input-password-toggle slot="end"></ion-input-password-toggle
+          ></ion-input>
+          @if (errors.get('passwordNotMatching')) {
+          <ion-text color="danger">
+            <p class="ion-text-end ion-no-margin ion-padding-end">
+              {{ errors.get('passwordNotMatching') }}
+            </p>
+          </ion-text>
+          }
+        </ion-row>
+        <ion-row
+          ><ion-button (click)="changePassword()"
+            >PASSWORT ÄNDERN</ion-button
+          ></ion-row
+        >
+      </ion-grid>
+    </ng-template>
+  </ion-modal>
+  <ion-toast
+    [isOpen]="isToastOpen"
+    [message]="toastMessage"
+    [duration]="5000"
+    (didDismiss)="setOpen(false)"
+  ></ion-toast>
 </ion-content>
