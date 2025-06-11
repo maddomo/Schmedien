@@ -35,15 +35,15 @@
 
   @if(filteredCardList.length === 0){
   <div class="emptyFilteredList">
-    <h2>Das Medium wurde nicht gefunden</h2>
+    <h2>Keine Rezensionen gefunden.</h2>
     <button (click)="resetSearch()">Reset</button>
   </div>
   }
   <ion-grid>
     <ion-row>
-      @for (card of filteredCardList; track card.id) {
+      @for (review of filteredCardList; track review.id) {
       <ion-col size="6">
-          <app-media-card (click)="viewReview(card.id)" [card]="card"></app-media-card>
+          <app-review-card (click)="viewReview(review.id)" [card]="review"></app-review-card>
       </ion-col>
       }
     </ion-row>

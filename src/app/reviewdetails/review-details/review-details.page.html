@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/"></ion-back-button>
     </ion-buttons>
-    <ion-title>{{media.title}}</ion-title>
+    <ion-title>{{review.Medium?.title}}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -12,15 +12,15 @@
   <ion-list lines="none">
     <ion-item>
       <ion-avatar slot="start">
-        <img src="assets/avatar.png" alt="pb" />
+        <img src="https://picsum.photos/120" alt="pb" />
       </ion-avatar>
       <ion-label>
-        <h2>{{review.author}}</h2>
+        <h2>{{review.User?.username || "Unbekannter Nutzer"}}</h2>
       </ion-label>
     </ion-item>
     <ion-item>
        <ion-label>
-        <h2 style="font-weight: 600;">{{review.title}}</h2>
+        <h2 style="font-weight: 600; font-size:18px;">{{review.title}}</h2>
         <div class="card-list-stars">
           @for (i of [0, 1, 2, 3, 4]; track i) {
             <ion-icon
@@ -34,7 +34,7 @@
 
     <ion-item>
       <ion-label>
-        <p>{{review.body}}</p>
+      {{review.body}}
       </ion-label>
     </ion-item>
   </ion-list>

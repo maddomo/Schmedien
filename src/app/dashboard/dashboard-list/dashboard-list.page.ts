@@ -1,7 +1,8 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import {
   IonContent,
   IonHeader,
@@ -14,8 +15,7 @@ import {
   IonIcon,
   IonText,
 } from '@ionic/angular/standalone';
-import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
-//import { Card } from 'src/app/components/card/card.model';
+import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
 import { ModalController } from '@ionic/angular';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
@@ -36,110 +36,35 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
     IonGrid,
     IonRow,
     IonCol,
-    MediaCardComponent,
+    ReviewCardComponent,
     IonSearchbar,
     TagsPickerPage,
     NavbarComponent,
   ],
   providers: [ModalController],
 })
-export class DashboardListPage {
+export class DashboardListPage implements OnInit {
   searchVisible = false;
   #searchbar: IonSearchbar | undefined;
   @ViewChild('searchbar', { static: false }) searchbar!:
     | IonSearchbar
     | undefined;
 
-  private CardList = [
-    {
-      id: 1,
-      title: 'Der Herr der Ringe',
-      type: 'Buch',
-      description: 'J.R.R. Tolkien',
-      tag: ['Fantasy', 'Abenteuer'],
-      review: 5,
-    },
-    {
-      id: 2,
-      title: '1984',
-      type: 'Buch',
-      description: 'George Orwell',
-      tag: ['Dystopie', 'Roman'],
-      review: 4,
-    },
-    {
-      id: 3,
-      title: 'Harry Potter und der Stein der Weisen',
-      type: 'Buch',
-      description: 'J.K. Rowling',
-      tag: ['Fantasy', 'Jugendbuch'],
-      review: 5,
-    },
-    {
-      id: 4,
-      title: 'Die Verwandlung',
-      type: 'Buch',
-      description: 'Franz Kafka',
-      tag: ['Mystery', 'Roman'],
-      review: 4,
-    },
-    {
-      id: 5,
-      title: 'Sofies Welt',
-      type: 'Buch',
-      description: 'Jostein Gaarder',
-      tag: ['Philosophie', 'Sachbuch'],
-      review: 3,
-    },
-    {
-      id: 6,
-      title: 'Schuld und Sühne',
-      type: 'Buch',
-      description: 'Fjodor Dostojewski',
-      tag: ['Drama', 'Klassiker'],
-      review: 5,
-    },
-    {
-      id: 7,
-      title: 'Eine kurze Geschichte der Menschheit',
-      type: 'Buch',
-      description: 'Yuval Noah Harari',
-      tag: ['Geschichte', 'Sachbuch'],
-      review: 5,
-    },
-    {
-      id: 8,
-      title: 'Der goldene Kompass',
-      type: 'Buch',
-      description: 'Philip Pullman',
-      tag: ['Fantasy', 'Abenteuer'],
-      review: 4,
-    },
-    {
-      id: 9,
-      title: 'Der Alchimist',
-      type: 'Buch',
-      description: 'Paulo Coelho',
-      tag: ['Roman', 'Philosophie'],
-      review: 4,
-    },
-    {
-      id: 10,
-      title: 'Der Report der Magd',
-      type: 'Buch',
-      description: 'Margaret Atwood',
-      tag: ['Dystopie', 'Drama'],
-      review: 4,
-    },
-  ];
+  CardList: any[] = [];
 
   constructor(
     private modalController: ModalController,
-    private router: Router
+    private router: Router,
+    private reviewQueryService: ReviewQueryService
   ) {}
+
+  async ngOnInit() {
+    await this.loadReviews();
+  }
+
   filteredCardList = this.CardList;
   tagsList: String[] = [];
-
+  /*
   async selectTags() {
     const modal = await this.modalController.create({
       component: TagsPickerPage,
@@ -161,6 +86,9 @@ export class DashboardListPage {
 
     console.log('Gefilterte Tags:', selectedTags);
   }
+  */
+
+  async selectTags() {}
 
   toggleSearchbar() {
     this.searchVisible = !this.searchVisible;
@@ -206,5 +134,14 @@ export class DashboardListPage {
 
   viewReview(id: number) {
     this.router.navigate(['review-details', { id: id }]);
+  }
+
+  async loadReviews() {
+    try {
+      this.CardList = await this.reviewQueryService.getAllReviews();
+      this.filteredCardList = this.CardList;
+    } catch (error) {
+      console.log('error while loading reviews');
+    }
   }
 }

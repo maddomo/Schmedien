@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import {
   IonContent,
   IonHeader,
@@ -15,6 +16,21 @@ import {
   IonIcon,
   IonAvatar,
 } from '@ionic/angular/standalone';
+
+interface Review {
+  id: string;
+  title: string;
+  body: string;
+  score: number;
+  mediumid: string;
+  userid: string;
+  User?: {
+    username: string | null;
+  };
+  Medium?: {
+    title: string;
+  };
+}
 
 @Component({
   selector: 'app-review-details',
@@ -38,21 +54,43 @@ import {
   ],
 })
 export class ReviewDetailsPage implements OnInit {
-  constructor(private route: ActivatedRoute) {
-    const id = this.route.snapshot.paramMap.get('id');
-    console.log(id);
+  paramId: string | null = null;
+  review: Review = {
+    id: '',
+    title: '',
+    body: '',
+    score: 0,
+    mediumid: '',
+    userid: '',
+    User: {
+      username: '',
+    },
+    Medium: {
+      title: '',
+    },
+  };
+
+  constructor(
+    private route: ActivatedRoute,
+    private reviewQueryService: ReviewQueryService
+  ) {}
+
+  async ngOnInit() {
+    this.paramId = this.route.snapshot.paramMap.get('id');
+    if (this.paramId) {
+      await this.loadReview();
+    }
   }
 
-  review = {
-    title: 'Geht so',
-    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    score: 3,
-    author: 'Alex Arschanasjew',
-  };
-
-  media = {
-    title: 'Das Muschelessen',
-  };
-
-  ngOnInit() {}
+  async loadReview() {
+    if (!!this.paramId) {
+      try {
+        this.review = await this.reviewQueryService.getReview(this.paramId);
+      } catch (error) {
+        console.log('error while loading Review');
+      }
+    } else {
+      console.log('no id received');
+    }
+  }
 }

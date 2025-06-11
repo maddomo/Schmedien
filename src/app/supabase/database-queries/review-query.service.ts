@@ -14,15 +14,18 @@ export class ReviewQueryService {
   async getReview(id: string) {
     const { data, error } = await this.supabase
       .from('Review')
-      .select('*')
-      .eq('id', id);
+      .select('*, User(username), Medium(title)')
+      .eq('id', id)
+      .single();
 
     if (error) throw error;
     return data;
   }
 
   async getAllReviews() {
-    const { data, error } = await this.supabase.from('Review').select('*');
+    const { data, error } = await this.supabase
+      .from('Review')
+      .select('*, User(username), Medium(mediatype, title, genre, picurl)');
     if (error) throw error;
     return data;
   }

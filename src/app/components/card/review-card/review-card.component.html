@@ -1,0 +1,27 @@
+<ion-card class="card-list-card">
+  <ion-card-header class="card-list-header-section">
+    <img
+      class="card-list-image"
+      [ngSrc]="card.Medium.picurl || 'https://placehold.co/120x120?text=No+Image'"
+      alt="{{ card.title }}"
+      width="120"
+      height="120"
+    />
+  </ion-card-header>
+  <ion-card-content>
+    <ion-card-title class="card-list-title">{{ card.title }}</ion-card-title>
+    <div class="gap"></div>
+    <div class="card-list-description">{{ card.User?.username || 'Unbekannter Nutzer' }}</div>
+    <ion-card-title class="card-list-body">{{ card.body }}</ion-card-title>
+    @if (card.score !== undefined) {
+    <div class="card-list-stars">
+      @for (i of [0, 1, 2, 3, 4]; track i) {
+      <ion-icon
+        [attr.name]="i < card.score ? 'star' : 'star-outline'"
+        class="stars"
+      ></ion-icon>
+      }
+    </div>
+    }
+  </ion-card-content>
+</ion-card>
