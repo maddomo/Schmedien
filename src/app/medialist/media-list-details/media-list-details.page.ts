@@ -6,8 +6,12 @@ import {
   IonHeader,
   IonTitle,
   IonToolbar,
+  IonButton,
+  IonIcon,
+  IonToast,
 } from '@ionic/angular/standalone';
 import { ActivatedRoute } from '@angular/router';
+import { Share } from '@capacitor/share';
 
 @Component({
   selector: 'app-media-list-details',
@@ -15,6 +19,9 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./media-list-details.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
+    IonIcon,
+    IonButton,
     IonContent,
     IonHeader,
     IonTitle,
@@ -24,10 +31,30 @@ import { ActivatedRoute } from '@angular/router';
   ],
 })
 export class MediaListDetailsPage implements OnInit {
-  constructor(private route: ActivatedRoute) {
-    const listId = route.snapshot.paramMap.get('id');
-    console.log(listId);
-  }
+  listId = this.route.snapshot.paramMap.get('id');
+  ListName = 'dummy List Name';
+  toastMessage = '';
+  isToastOpen = false;
+  constructor(private route: ActivatedRoute) {}
 
+  shareList() {
+    Share.canShare().then((canShare) => {
+      if (canShare.value) {
+        Share.share({
+          title: this.ListName,
+          text: `Schau dir diese Liste an: http:/localhost:8100/media-list-details;id=${this.listId}`,
+          dialogTitle: 'Liste teilen',
+        })
+          .then((v) => console.log('ok: ', v))
+          .catch((err) => console.log(err));
+      } else {
+        this.toastMessage = 'Teilen auf diesem Gerät ist nicht möglich';
+        this.isToastOpen = true;
+      }
+    });
+  }
+  setOpen(isOpen: boolean) {
+    this.isToastOpen = isOpen;
+  }
   ngOnInit() {}
 }
