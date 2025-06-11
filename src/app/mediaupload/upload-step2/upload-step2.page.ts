@@ -100,9 +100,11 @@ export class UploadStep2Page implements OnInit {
       description: this.form.value.description,
       rating: this.form.value.rating,
       ratingStars: this.form.value.ratingStars,
+      image: finalData.image,
     };
 
     try {
+      console.log(mediaData);
       await this.edgeFunctionUploadService.mediaUpload(mediaData);
       console.log('Upload Erfolgreich');
     } catch (error) {

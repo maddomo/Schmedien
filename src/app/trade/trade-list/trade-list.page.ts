@@ -20,7 +20,6 @@ import {
 
 import { TradeService } from '../trade-service';
 import { ChatPage } from '../chat/chat.page';
-import { NavbarComponent } from '../../components/navbar/navbar.component';
 
 @Component({
   selector: 'app-trade-list',
@@ -41,7 +40,6 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
     IonToolbar,
     CommonModule,
     FormsModule,
-    NavbarComponent,
   ],
   providers: [ModalController],
 })

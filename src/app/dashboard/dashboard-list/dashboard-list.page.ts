@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import {
   IonContent,
@@ -14,17 +13,21 @@ import {
   IonButton,
   IonIcon,
   IonText,
+  IonToast,
 } from '@ionic/angular/standalone';
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
 import { ModalController } from '@ionic/angular';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from 'src/app/supabase/auth.service';
 @Component({
   selector: 'app-dashboard-list',
   templateUrl: './dashboard-list.page.html',
   styleUrls: ['./dashboard-list.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
     IonText,
     IonIcon,
     IonButton,
@@ -39,12 +42,13 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
     ReviewCardComponent,
     IonSearchbar,
     TagsPickerPage,
-    NavbarComponent,
   ],
   providers: [ModalController],
 })
 export class DashboardListPage implements OnInit {
   searchVisible = false;
+  isToastOpen = false;
+  toastMessage = '';
   #searchbar: IonSearchbar | undefined;
   @ViewChild('searchbar', { static: false }) searchbar!:
     | IonSearchbar
@@ -55,11 +59,72 @@ export class DashboardListPage implements OnInit {
   constructor(
     private modalController: ModalController,
     private router: Router,
-    private reviewQueryService: ReviewQueryService
+    private reviewQueryService: ReviewQueryService,
+    private authService: AuthService,
+    private route: ActivatedRoute
   ) {}
 
   async ngOnInit() {
     await this.loadReviews();
+
+    // Extract query parameters from the URL fragment
+    const fragment = this.route.snapshot.fragment;
+
+    const accessToken = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('access_token'))
+      ?.split('=')[1];
+    const refreshToken = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('refresh_token'))
+      ?.split('=')[1];
+
+    const error = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('error'))
+      ?.split('=')[1];
+    const errorDescription = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('error_description'))
+      ?.split('=')[1];
+
+    const message = fragment
+      ?.split('&')
+      .find((param) => param.startsWith('message'))
+      ?.split('=')[1];
+
+    if (accessToken && refreshToken && message) {
+      // Use the tokens to create a proper session
+      this.authService
+        .setSession(accessToken, refreshToken)
+        .then(() => {
+          this.toastMessage =
+            'Erfolgreich verifiziert oder E-Mail-Adresse geändert! Sie sind nun eingeloggt.';
+          this.isToastOpen = true;
+        })
+        .catch(() => {
+          this.toastMessage = 'Ein Fehler beim Verifizieren ist aufgetreten.';
+          this.isToastOpen = true;
+        });
+    } else if (error && errorDescription) {
+      // Display errors to the user
+      const decodedErrorDescription = decodeURIComponent(
+        errorDescription
+      ).replace(/\+/g, ' ');
+      this.toastMessage = `Ein Fehler ist aufgetreten: ${error}. Beschreibung: ${decodedErrorDescription}`;
+      this.isToastOpen = true;
+    }
+    if (message) {
+      // Display message to the user
+      const decodedMessage = decodeURIComponent(message).replace(/\+/g, ' ');
+      this.toastMessage = decodedMessage;
+      this.isToastOpen = true;
+    }
+    // Clear the fragment from the URL
+    this.router.navigate([], {
+      fragment: undefined,
+      replaceUrl: true,
+    });
   }
 
   filteredCardList = this.CardList;
@@ -156,5 +221,9 @@ export class DashboardListPage implements OnInit {
     } catch (error) {
       console.log('error while loading reviews');
     }
+  }
+
+  setOpen(isOpen: boolean) {
+    this.isToastOpen = isOpen;
   }
 }

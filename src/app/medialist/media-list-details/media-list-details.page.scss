@@ -1,0 +1,10 @@
+.loading-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--ion-color-medium);
+}

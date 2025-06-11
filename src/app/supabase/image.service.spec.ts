@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { UserQueryService } from './database-queries/user-query.service';
+import { ImageService } from './image.service';
 
-describe('DatabaseService', () => {
-  let service: UserQueryService;
+describe('ImagesService', () => {
+  let service: ImageService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(UserQueryService);
+    service = TestBed.inject(ImageService);
   });
 
   it('should be created', () => {

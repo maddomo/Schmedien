@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
-import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
 import { NgOptimizedImage } from '@angular/common';
 import { Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
@@ -62,7 +61,6 @@ interface Medium {
     CommonModule,
     FormsModule,
     MediaCardComponent,
-    NavbarComponent,
     NgOptimizedImage,
   ],
 })

@@ -1,44 +1,59 @@
 <ion-content>
-  @if(isLoading){
+  @if (isLoading) {
   <div class="loading-info">
     <h2>Lade Benutzerdaten...</h2>
   </div>
-  } @else{
+  } @else {
   <div class="profile-header ion-padding" color="background">
     <div class="profile-header-content">
       <div class="profile-picture-container">
-        <img src="" alt="" class="profile-picture" />
-        <ion-icon
-          name="add-circle"
-          class="edit-icon"
-          color="foreground"
-        ></ion-icon>
+        <img [src]="profileImageUrl" alt="" class="profile-picture" />
       </div>
 
       <div class="profile-info">
         <h2 class="username">{{ userItem.username }}</h2>
-        <p class="review-count">{{getUserMediaData().length}} Rezensionen</p>
+        <p class="review-count">{{ getUserMediaData().length }} Rezensionen</p>
+
+        @if (isSignedin) {
         <ion-button
           size="small"
           fill="outline"
           color="primary"
           (click)="editProfile()"
         >
-          Bearbeiten
+          Profil bearbeiten
         </ion-button>
+        <ion-button
+          size="small"
+          fill="outline"
+          color="primary"
+          (click)="logout()"
+        >
+          Abmelden
+        </ion-button>
+        } @else {
+        <ion-button
+          size="small"
+          fill="outline"
+          color="primary"
+          (click)="signin()"
+        >
+          Anmelden
+        </ion-button>
+        }
       </div>
     </div>
   </div>
 
   <div class="profile-content">
-    @if(getUserMediaData().length === 0){
+    @if (getUserMediaData().length === 0) {
     <div class="emptyFilteredList">
-      <h2>Medien wurde nicht gefunden</h2>
+      <h2>Medien wurden nicht gefunden</h2>
     </div>
-    }
+    } @else {
     <ion-grid>
       <ion-row>
-        @if (getUserMediaData().length > 1){ @for (card of getUserMediaData();
+        @if (getUserMediaData().length > 1) { @for (card of getUserMediaData();
         track card.id) {
         <ion-col size="6">
           <app-media-card [card]="card"></app-media-card>
@@ -46,7 +61,13 @@
         } }
       </ion-row>
     </ion-grid>
+    }
   </div>
   }
+  <ion-toast
+    [isOpen]="isToastOpen"
+    [message]="toastMessage"
+    [duration]="3000"
+    (didDismiss)="setOpen(false)"
+  ></ion-toast>
 </ion-content>
-<app-navbar></app-navbar>

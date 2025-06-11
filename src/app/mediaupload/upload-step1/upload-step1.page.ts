@@ -27,7 +27,6 @@ import {
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
-import { debounceTime } from 'rxjs/operators';
 import { EdgefunctionUploadService } from '../edgefunction-upload.service';
 
 @Component({
@@ -61,7 +60,8 @@ export class UploadStep1Page implements OnInit {
   @ViewChild('typeSelect') typeSelect!: IonSelect;
   @ViewChild('imageInput') imageInput!: ElementRef<HTMLInputElement>;
 
-  imagePreview: string | null = null;
+  imagePreview: string | null =
+    'https://th.bing.com/th/id/R.b2ce5903728e7722f15202afa1bc120e?rik=3Vr%2bHCDLWTjK7g&pid=ImgRaw&r=0';
 
   constructor(
     private fb: FormBuilder,
@@ -97,10 +97,6 @@ export class UploadStep1Page implements OnInit {
 
   focusInput(input: IonInput) {
     input.setFocus();
-  }
-
-  triggerImageInput() {
-    this.imageInput.nativeElement.click();
   }
 
   onFileSelected(event: Event) {
@@ -157,7 +153,7 @@ export class UploadStep1Page implements OnInit {
           this.form.patchValue({
             title: info.title || '',
             author: (info.authors && info.authors.join(', ')) || '',
-            year: info.publishedDate?.slice(0, 4) || '',
+            year: info.publishedDate || '',
             tags: (info.categories && info.categories.join(', ')) || '',
             image: imageUrl,
           });
