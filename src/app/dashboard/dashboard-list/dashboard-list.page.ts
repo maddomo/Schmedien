@@ -15,7 +15,6 @@ import {
   IonToast,
 } from '@ionic/angular/standalone';
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
-//import { Card } from 'src/app/components/card/card.model';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
 import { ModalController } from '@ionic/angular';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
@@ -42,7 +41,6 @@ import { AuthService } from 'src/app/supabase/auth.service';
     MediaCardComponent,
     IonSearchbar,
     TagsPickerPage,
-    NavbarComponent,
   ],
   providers: [ModalController],
 })
