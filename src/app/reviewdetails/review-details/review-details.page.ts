@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
+import { Router } from '@angular/router';
 import {
   IonContent,
   IonHeader,
@@ -15,6 +16,7 @@ import {
   IonLabel,
   IonIcon,
   IonAvatar,
+  IonButton,
 } from '@ionic/angular/standalone';
 
 interface Review {
@@ -38,6 +40,7 @@ interface Review {
   styleUrls: ['./review-details.page.scss'],
   standalone: true,
   imports: [
+    IonButton,
     IonAvatar,
     IonIcon,
     IonLabel,
@@ -72,7 +75,8 @@ export class ReviewDetailsPage implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private reviewQueryService: ReviewQueryService
+    private reviewQueryService: ReviewQueryService,
+    private router: Router
   ) {}
 
   async ngOnInit() {
@@ -92,5 +96,9 @@ export class ReviewDetailsPage implements OnInit {
     } else {
       console.log('no id received');
     }
+  }
+
+  viewMedia() {
+    this.router.navigate([]);
   }
 }
