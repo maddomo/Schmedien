@@ -1,7 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-querie.service';
+import { CreateListEdgeService } from '../create-list-edge.service';
+import { AuthService } from 'src/app/supabase/auth.service';
 import {
+  ToastController,
   AlertController,
   IonContent,
   IonHeader,
@@ -28,9 +32,11 @@ import { Router } from '@angular/router';
 import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
 
 interface MediaItem {
+  id: string;
+  createdat: string;
+  updatedat: string;
   name: string;
-  value: number;
-  id: number;
+  description: string;
 }
 
 @Component({
@@ -68,6 +74,8 @@ export class MediaListPage implements OnInit {
   showSearchbar = false;
   searchText = '';
   isEmpty = false;
+  userid = '';
+  listItems: MediaItem[] = [];
   #searchbar: IonSearchbar | undefined;
   @ViewChild(IonSearchbar)
   set searchbar(sb: IonSearchbar) {
@@ -77,18 +85,27 @@ export class MediaListPage implements OnInit {
     }
   }
 
-  dummyListitems = [
-    { name: 'Favorite', value: 12, id: 0 },
-    { name: 'Horror', value: 10, id: 1 },
-    { name: 'Daniels Dummkölpfe', value: 8, id: 2 },
-    { name: 'Mangas', value: 3, id: 3 },
-    { name: 'Star Wars', value: 4, id: 4 },
-  ];
+  constructor(
+    private router: Router,
+    private alertCtrl: AlertController,
+    private createListService: CreateListEdgeService,
+    private toastCtrl: ToastController,
+    private mediaListQuery: MedialistListQuerieService,
+    private authService: AuthService
+  ) {}
 
-  constructor(private router: Router, private alertCtrl: AlertController) {}
+  async ngOnInit() {
+    try {
+      const { data, error } = await this.authService.session();
+      if (error) throw error;
+      this.userid = data?.session?.user?.id || '';
 
-  ngOnInit() {
-    this.isEmpty = this.dummyListitems.length === 0;
+      this.listItems = await this.mediaListQuery.getList(this.userid);
+      this.isEmpty = this.listItems.length === 0;
+    } catch (err) {
+      console.error('Fehler beim Laden der Daten:', err);
+      this.isEmpty = true;
+    }
   }
 
   showSearchbarClick() {
@@ -100,22 +117,22 @@ export class MediaListPage implements OnInit {
     this.searchText = '';
   }
 
-  goToDetails() {
-    console.log('not implemented yet');
+  goToDetails(id: string) {
+    this.router.navigate(['media-list-details', { id: id }]);
   }
 
   get filteredLists(): MediaItem[] {
     const term = this.searchText.toLowerCase().trim();
     if (!term) {
-      return this.dummyListitems;
+      return this.listItems;
     }
-    return this.dummyListitems.filter((list) =>
+    return this.listItems.filter((list) =>
       list.name.toLowerCase().includes(term)
     );
   }
 
   //liste löschen
-  async deleteList(id: number | null, slidingItem: IonItemSliding) {
+  async deleteList(id: string, slidingItem: IonItemSliding) {
     const alert = await this.alertCtrl.create({
       header: 'Wollen Sie die Liste wirklich löschen?',
       message: '',
@@ -130,8 +147,10 @@ export class MediaListPage implements OnInit {
         {
           text: 'Löschen',
           role: 'destructive',
-          handler: () => {
-            console.log('not implemented yet');
+          handler: async () => {
+            await this.mediaListQuery.deleteList(id);
+            this.ngOnInit();
+
             slidingItem.close();
           },
         },
@@ -140,7 +159,53 @@ export class MediaListPage implements OnInit {
     await alert.present();
   }
 
-  addList() {
-    console.log('not Implemented yet');
+  async addList() {
+    const alert = await this.alertCtrl.create({
+      header: 'Erstelle deine Liste',
+      inputs: [
+        {
+          name: 'name',
+          placeholder: 'Name*',
+        },
+        {
+          name: 'description',
+          type: 'textarea',
+          placeholder: 'Beschreibung',
+        },
+      ],
+      buttons: [
+        {
+          text: 'Abbrechen',
+          role: 'destructive',
+        },
+        {
+          text: 'Erstellen',
+          handler: async (alertData) => {
+            console.log(alertData);
+            const name = alertData.name?.trim();
+
+            if (!name) {
+              const toast = await this.toastCtrl.create({
+                message: 'Name darf nicht leer sein.',
+                duration: 2000,
+                color: 'danger',
+                position: 'bottom',
+              });
+              await toast.present();
+              return false; // Alert bleibt offen
+            }
+            try {
+              await this.createListService.createList(alertData);
+              console.log('Upload Erfolgreich');
+              this.ngOnInit();
+            } catch (error) {
+              console.error('Fehler beim Hochladen', error);
+            }
+            return true;
+          },
+        },
+      ],
+    });
+    await alert.present();
   }
 }

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { from, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -13,15 +13,6 @@ export class MediaSearchService {
       `https://www.googleapis.com/books/v1/volumes?q=intitle:${encodeURIComponent(
         title
       )}`
-    );
-  }
-
-  searchMedia(title: string, type: string): Observable<any> {
-    const apiKey = '';
-    return this.http.get(
-      `https://www.omdbapi.com/?apikey=${apiKey}&t=${encodeURIComponent(
-        title
-      )}&type=${type}`
     );
   }
 }

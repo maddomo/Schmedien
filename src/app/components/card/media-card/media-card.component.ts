@@ -37,5 +37,6 @@ export class MediaCardComponent {
     description: string;
     tag?: string[];
     review?: number;
+    img?: string;
   };
 }
