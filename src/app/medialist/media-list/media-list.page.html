@@ -43,7 +43,7 @@
   <ion-list>
     @for (list of filteredLists; track list.id){
     <ion-item-sliding #item>
-      <ion-item button (click)="goToDetails(list.id)">
+      <ion-item button (click)="goToDetails(list.id, list.name)">
         <ion-label class="item-label">
           <div class="item-row">
             <span>{{ list.name }}</span>

@@ -28,4 +28,23 @@ export class MedialistListQuerieService {
     if (error) throw error;
     return data;
   }
+
+  async getListItem(listid: string) {
+    const { data: mediaData, error: mediaError } = await this.supabase
+      .from('MediaList_Media')
+      .select('mediumid')
+      .eq('medialistid', listid);
+    if (mediaError) throw mediaError;
+
+    const mediumIds = mediaData.map((m) => m.mediumid);
+    if (mediumIds.length === 0) return [];
+
+    const { data: itemData, error: itemError } = await this.supabase
+      .from('Medium')
+      .select('*, Review (id, score)')
+      .in('id', mediumIds);
+    if (itemError) return itemError;
+
+    return itemData;
+  }
 }

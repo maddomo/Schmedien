@@ -1,13 +1,48 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>media-list-details</ion-title>
+  <ion-toolbar *ngIf="!showSearchbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/media-list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ listName }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showSearchbarClick()">
+        <ion-icon slot="icon-only" name="search"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar *ngIf="showSearchbar">
+    <ion-searchbar
+      [(ngModel)]="searchText"
+      placeholder="Suche nach deinen Listen"
+      showCancelButton="always"
+      (ionCancel)="closeSearchbarClick()"
+      showClearButton="always"
+    >
+    </ion-searchbar>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">media-list-details</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <div *ngIf="isLoading" class="loading-info">
+    <h2>Lade Listeneinträge...</h2>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <div *ngIf="getMediaData().length === 0">
+      <h2>Medien wurde nicht gefunden</h2>
+    </div>
+    <ion-grid *ngIf="getMediaData().length > 0">
+      <ion-row>
+        <ion-col
+          size="6"
+          *ngFor="let card of getfilteredLists(); trackBy: trackById"
+        >
+          <app-media-card
+            (click)="goToCardDetail(card.id)"
+            [card]="card"
+          ></app-media-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
 </ion-content>
