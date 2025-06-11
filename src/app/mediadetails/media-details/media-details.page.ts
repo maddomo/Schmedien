@@ -3,7 +3,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
 import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
+import { NgOptimizedImage } from '@angular/common';
 import { Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
+import { MediaQueryService } from 'src/app/supabase/database-queries/media-query.service';
 import {
   IonContent,
   IonHeader,
@@ -20,6 +23,21 @@ import {
   IonCol,
   IonButton,
 } from '@ionic/angular/standalone';
+
+interface Medium {
+  id: string;
+  releasedate: string;
+  mediatype: string;
+  title: string;
+  description: string;
+  genre: string;
+  authorid: number;
+  userid: string;
+  picurl?: string;
+  Author?: {
+    firstname: string;
+  };
+}
 
 @Component({
   selector: 'app-media-details',
@@ -45,10 +63,31 @@ import {
     FormsModule,
     MediaCardComponent,
     NavbarComponent,
+    NgOptimizedImage,
   ],
 })
 export class MediaDetailsPage implements OnInit {
-  constructor(private router: Router) {}
+  paramId: string | null = null;
+  media: Medium = {
+    id: '',
+    releasedate: '',
+    mediatype: '',
+    title: '',
+    description: '',
+    genre: '',
+    authorid: 0,
+    userid: '',
+    picurl: '',
+    Author: {
+      firstname: '',
+    },
+  };
+
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+    private mediaQueryService: MediaQueryService
+  ) {}
 
   public mediaReviews = [
     {
@@ -133,9 +172,26 @@ export class MediaDetailsPage implements OnInit {
     },
   ];
 
-  writeReview() {
-    console.log('not implemented yet');
+  async ngOnInit() {
+    this.paramId = this.route.snapshot.paramMap.get('id');
+    if (this.paramId) {
+      await this.loadMedia();
+    }
   }
 
-  ngOnInit() {}
+  writeReview() {
+    this.router.navigate(['upload-step1', { media: this.media }]);
+  }
+
+  async loadMedia() {
+    if (!!this.paramId) {
+      try {
+        this.media = await this.mediaQueryService.getMedia(this.paramId);
+      } catch (error) {
+        console.log('error while loading Review');
+      }
+    } else {
+      console.log('no id received');
+    }
+  }
 }

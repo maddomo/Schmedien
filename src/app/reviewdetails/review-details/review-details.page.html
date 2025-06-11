@@ -4,14 +4,21 @@
       <ion-back-button defaultHref="/"></ion-back-button>
     </ion-buttons>
     <ion-title>{{review.Medium?.title}}</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="viewMedia()"> Medium</ion-button>
-    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
+<ion-content>
+    <div class="image-container">
+      <img
+      class="card-list-image"
+      [ngSrc]="review.Medium?.picurl || 'https://placehold.co/240x240?text=No+Image'"
+      width="300"
+      height="400"
+      (click)="viewMedia(review.mediumid)"
+    />
+  </div>
 
-<ion-content class="ion-padding">
+  <div class="ion-padding">
   <ion-list lines="none">
     <ion-item>
       <ion-avatar slot="start">
@@ -41,4 +48,5 @@
       </ion-label>
     </ion-item>
   </ion-list>
+  </div>
 </ion-content>

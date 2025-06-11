@@ -14,7 +14,7 @@ export class ReviewQueryService {
   async getReview(id: string) {
     const { data, error } = await this.supabase
       .from('Review')
-      .select('*, User(username), Medium(title)')
+      .select('*, User(username), Medium(title, picurl)')
       .eq('id', id)
       .single();
 

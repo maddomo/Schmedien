@@ -14,8 +14,9 @@ export class MediaQueryService {
   async getMedia(id: string) {
     const { data, error } = await this.supabase
       .from('Medium')
-      .select('*')
-      .eq('id', id);
+      .select('*, Author(firstname)')
+      .eq('id', id)
+      .single();
 
     if (error) throw error;
     return data;

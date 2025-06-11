@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import { Router } from '@angular/router';
+import { NgOptimizedImage } from '@angular/common';
 import {
   IonContent,
   IonHeader,
@@ -31,6 +32,7 @@ interface Review {
   };
   Medium?: {
     title: string;
+    picurl: string;
   };
 }
 
@@ -54,6 +56,7 @@ interface Review {
     IonToolbar,
     CommonModule,
     FormsModule,
+    NgOptimizedImage,
   ],
 })
 export class ReviewDetailsPage implements OnInit {
@@ -70,6 +73,7 @@ export class ReviewDetailsPage implements OnInit {
     },
     Medium: {
       title: '',
+      picurl: '',
     },
   };
 
@@ -98,7 +102,7 @@ export class ReviewDetailsPage implements OnInit {
     }
   }
 
-  viewMedia() {
-    this.router.navigate([]);
+  viewMedia(id: string) {
+    this.router.navigate(['media-details', { id: id }]);
   }
 }

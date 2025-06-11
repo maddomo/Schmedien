@@ -109,7 +109,7 @@ export class DashboardListPage implements OnInit {
     this.filteredCardList = this.CardList.filter(
       (fc) =>
         fc.title.toLowerCase().includes(query) ||
-        fc.description.toLocaleLowerCase().includes(query)
+        fc.body.toLocaleLowerCase().includes(query)
     );
   }
 
@@ -145,7 +145,7 @@ export class DashboardListPage implements OnInit {
 
   removeTags(tag: String) {}
 
-  viewReview(id: number) {
+  viewReview(id: string) {
     this.router.navigate(['review-details', { id: id }]);
   }
 
