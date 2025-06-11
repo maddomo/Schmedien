@@ -59,7 +59,6 @@ interface User {
     CommonModule,
     FormsModule,
     MediaCardComponent,
-    NavbarComponent,
   ],
 })
 export class ProfileOverviewPage implements OnInit {
