@@ -1,0 +1,18 @@
+ion-button {
+  width: 350px;
+  margin: 0px;
+}
+
+.center-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Full height to center vertically */
+}
+
+ion-row {
+  width: 350px; /* Limit the width of the input fields */
+  max-width: 90%; /* Ensure responsiveness */
+  margin-bottom: 20px;
+}

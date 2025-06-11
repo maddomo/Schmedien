@@ -10,12 +10,21 @@ export class AuthService {
   constructor(private clientService: ClientService) {
     this.supabase = clientService.supabase;
   }
-  async signUpNewUser(email: string, password: string) {
+  async signUpNewUser(
+    email: string,
+    password: string,
+    options: { data: { username: string; firstname: string; lastname: string } }
+  ) {
     return await this.supabase.auth.signUp({
       email: email,
       password: password,
       options: {
-        emailRedirectTo: 'localhost:8100/home',
+        emailRedirectTo: 'http://localhost:8100/dashboard-list',
+        data: {
+          username: options.data.username,
+          firstname: options.data.firstname,
+          lastname: options.data.lastname,
+        },
       },
     });
   }
@@ -30,5 +39,49 @@ export class AuthService {
   }
   async session() {
     return await this.supabase.auth.getSession();
+  }
+  async setSession(access_token: string, refresh_token?: string) {
+    return await this.supabase.auth.setSession({
+      access_token: access_token,
+      refresh_token: refresh_token || '',
+    });
+  }
+  async getUser() {
+    return (await this.supabase.auth.getUser()).data.user;
+  }
+  async changePersonalData(
+    username: string,
+    firstname: string,
+    lastname: string
+  ) {
+    const user = await this.getUser();
+    if (!user) {
+      throw new Error('No user is currently logged in.');
+    }
+    return await this.supabase.auth.updateUser({
+      data: {
+        username: username,
+        firstname: firstname,
+        lastname: lastname,
+      },
+    });
+  }
+  async changeEmail(email: string) {
+    const user = await this.getUser();
+    if (!user) {
+      throw new Error('No user is currently logged in.');
+    }
+    return await this.supabase.auth.updateUser({
+      email: email,
+    });
+  }
+  async changePassword(password: string) {
+    const user = await this.getUser();
+    if (!user) {
+      throw new Error('No user is currently logged in.');
+    }
+    return await this.supabase.auth.updateUser({
+      password: password,
+    });
   }
 }

@@ -40,7 +40,7 @@
         required
         [(ngModel)]="email"
         placeholder="maxmuster@gmail.com"
-        label="Email *"
+        label="E-Mail *"
         label-placement="stacked"
         fill="outline"
       ></ion-input>
@@ -126,4 +126,10 @@
       }
     </ion-row>
   </ion-grid>
+  <ion-toast
+    [isOpen]="isToastOpen"
+    [message]="toastMessage"
+    [duration]="3000"
+    (didDismiss)="setOpen(false)"
+  ></ion-toast>
 </ion-content>
