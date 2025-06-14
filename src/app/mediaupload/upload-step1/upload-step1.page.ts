@@ -28,6 +28,7 @@ import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
 import { EdgefunctionUploadService } from '../edgefunction-upload.service';
+import { AuthService } from 'src/app/supabase/auth.service';
 
 @Component({
   selector: 'app-upload-step1',
@@ -63,12 +64,15 @@ export class UploadStep1Page implements OnInit {
   imagePreview: string | null =
     'https://th.bing.com/th/id/R.b2ce5903728e7722f15202afa1bc120e?rik=3Vr%2bHCDLWTjK7g&pid=ImgRaw&r=0';
 
+  session: any = null;
+
   constructor(
     private fb: FormBuilder,
     private router: Router,
     private dataService: UploadDataService,
     private mediaSearch: MediaSearchService,
-    private edgeMovieApi: EdgefunctionUploadService
+    private edgeMovieApi: EdgefunctionUploadService,
+    private authService: AuthService
   ) {
     this.form = this.fb.group({
       image: [''],
@@ -80,7 +84,14 @@ export class UploadStep1Page implements OnInit {
     });
   }
 
-  ngOnInit() {}
+  async ngOnInit() {
+    this.session = await this.authService.getUser();
+    if (this.session) {
+      console.log('session');
+    } else {
+      console.log('no session');
+    }
+  }
 
   nextStep() {
     if (this.form.invalid) {
@@ -162,5 +173,9 @@ export class UploadStep1Page implements OnInit {
         }
       });
     }
+  }
+
+  goToLogin() {
+    this.router.navigate(['signup']);
   }
 }

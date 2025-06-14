@@ -146,4 +146,12 @@
 
     <ion-button expand="block" (click)="nextStep()">WEITER</ion-button>
   </form>
+
+  <div *ngIf="!session" class="session-overlay">
+    <div class="overlay-content">
+      <h2>Bitte anmelden</h2>
+      <p>Um fortzufahren, musst du angemeldet sein.</p>
+      <ion-button (click)="goToLogin()">Zur Anmeldung</ion-button>
+    </div>
+  </div>
 </ion-content>
