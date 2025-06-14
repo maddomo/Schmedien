@@ -82,6 +82,18 @@ ion-textarea {
 }
 
 ion-item {
-  --inner-padding-end: 12px;
-  --padding-end: 12px;
+  --inner-padding-end: 8px;
+
+  ion-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 0 0 auto;
+    min-width: 100px;
+  }
+
+  ion-input {
+    text-align: right;
+    flex: 1;
+  }
 }
