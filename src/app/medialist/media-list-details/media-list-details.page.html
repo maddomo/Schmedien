@@ -1,5 +1,5 @@
 <ion-header [translucent]="true">
-  <ion-toolbar *ngIf="!showSearchbar">
+  <ion-toolbar *ngIf="!showSearchbar && !isLongPress">
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/media-list"></ion-back-button>
     </ion-buttons>
@@ -15,6 +15,19 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
+  <ion-toolbar *ngIf="isLongPress">
+    <ion-buttons slot="start">
+      <ion-button (click)="exitSelection()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="deleteCard()">
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
   <ion-toolbar *ngIf="showSearchbar">
     <ion-searchbar
       [(ngModel)]="searchText"
@@ -41,11 +54,35 @@
         <ion-col
           size="6"
           *ngFor="let card of getfilteredLists(); trackBy: trackById"
+          class="card-wrapper"
         >
-          <app-media-card
-            (click)="goToCardDetail(card.id)"
-            [card]="card"
-          ></app-media-card>
+          <div
+            class="card-select-wrapper"
+            appLongPress
+            (longPress)="onLongPress()"
+          >
+            <app-media-card
+              [card]="card"
+              (click)="goToCardDetail(card.id)"
+            ></app-media-card>
+            <div *ngIf="isLongPress">
+              <ion-icon
+                name="checkbox"
+                *ngIf="isSelected(card.id)"
+                class="select-box"
+                (click)="toggleSelection(card.id, $event)"
+                color="primary"
+              ></ion-icon>
+
+              <ion-icon
+                name="square-outline"
+                *ngIf="!isSelected(card.id)"
+                class="select-box"
+                (click)="toggleSelection(card.id, $event)"
+                color="medium"
+              ></ion-icon>
+            </div>
+          </div>
         </ion-col>
       </ion-row>
     </ion-grid>
@@ -56,6 +93,5 @@
       message="{{ toastMessage }}"
       [duration]="3000"
       (didDismiss)="setOpen(false)"
-    ></ion-toast>
-  </ion-toast>
-</ion-content>
+    ></ion-toast> </ion-toast
+></ion-content>
