@@ -100,6 +100,9 @@ export const routes: Routes = [
   },
   {
     path: 'review-details',
-    loadComponent: () => import('./reviewdetails/review-details/review-details.page').then( m => m.ReviewDetailsPage)
+    loadComponent: () =>
+      import('./reviewdetails/review-details/review-details.page').then(
+        (m) => m.ReviewDetailsPage
+      ),
   },
 ];

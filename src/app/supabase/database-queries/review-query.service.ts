@@ -22,6 +22,16 @@ export class ReviewQueryService {
     return data;
   }
 
+  async getReviewforMedium(id: string) {
+    const { data, error } = await this.supabase
+      .from('Review')
+      .select('*, User(username), Medium(mediatype, title, genre, picurl)')
+      .eq('mediumid', id);
+
+    if (error) throw error;
+    return data;
+  }
+
   async getAllReviews() {
     const { data, error } = await this.supabase
       .from('Review')

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
@@ -10,7 +10,6 @@ import {
   IonHeader,
   IonTitle,
   IonToolbar,
-  IonBackButton,
   IonButtons,
   IonList,
   IonItem,
@@ -20,7 +19,7 @@ import {
   IonButton,
 } from '@ionic/angular/standalone';
 
-interface Review {
+type Review = {
   id: string;
   title: string;
   body: string;
@@ -34,7 +33,7 @@ interface Review {
     title: string;
     picurl: string;
   };
-}
+};
 
 @Component({
   selector: 'app-review-details',
@@ -49,7 +48,6 @@ interface Review {
     IonItem,
     IonList,
     IonButtons,
-    IonBackButton,
     IonContent,
     IonHeader,
     IonTitle,
@@ -80,7 +78,8 @@ export class ReviewDetailsPage implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private reviewQueryService: ReviewQueryService,
-    private router: Router
+    private router: Router,
+    private location: Location
   ) {}
 
   async ngOnInit() {
@@ -104,5 +103,9 @@ export class ReviewDetailsPage implements OnInit {
 
   viewMedia(id: string) {
     this.router.navigate(['media-details', { id: id }]);
+  }
+
+  goBack() {
+    this.location.back();
   }
 }

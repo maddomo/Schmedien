@@ -1,7 +1,9 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/">back</ion-back-button>
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
     </ion-buttons>
     <ion-title>{{media.title}}</ion-title>
   </ion-toolbar>
@@ -73,9 +75,9 @@
     }
     <ion-grid>
       <ion-row>
-        @for (card of mediaReviews; track card.id) {
+        @for (review of mediaReviews; track review.id) {
         <ion-col size="6">
-          <app-media-card [card]="card"></app-media-card>
+            <app-review-card (click)="viewReview(review.id)" [card]="review"></app-review-card>
         </ion-col>
         }
       </ion-row>

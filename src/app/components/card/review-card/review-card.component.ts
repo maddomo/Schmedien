@@ -1,8 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import {
   IonCard,
   IonCardHeader,
-  IonCardSubtitle,
   IonCardContent,
   IonCardTitle,
   IonIcon,
@@ -23,7 +22,6 @@ import { NgOptimizedImage } from '@angular/common';
     IonCardContent,
     IonCardHeader,
     IonCardTitle,
-    IonCardSubtitle,
     NgOptimizedImage,
     IonIcon,
   ],
@@ -36,7 +34,7 @@ export class ReviewCardComponent {
     score: number;
     mediumid: string;
     userid: string;
-    User: { username?: string };
+    User: { username: string };
     Medium: {
       mediatype: string;
       title: string;
