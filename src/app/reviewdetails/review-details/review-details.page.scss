@@ -1,0 +1,28 @@
+.image-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+
+  img {
+    width: 60%;
+    max-width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+}
+
+.card-list-stars {
+  padding-top: 3px;
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.stars {
+  font-size: 18px;
+  color: gold;
+}
+
+ion-avatar img {
+  object-fit: cover;
+}

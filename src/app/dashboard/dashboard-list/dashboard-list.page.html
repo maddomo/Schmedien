@@ -44,9 +44,12 @@
 
   <ion-grid class="card-content">
     <ion-row>
-      @for (card of filteredCardList; track card.id) {
+      @for (review of filteredCardList; track review.id) {
       <ion-col size="6">
-        <app-media-card [card]="card"></app-media-card>
+        <app-review-card
+          (click)="viewReview(review.id)"
+          [card]="review"
+        ></app-review-card>
       </ion-col>
       }
     </ion-row>
