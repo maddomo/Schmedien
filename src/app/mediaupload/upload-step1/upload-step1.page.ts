@@ -24,6 +24,7 @@ import {
   IonIcon,
   IonText,
 } from '@ionic/angular/standalone';
+import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
@@ -65,7 +66,8 @@ export class UploadStep1Page implements OnInit {
     'https://th.bing.com/th/id/R.b2ce5903728e7722f15202afa1bc120e?rik=3Vr%2bHCDLWTjK7g&pid=ImgRaw&r=0';
 
   session: any = null;
-
+  private sessionSubscription!: Subscription;
+  isSignedin: boolean = false;
   constructor(
     private fb: FormBuilder,
     private router: Router,
@@ -85,12 +87,29 @@ export class UploadStep1Page implements OnInit {
   }
 
   async ngOnInit() {
-    this.session = await this.authService.getUser();
-    if (this.session) {
-      console.log('session');
-    } else {
-      console.log('no session');
+    try {
+      this.sessionSubscription = this.authService.sessionState$.subscribe(
+        (isLoggedIn) => {
+          this.isSignedin = isLoggedIn;
+          if (isLoggedIn) {
+            this.loadUserData();
+          } else {
+            this.clearUserData();
+          }
+        }
+      );
+      this.loadUserData();
+    } catch (err) {
+      console.error('Fehler beim Laden des Benutzers:', err);
     }
+  }
+
+  async loadUserData() {
+    this.session = await this.authService.getUser();
+  }
+
+  clearUserData() {
+    this.session = null;
   }
 
   nextStep() {

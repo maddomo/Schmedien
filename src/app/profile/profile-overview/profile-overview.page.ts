@@ -106,6 +106,7 @@ export class ProfileOverviewPage implements OnInit {
           }
         }
       );
+      this.loadUserData();
     } catch (err) {
       console.error('Fehler beim Laden des Benutzers:', err);
     } finally {

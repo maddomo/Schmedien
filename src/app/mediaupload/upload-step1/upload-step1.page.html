@@ -144,7 +144,9 @@
       </ion-item>
     </ion-card>
 
-    <ion-button expand="block" (click)="nextStep()">WEITER</ion-button>
+    <ion-button [disabled]="!session" expand="block" (click)="nextStep()"
+      >WEITER</ion-button
+    >
   </form>
 
   <div *ngIf="!session" class="session-overlay">
