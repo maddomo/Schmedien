@@ -1,32 +1,34 @@
 <ion-header [translucent]="true">
+  @if (!searchVisible){
   <ion-toolbar class="head">
-    @if (!searchVisible){
-    <ion-text>
-      <div class="Medien_header_text">Schmedien</div>
-    </ion-text>
-    }
-    <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
-      <ion-icon name="search" color="dark"></ion-icon>
-    </ion-button>
+    <ion-text> Schmedien </ion-text>
 
-    @if (searchVisible) {
-    <ion-searchbar
-      #searchbar
-      (ionInput)="doSearch($event)"
-      (ionClear)="cancelSearch()"
-      showCancelButton="always"
-      placeholder="Medien Suche"
-    >
-    </ion-searchbar>
-    }
+    <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
+      <ion-icon
+        class="searchIcon"
+        slot="icon-only"
+        name="search"
+        color="dark"
+      ></ion-icon>
+    </ion-button>
   </ion-toolbar>
+  } @if (searchVisible) {
+  <ion-searchbar
+    #searchbar
+    (ionInput)="doSearch($event)"
+    (ionClear)="cancelSearch()"
+    showCancelButton="always"
+    placeholder="Medien Suche"
+  >
+  </ion-searchbar>
+  }
 </ion-header>
 
 <ion-content>
   <div class="upper-content">
-    <ion-button class="filter-button" (click)="selectTags()">
+    <ion-button color="primary" class="filter-button" (click)="selectTags()">
       <ion-icon slot="start" name="filter-outline"></ion-icon>
-      Filters
+      <span>Filters</span>
     </ion-button>
     @for (tag of tagsList ; track tag){
     <div class="tag">
@@ -40,13 +42,7 @@
     }
   </div>
 
-  @if(filteredCardList.length === 0){
-  <div class="emptyFilteredList">
-    <h2>Das Medium wurde nicht gefunden</h2>
-    <button (click)="resetSearch()">Reset</button>
-  </div>
-  }
-  <ion-grid>
+  <ion-grid class="card-content">
     <ion-row>
       @for (card of filteredCardList; track card.id) {
       <ion-col size="6">
@@ -55,6 +51,12 @@
       }
     </ion-row>
   </ion-grid>
+  @if(filteredCardList.length === 0){
+  <div class="emptyFilteredList">
+    <h2>Das Medium wurde nicht gefunden</h2>
+    <ion-button color="primary" (click)="resetSearch()"> Reset </ion-button>
+  </div>
+  }
   <ion-toast
     [isOpen]="isToastOpen"
     [message]="toastMessage"

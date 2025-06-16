@@ -1,24 +1,24 @@
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar class="tb">
     @if (!filterSearchVisible){
     <ion-text>
       <div class="header-text">Choose your favourite Genre</div>
     </ion-text>
+    } @if (filterSearchVisible) {
+    <div class="tb-sb">
+      <ion-searchbar
+        #filterSearchBar
+        (ionInput)="doFilterSearch($event)"
+        (ionClear)="resetFilterSearch()"
+        showCancelButton="always"
+        placeholder="Modul suchen"
+      >
+      </ion-searchbar>
+    </div>
     }
-
     <ion-button slot="end" (click)="toggleSearchbar()" class="search-button">
-      <ion-icon name="search"></ion-icon>
+      <ion-icon color="primary" name="search"></ion-icon>
     </ion-button>
-    @if (filterSearchVisible) {
-    <ion-searchbar
-      #filterSearchBar
-      (ionInput)="doFilterSearch($event)"
-      (ionClear)="resetFilterSearch()"
-      showCancelButton="always"
-      placeholder="Modul suchen"
-    >
-    </ion-searchbar>
-    }
   </ion-toolbar>
 </ion-header>
 

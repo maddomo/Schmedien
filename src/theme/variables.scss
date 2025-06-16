@@ -1,2 +1,55 @@
 // For information on how to create your own theme, please see:
 // http://ionicframework.com/docs/theming/
+:root {
+  --ion-color-primary: #6e31e0;
+  --ion-color-primary-rgb: 110, 49, 224;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #612bc5;
+  --ion-color-primary-tint: #7c46e3;
+
+  --tag-color: #6e31e0;
+  --tag-bg-color: #9838ff00;
+  --tag-border-color: #6e31e0;
+
+  --text-color-default: #494949;
+  --text-color-title: #555;
+  --text-color-subtitle: #444;
+  --text-color-subsubtitle: #222;
+
+  --ion-color-black: #2f2f2f;
+
+  --ion-color-secondary: #6e31e0;
+
+  --ion-bgcolor-chat-their: #e0e0e0;
+  --ion-textcolor-chat-their: #343434;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --border-color-default: #9838ff;
+
+    --ion-color-secondary: #6e31e0;
+
+    --ion-color-primary: #ffffff;
+    --ion-color-primary-rgb: 110, 49, 224;
+    --ion-color-primary-contrast: #6e31e0;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #612bc5;
+    --ion-color-primary-tint: #f8efff;
+
+    --ion-color-black: #000000;
+
+    --tag-color: #ebebeb;
+    --tag-border-color: #9838ff;
+    --tag-bg-color: #9838ff;
+
+    --text-color-default: #ebebeb;
+    --text-color-title: #f1f1f1;
+    --text-color-subtitle: #cccccc;
+    --text-color-subsubtitle: #bfbfbf;
+
+    --ion-bgcolor-chat-their: #f7f7f7;
+    --ion-textcolor-chat-their: #161616;
+  }
+}

@@ -9,7 +9,7 @@ export class FilterService {
     'Krimi',
     'Thriller',
     'Fantasy',
-    'Science Fiction',
+    'ScienceFiction',
     'Historisch',
     'Biografie',
     'Sachbuch',

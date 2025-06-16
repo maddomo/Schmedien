@@ -15,6 +15,11 @@ ion-content {
   flex-wrap: wrap;
   gap: 12px;
 }
+ion-searchbar {
+  padding-top: 7px;
+  position: relative;
+  top: 2px;
+}
 
 .tag {
   background: white;
@@ -75,6 +80,7 @@ ion-content {
 }
 .header-text {
   padding-left: 10px;
+  color: var(--text-color-default);
 }
 .type-content {
   display: flex;
