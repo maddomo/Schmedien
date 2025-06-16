@@ -14,6 +14,7 @@ import {
   IonIcon,
   IonText,
   IonToast,
+  IonTitle,
 } from '@ionic/angular/standalone';
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
@@ -26,8 +27,8 @@ import { AuthService } from 'src/app/supabase/auth.service';
   styleUrls: ['./dashboard-list.page.scss'],
   standalone: true,
   imports: [
+    IonTitle,
     IonToast,
-    IonText,
     IonIcon,
     IonButton,
     IonContent,

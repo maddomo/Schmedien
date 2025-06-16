@@ -8,10 +8,10 @@
         width="60px"
         height="60px"
       />
-      <ion-title>Chat with {{ user.username }}</ion-title>
+      <ion-title>{{ user.username }}</ion-title>
     </div>
     <ion-buttons slot="end">
-      <ion-button (click)="close()">Close</ion-button>
+      <ion-button color="secondary" (click)="close()">Close</ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
@@ -43,7 +43,9 @@
         style="max-height: 12em; overflow-y: auto"
         class="chat-textarea"
       ></ion-textarea>
-      <ion-button class="text-btn" (click)="sendMessage()">Send</ion-button>
+      <ion-button color="primary" class="text-btn" (click)="sendMessage()">
+        <span class="text-in-btn">Senden</span>
+      </ion-button>
     </ion-item>
   </ion-toolbar>
 </ion-footer>

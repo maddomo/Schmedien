@@ -15,26 +15,25 @@
         <p class="review-count">{{ cardItems.length }} Rezensionen</p>
 
         @if (isSignedin) {
-        <ion-button
-          size="small"
-          fill="outline"
-          color="primary"
-          (click)="editProfile()"
-        >
-          Profil bearbeiten
-        </ion-button>
-        <ion-button
-          size="small"
-          fill="outline"
-          color="primary"
-          (click)="logout()"
-        >
-          Abmelden
-        </ion-button>
+        <div class="profile-buttons">
+          <ion-button
+            size="small"
+            color="primary"
+            (click)="editProfile()"
+          >
+            Bearbeiten
+          </ion-button>
+          <ion-button
+            size="small"
+            color="primary"
+            (click)="logout()"
+          >
+            Abmelden
+          </ion-button>
+        </div>
         } @else {
         <ion-button
           size="small"
-          fill="outline"
           color="primary"
           (click)="signin()"
         >

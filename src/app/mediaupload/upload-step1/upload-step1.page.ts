@@ -18,10 +18,12 @@ import {
   IonIcon,
   IonText,
 } from '@ionic/angular/standalone';
+import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
 import { EdgefunctionUploadService } from '../edgefunction-upload.service';
+import { AuthService } from 'src/app/supabase/auth.service';
 
 @Component({
   selector: 'app-upload-step1',
@@ -56,17 +58,45 @@ export class UploadStep1Page implements OnInit {
   form: FormGroup;
   imagePreview: string | null;
 
+  session: any = null;
+  private sessionSubscription!: Subscription;
+  isSignedin: boolean = false;
   constructor(
     private router: Router,
     private dataService: UploadDataService,
     private mediaSearch: MediaSearchService,
-    private edgeMovieApi: EdgefunctionUploadService
+    private edgeMovieApi: EdgefunctionUploadService,
+    private authService: AuthService
   ) {
     this.form = this.dataService.form1;
     this.imagePreview = this.dataService.imagePreview;
   }
 
-  ngOnInit() {}
+  async ngOnInit() {
+    try {
+      this.sessionSubscription = this.authService.sessionState$.subscribe(
+        (isLoggedIn) => {
+          this.isSignedin = isLoggedIn;
+          if (isLoggedIn) {
+            this.loadUserData();
+          } else {
+            this.clearUserData();
+          }
+        }
+      );
+      this.loadUserData();
+    } catch (err) {
+      console.error('Fehler beim Laden des Benutzers:', err);
+    }
+  }
+
+  async loadUserData() {
+    this.session = await this.authService.getUser();
+  }
+
+  clearUserData() {
+    this.session = null;
+  }
 
   ionViewWillEnter() {
     this.imagePreview = this.dataService.imagePreview;
@@ -152,5 +182,9 @@ export class UploadStep1Page implements OnInit {
         }
       });
     }
+  }
+
+  goToLogin() {
+    this.router.navigate(['signup']);
   }
 }

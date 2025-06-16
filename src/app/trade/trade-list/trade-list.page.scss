@@ -25,21 +25,21 @@
   align-items: center;
   margin: auto;
   font-size: 12px;
-  color: #444;
+  color: var(--text-color-subtitle);
 }
 
 .media-type {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 1px;
-  color: #555;
+  color: var(--ion-color-subsubtitle);
   margin-bottom: 4px;
 }
 
 .media-title {
   font-size: 18px;
   font-weight: 600;
-  color: #222;
+  color: var(--text-color-title);
   margin-bottom: 4px;
   white-space: nowrap;
   overflow: hidden;
@@ -48,7 +48,7 @@
 
 .media-author {
   font-size: 14px;
-  color: #444;
+  color: var(--text-color-subtitle);
   margin-bottom: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -57,7 +57,7 @@
 
 .media-date {
   font-size: 14px;
-  color: #444;
+  color: var(--text-color-subtitle);
 }
 
 .user-pic {
@@ -70,12 +70,12 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 15px;
+  padding: 25px 15px;
   border-bottom: 1px solid #ddd;
 }
 
 .accordion-btn {
-  --background: #9838ff;
+  --background: var(--ion-color-primary);
   --color: white;
   --border-radius: 12px;
   font-weight: bold;
@@ -88,7 +88,7 @@
 }
 
 .head {
-  width: 100%;
+  width: 98%;
 }
 
 .emptyFilteredList {
@@ -98,35 +98,31 @@
 
 .emptyFilteredList h2 {
   font-size: 1.2rem;
-  color: #444;
+  color: var(--text-color-default);
   margin-bottom: 20px;
 }
 
-.emptyFilteredList button {
-  background-color: #9838ff;
-  color: white;
-  border: none;
-  border-radius: 20px;
-  padding: 10px 20px;
+.emptyFilteredList ion-button {
   font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.emptyFilteredList button:hover {
-  background-color: #6e31e0;
+  --border-radius: 20px;
+  padding: 10px 20px;
+  --background: var(--ion-color-primary);
+  --color: white;
+  font-weight: 600;
 }
 
 .filter-button {
-  --background: #eeeeee;
-  --color: #444;
   --border-radius: 16px;
-
+  margin-left: 6px;
   width: 80px;
   font-weight: 500;
   text-transform: none;
-  font-size: 0.8rem;
-  max-height: 36px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  max-height: 20px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
 }
 
 .upper-content {
@@ -144,28 +140,24 @@
 }
 
 .tag {
-  background: #6e31e0;
-  color: white;
+  background-color: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
   margin-top: 5px;
   border-radius: 16px;
   padding: 8px 12px; // vertikal und horizontal
-  font-weight: 500;
+  font-weight: 800;
   font-size: 0.8rem;
   display: inline-flex; // kompakter als `flex`
   align-items: center;
   border: 1px solid transparent; // schöner
-  max-height: 36px;
+  height: 34px;
   flex-direction: row;
   gap: 5px;
 }
 .remove-icon {
-  font-size: 1.1rem;
+  font-size: 1rem;
   width: 16px;
   height: 16px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .upper-sort-content {
@@ -190,14 +182,16 @@
 .sort-icon {
   font-size: 20px;
   margin-right: 8px;
-  color: #777;
+  color: var(--ion-color-trade);
 }
 
 .sort-label {
   flex: 1;
+  font-weight: bold;
+  color: var(--ion-color-trade);
 }
 
 .sort-order {
   font-weight: bold;
-  color: #000;
+  color: var(--ion-color-trade);
 }

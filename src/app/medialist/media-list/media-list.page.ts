@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-querie.service';
 import { CreateListEdgeService } from '../create-list-edge.service';
 import { AuthService } from 'src/app/supabase/auth.service';
+import { Subscription } from 'rxjs';
 import {
   ToastController,
   AlertController,
@@ -29,6 +30,7 @@ import {
   IonFabButton,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
+import { compileDeclareInjectableFromMetadata } from '@angular/compiler';
 
 interface MediaItem {
   id: string;
@@ -69,10 +71,13 @@ interface MediaItem {
   ],
 })
 export class MediaListPage implements OnInit {
+  session: any = null;
   showSearchbar = false;
   searchText = '';
   isEmpty = false;
   userid = '';
+  isSignedin: boolean = false;
+  private sessionSubscription!: Subscription;
   listItems: MediaItem[] = [];
   #searchbar: IonSearchbar | undefined;
   @ViewChild(IonSearchbar)
@@ -94,16 +99,36 @@ export class MediaListPage implements OnInit {
 
   async ngOnInit() {
     try {
-      const { data, error } = await this.authService.session();
-      if (error) throw error;
-      this.userid = data?.session?.user?.id || '';
-
-      this.listItems = await this.mediaListQuery.getList(this.userid);
-      this.isEmpty = this.listItems.length === 0;
+      this.sessionSubscription = this.authService.sessionState$.subscribe(
+        (isLoggedIn) => {
+          this.isSignedin = isLoggedIn;
+          if (isLoggedIn) {
+            this.loadUserData();
+          } else {
+            this.clearUserData();
+          }
+        }
+      );
+      this.loadUserData();
     } catch (err) {
       console.error('Fehler beim Laden der Daten:', err);
       this.isEmpty = true;
     }
+  }
+
+  async loadUserData() {
+    const { data, error } = await this.authService.session();
+    if (error) throw error;
+    this.userid = data?.session?.user?.id || '';
+    this.session = data.session;
+    this.listItems = await this.mediaListQuery.getList(this.userid);
+    this.isEmpty = this.listItems.length === 0;
+  }
+
+  clearUserData() {
+    this.listItems = [];
+    this.session = null;
+    this.userid = '';
   }
 
   showSearchbarClick() {
@@ -207,5 +232,9 @@ export class MediaListPage implements OnInit {
       ],
     });
     await alert.present();
+  }
+
+  goToLogin() {
+    this.router.navigate(['signup']);
   }
 }

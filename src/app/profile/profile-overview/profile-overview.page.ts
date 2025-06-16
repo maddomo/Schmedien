@@ -7,7 +7,6 @@ import { ReviewCardComponent } from 'src/app/components/card/review-card/review-
 import {
   IonContent,
   IonButton,
-  IonIcon,
   IonGrid,
   IonRow,
   IonCol,
@@ -59,6 +58,7 @@ export class ProfileOverviewPage implements OnInit {
   profileImageUrl: string =
     'https://avatar.iran.liara.run/public/boy?username=Ash';
   private routerSubscription: Subscription | undefined;
+  private sessionSubscription!: Subscription;
 
   constructor(
     private router: Router,
@@ -78,26 +78,47 @@ export class ProfileOverviewPage implements OnInit {
 
   async ngOnInit() {
     try {
-      const { data, error } = await this.authService.session();
-      if (error) throw error;
-      this.userid = data?.session?.user?.id || '';
-      this.loadUser(this.userid);
-
-      this.profileImageUrl = await this.imageService.getImageUrl(this.userid);
-      this.loadReviews(this.userid);
-
-      //this.userItem = await this.userProfilQuery.test();
-      //console.log('Benutzerdaten erfolgreich geladen:', this.userItem);
+      this.sessionSubscription = this.authService.sessionState$.subscribe(
+        (isLoggedIn) => {
+          this.isSignedin = isLoggedIn;
+          if (isLoggedIn) {
+            this.loadUserData();
+          } else {
+            this.clearUserData();
+          }
+        }
+      );
+      this.loadUserData();
     } catch (err) {
       console.error('Fehler beim Laden des Benutzers:', err);
     } finally {
       this.isLoading = false;
     }
   }
+
+  async loadUserData() {
+    const { data } = await this.authService.session();
+    this.userid = data?.session?.user?.id || '';
+    this.profileImageUrl = `${await this.imageService.getImageUrl(
+      this.userid
+    )}?t=${new Date().getTime()}`;
+
+    this.loadUser(this.userid);
+    this.loadReviews(this.userid);
+  }
+
+  clearUserData() {
+    this.userid = '';
+    this.userItem = { id: '', email: '' };
+    this.profileImageUrl = `https://avatar.iran.liara.run/public/boy?username=Ash&t=${new Date().getTime()}`;
+    this.cardItems = [];
+  }
+
   logout() {
     this.authService
       .signOut()
       .then(() => {
+        this.clearUserData();
         this.toastMessage = 'Erfolgreich ausgeloggt!';
         this.isToastOpen = true;
         this.isSignedin = false;
