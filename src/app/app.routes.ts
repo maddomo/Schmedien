@@ -98,4 +98,11 @@ export const routes: Routes = [
         (m) => m.MediaDetailsPage
       ),
   },
+  {
+    path: 'review-details',
+    loadComponent: () =>
+      import('./reviewdetails/review-details/review-details.page').then(
+        (m) => m.ReviewDetailsPage
+      ),
+  },
 ];
