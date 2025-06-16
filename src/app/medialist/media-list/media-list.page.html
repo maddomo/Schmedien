@@ -23,9 +23,7 @@
   @if(isEmpty){
   <ion-card>
     <ion-card-header>
-      <ion-card-title
-        >Du hast noch keine Leistungen eingetragen
-      </ion-card-title>
+      <ion-card-title>Du hast noch keine Listen </ion-card-title>
     </ion-card-header>
 
     <ion-card-content> </ion-card-content>
@@ -64,8 +62,15 @@
   } }
 
   <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="custom-fab">
-    <ion-fab-button>
+    <ion-fab-button [disabled]="!session">
       <ion-icon name="add" button (click)="addList()"></ion-icon>
     </ion-fab-button>
   </ion-fab>
+  <div *ngIf="!session" class="session-overlay">
+    <div class="overlay-content">
+      <h2>Bitte anmelden</h2>
+      <p>Um fortzufahren, musst du angemeldet sein.</p>
+      <ion-button (click)="goToLogin()">Zur Anmeldung</ion-button>
+    </div>
+  </div>
 </ion-content>

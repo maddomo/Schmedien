@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
 import { ClientService } from './client.service';
 import { SupabaseClient } from '@supabase/supabase-js';
-
+import { BehaviorSubject } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
   private supabase: SupabaseClient;
+  private sessionState = new BehaviorSubject<boolean>(false);
+  public sessionState$ = this.sessionState.asObservable();
   constructor(private clientService: ClientService) {
     this.supabase = clientService.supabase;
   }
@@ -29,13 +31,22 @@ export class AuthService {
     });
   }
   async signInWithEmail(email: string, password: string) {
-    return await this.supabase.auth.signInWithPassword({
-      email: email,
-      password: password,
-    });
+    return await this.supabase.auth
+      .signInWithPassword({
+        email: email,
+        password: password,
+      })
+      .then((result) => {
+        if (result.data.session) {
+          this.sessionState.next(true); // <<< Status updaten
+        }
+        return result;
+      });
   }
   async signOut() {
-    return await this.supabase.auth.signOut();
+    return await this.supabase.auth.signOut().then(() => {
+      this.sessionState.next(false); // <<< Status updaten
+    });
   }
   async session() {
     return await this.supabase.auth.getSession();
