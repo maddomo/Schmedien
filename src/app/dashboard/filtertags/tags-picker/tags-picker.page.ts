@@ -8,7 +8,9 @@ import {
   IonSearchbar,
   IonButton,
   IonIcon,
-  IonText,
+  IonTitle,
+  IonButtons,
+  IonBackButton,
 } from '@ionic/angular/standalone';
 import { FilterService } from '../filter.service';
 import { ModalController } from '@ionic/angular';
@@ -19,6 +21,9 @@ import { ModalController } from '@ionic/angular';
   styleUrls: ['./tags-picker.page.scss'],
   standalone: true,
   imports: [
+    IonBackButton,
+    IonButtons,
+    IonTitle,
     IonContent,
     IonHeader,
     IonToolbar,
@@ -26,7 +31,6 @@ import { ModalController } from '@ionic/angular';
     FormsModule,
     IonIcon,
     IonButton,
-    IonText,
     IonSearchbar,
   ],
 })
@@ -59,6 +63,10 @@ export class TagsPickerPage implements OnInit {
   public dismissWithModule() {
     const tags: String[] = this.selectionReturn();
     this.modalController.dismiss(tags);
+  }
+
+  public goBack() {
+    this.modalController.dismiss();
   }
 
   doFilterSearch(event: any) {
@@ -106,10 +114,10 @@ export class TagsPickerPage implements OnInit {
       this.filteredTagsList = this.filterService.findAll();
       return;
     } else if (this.selectedTypes.has(1) && this.selectedTypes.size === 1) {
-      this.filteredTagsList = this.filterService.findBookTags();
+      this.filteredTagsList = this.filterService.findFilmSeriesTags();
       return;
     } else {
-      this.filteredTagsList = this.filterService.findFilmSeriesTags();
+      this.filteredTagsList = this.filterService.findBookTags();
       return;
     }
   }

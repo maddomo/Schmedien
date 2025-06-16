@@ -4,49 +4,78 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class FilterService {
-  TagsList: string[] = [
-    'Roman',
-    'Krimi',
-    'Thriller',
-    'Fantasy',
-    'Science Fiction',
-    'Historisch',
-    'Biografie',
-    'Sachbuch',
-    'Lyrik',
-    'Drama',
-    'Kinderbuch',
-    'Jugendbuch',
-
-    // Serien & Filme
+  movieGenres: string[] = [
     'Action',
-    'Abenteuer',
-    'Komödie',
-    'Horror',
-    'Mystery',
+    'Adventure',
     'Animation',
-    'Dokumentation',
-    'Musik',
-    'Romantik',
-    'Familie',
-    'Western',
-    'Krieg',
+    'Biography',
+    'Comedy',
+    'Crime',
+    'Documentary',
+    'Drama',
+    'Family',
+    'Fantasy',
+    'Film-Noir',
+    'History',
+    'Horror',
+    'Music',
+    'Musical',
+    'Mystery',
+    'Romance',
+    'Sci-Fi',
+    'Short',
     'Sport',
-    'Noir',
-    'Kurzfilm',
-    'Reality-TV',
+    'Thriller',
+    'War',
+    'Western',
+  ];
+
+  bookGenres: string[] = [
+    'Fiction',
+    'Nonfiction',
+    'Juvenile Fiction',
+    'Young Adult Fiction',
+    'Biography & Autobiography',
+    'Business & Economics',
+    'Comics & Graphic Novels',
+    'Computers',
+    'Cooking',
+    'Education',
+    'Health & Fitness',
+    'History',
+    'Language Arts & Disciplines',
+    'Law',
+    'Literary Criticism',
+    'Mathematics',
+    'Medical',
+    'Music',
+    'Nature',
+    'Performing Arts',
+    'Philosophy',
+    'Poetry',
+    'Political Science',
+    'Psychology',
+    'Religion',
+    'Science',
+    'Self-Help',
+    'Social Science',
+    'Sports & Recreation',
+    'Technology & Engineering',
+    'Travel',
+    'True Crime',
   ];
   constructor() {}
 
   findAll(): string[] {
-    return this.TagsList;
+    const allGenres = this.bookGenres.concat(this.movieGenres);
+    return allGenres;
   }
   findBookTags(): string[] {
-    const bookCategory = this.TagsList.slice(0, 12);
+    const bookCategory = this.bookGenres;
     return bookCategory;
   }
   findFilmSeriesTags(): string[] {
-    const filmSeriesCategory = this.TagsList.slice(12);
+    const filmSeriesCategory = this.movieGenres;
     return filmSeriesCategory;
   }
 }

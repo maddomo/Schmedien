@@ -5,7 +5,7 @@ ion-content {
 }
 
 .tags-scroll-wrapper {
-  max-height: 300px; // Höhe begrenzen
+  max-height: 80%; // Höhe begrenzen
   overflow-y: auto; // macht es scrollbar
   padding: 8px;
 }

@@ -18,7 +18,6 @@ import {
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
 import { ModalController } from '@ionic/angular';
-import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/supabase/auth.service';
 @Component({
@@ -41,7 +40,6 @@ import { AuthService } from 'src/app/supabase/auth.service';
     IonCol,
     ReviewCardComponent,
     IonSearchbar,
-    TagsPickerPage,
   ],
   providers: [ModalController],
 })
@@ -127,9 +125,13 @@ export class DashboardListPage implements OnInit {
     });
   }
 
+  async ionViewWillEnter() {
+    await this.loadReviews();
+  }
+
   filteredCardList = this.CardList;
   tagsList: String[] = [];
-  /*
+
   async selectTags() {
     const modal = await this.modalController.create({
       component: TagsPickerPage,
@@ -141,7 +143,9 @@ export class DashboardListPage implements OnInit {
 
     if (selectedTags && selectedTags.length > 0) {
       this.filteredCardList = this.CardList.filter((card) =>
-        card.tag.some((t) => selectedTags.includes(t))
+        card.Medium?.genre
+          .split(',')
+          .some((t: string) => selectedTags.includes(t.trim()))
       );
       this.tagsList = selectedTags;
     } else {
@@ -151,9 +155,8 @@ export class DashboardListPage implements OnInit {
 
     console.log('Gefilterte Tags:', selectedTags);
   }
-  */
 
-  async selectTags() {}
+  //async selectTags() {}
 
   toggleSearchbar() {
     this.searchVisible = !this.searchVisible;
@@ -196,19 +199,20 @@ export class DashboardListPage implements OnInit {
     }
     this.tagsList = [];
   }
-  /*
+
   removeTags(tag: String) {
     this.tagsList = this.tagsList.filter((t) => t !== tag);
     if (this.tagsList.length === 0) this.filteredCardList = this.CardList;
     else {
       this.filteredCardList = this.CardList.filter((card) =>
-        card.tag.some((t) => this.tagsList.includes(t))
+        card.Medium?.genre
+          .split(',')
+          .some((t: string) => this.tagsList.includes(t.trim()))
       );
     }
   }
-  */
 
-  removeTags(tag: String) {}
+  //removeTags(tag: String) {}
 
   viewReview(id: string) {
     this.router.navigate(['review-details', { id: id }]);
