@@ -25,21 +25,19 @@
   align-items: center;
   margin: auto;
   font-size: 12px;
-  color: #444;
+  color: #9838ff;
 }
 
 .media-type {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 1px;
-  color: #555;
   margin-bottom: 4px;
 }
 
 .media-title {
   font-size: 18px;
   font-weight: 600;
-  color: #222;
   margin-bottom: 4px;
   white-space: nowrap;
   overflow: hidden;
@@ -48,7 +46,6 @@
 
 .media-author {
   font-size: 14px;
-  color: #444;
   margin-bottom: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -57,11 +54,16 @@
 
 .media-date {
   font-size: 14px;
-  color: #444;
 }
 
 .user-pic {
   border-radius: 50%;
+  object-fit: cover;
+}
+.media-pic {
+  width: 50px;
+  height: 70px;
+  border-radius: 8px;
   object-fit: cover;
 }
 
@@ -98,7 +100,6 @@
 
 .emptyFilteredList h2 {
   font-size: 1.2rem;
-  color: #444;
   margin-bottom: 20px;
 }
 
@@ -119,7 +120,6 @@
 
 .filter-button {
   --background: #eeeeee;
-  --color: #444;
   --border-radius: 16px;
 
   width: 80px;
@@ -168,9 +168,6 @@
   justify-content: center;
 }
 
-.upper-sort-content {
-}
-
 .sort-container {
   display: flex;
   align-items: center;
@@ -182,7 +179,6 @@
   width: 90%;
   font-size: 16px;
   font-weight: 500;
-  color: #555;
   cursor: pointer;
   margin: 20px auto 0 auto;
 }
@@ -200,4 +196,9 @@
 .sort-order {
   font-weight: bold;
   color: #000;
+}
+
+.custom-fab {
+  bottom: 30px !important;
+  right: 30px !important;
 }

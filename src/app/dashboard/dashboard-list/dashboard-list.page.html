@@ -1,9 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar class="head">
     @if (!searchVisible){
-    <ion-text>
-      <div class="Medien_header_text">Schmedien</div>
-    </ion-text>
+    <ion-title>Schmedien</ion-title>
     }
     <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
       <ion-icon name="search" color="dark"></ion-icon>

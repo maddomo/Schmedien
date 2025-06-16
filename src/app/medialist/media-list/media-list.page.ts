@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-querie.service';
+import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-query.service';
 import { CreateListEdgeService } from '../create-list-edge.service';
 import { AuthService } from 'src/app/supabase/auth.service';
 import {

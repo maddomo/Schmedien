@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MedialistListQuerieService } from './medialist-list-querie.service';
+import { MedialistListQuerieService } from './medialist-list-query.service';
 
 describe('MedialistListQuerieService', () => {
   let service: MedialistListQuerieService;

@@ -24,7 +24,7 @@
     <div class="sort-container" (click)="toggleSortOrder()">
       <ion-icon name="swap-vertical-outline" class="sort-icon"></ion-icon>
       <span class="sort-label">Sort by</span>
-      <span class="sort-order">{{ sort_id === 1 ? 'A - Z' : 'Z - A' }}</span>
+      <span class="sort-order">{{ sortId === 1 ? 'A - Z' : 'Z - A' }}</span>
     </div>
   </div>
   <div class="upper-content">
@@ -51,17 +51,17 @@
   </div>
   }
   <div class="trade_list">
-    @for (tc of filteredTradeList; track tc.id) {
+    @for (media of mediaList; track media.id) {
     <div class="trade_item">
       <ion-accordion-group>
-        <ion-accordion value="offer-{{tc.id}}">
+        <ion-accordion value="offer-{{media.id}}">
           <!-- Die ganze Zeile als Header klickbar -->
           <ion-row slot="header" style="cursor: pointer">
             <!-- Bild -->
             <ion-col size="3">
               <img
                 class="media-pic"
-                [src]=""
+                [src]="media.picurl"
                 alt="MediaCover"
                 width="100%"
                 height="100%"
@@ -71,25 +71,27 @@
             <!-- Inhalt -->
             <ion-col size="6">
               <div class="book-info">
-                <div class="media-type">BUCH</div>
-                <div class="media-title">{{ tc.title }}</div>
-                <div class="media-author">Autor: {{ tc.description }}</div>
+                <div class="media-type">{{media.mediatype}}</div>
+                <div class="media-title">{{ media.title }}</div>
+                <div class="media-author">
+                  Autor: {{ media.Author.firstname }}
+                </div>
                 <div class="media-date">
-                  Veröffentlicht: {{ tc.releaseDate }}
+                  Veröffentlicht: {{ media.releasedate }}
                 </div>
               </div>
             </ion-col>
 
             <!-- Angebotsanzahl -->
             <ion-col size="3" class="offer">
-              <p>{{ getAmountOfMedia(tc.bookId) }} Angebote &gt;</p>
+              <p>{{ getAmountOfMedia(media.id) }} Angebote &gt;</p>
             </ion-col>
           </ion-row>
 
           <!-- Accordion Inhalt -->
           <div class="ion-padding" slot="content">
-            @for (user of getAvailableTrades(tc.bookId); track user) {
-            <div class="accordion-content" (click)="openChat(user)">
+            @for (tradeItem of getAvailableTrades(media.id); track tradeItem) {
+            <div class="accordion-content" (click)="openChat(tradeItem)">
               <img
                 class="user-pic"
                 [src]=""
@@ -97,10 +99,13 @@
                 width="45px"
                 height="45px"
               />
-              <p class="user-items">{{ user.username }}</p>
-              <ion-button class="accordion-btn" (click)="null">
-                Anfrage <br />senden
-              </ion-button>
+              <p class="user-items">{{ tradeItem.User.username }}</p>
+              <p>
+                Zustand: {{ stateMapping[tradeItem.state] }}
+                <ion-button class="accordion-btn" (click)="null">
+                  Anfrage <br />senden
+                </ion-button>
+              </p>
             </div>
             }
           </div>
@@ -109,4 +114,9 @@
     </div>
     }
   </div>
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="custom-fab">
+    <ion-fab-button>
+      <ion-icon name="add" button (click)="addItem()"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>
