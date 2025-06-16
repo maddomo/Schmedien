@@ -68,3 +68,14 @@
   font-size: 1.2rem;
   color: var(--ion-color-medium);
 }
+
+.empty-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--ion-color-medium);
+  padding: 16px;
+}

@@ -39,4 +39,14 @@ export class ReviewQueryService {
     if (error) throw error;
     return data;
   }
+
+  async getUserReviews(userId: string) {
+    const { data, error } = await this.supabase
+      .from('Review')
+      .select('*, User(username), Medium(mediatype, title, genre, picurl)')
+      .eq('userid', userId);
+
+    if (error) throw error;
+    return data;
+  }
 }

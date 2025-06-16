@@ -20,6 +20,7 @@ import { MedialistListQuerieService } from 'src/app/supabase/database-queries/me
 import { MediaCardComponent } from 'src/app/components/card/media-card/media-card.component';
 import { ActivatedRoute } from '@angular/router';
 import { Share } from '@capacitor/share';
+import { Router } from '@angular/router';
 
 interface Review {
   id: number;
@@ -74,7 +75,8 @@ export class MediaListDetailsPage implements OnInit {
   isToastOpen = false;
   constructor(
     private route: ActivatedRoute,
-    private mediaListQuery: MedialistListQuerieService
+    private mediaListQuery: MedialistListQuerieService,
+    private router: Router
   ) {
     this.listId = '';
     this.listName = '';
@@ -147,8 +149,9 @@ export class MediaListDetailsPage implements OnInit {
   }
 
   goToCardDetail(id: string) {
-    console.log('not implemented yet', id);
+    this.router.navigate(['media-details', { id: id }]);
   }
+
   shareList() {
     Share.canShare().then((canShare) => {
       if (canShare.value) {

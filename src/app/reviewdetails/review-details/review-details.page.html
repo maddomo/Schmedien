@@ -24,7 +24,7 @@
   <ion-list lines="none">
     <ion-item>
       <ion-avatar slot="start">
-        <img src="https://picsum.photos/120" alt="pb" />
+        <img [src]="profileImageUrl" alt="" class="profile-picture"/>
       </ion-avatar>
       <ion-label>
         <h2>{{review.User?.username || "Unbekannter Nutzer"}}</h2>
