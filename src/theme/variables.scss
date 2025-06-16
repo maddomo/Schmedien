@@ -23,6 +23,8 @@
 
   --ion-bgcolor-chat-their: #e0e0e0;
   --ion-textcolor-chat-their: #343434;
+
+  --border-line-color: rgba(0,0,0,0.1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -52,5 +54,7 @@
 
     --ion-bgcolor-chat-their: #f7f7f7;
     --ion-textcolor-chat-their: #161616;
+
+    --border-line-color: rgba(255,255,255,0.1);
   }
 }

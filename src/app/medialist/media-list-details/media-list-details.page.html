@@ -46,8 +46,8 @@
   </div>
 
   <div *ngIf="!isLoading">
-    <div *ngIf="getMediaData().length === 0">
-      <h2>Medien wurde nicht gefunden</h2>
+    <div class="no-items-container" *ngIf="getMediaData().length === 0">
+      <h2>Keine Medien vorhanden</h2>
     </div>
     <ion-grid *ngIf="getMediaData().length > 0">
       <ion-row>

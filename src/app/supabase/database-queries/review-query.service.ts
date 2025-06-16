@@ -26,7 +26,8 @@ export class ReviewQueryService {
     const { data, error } = await this.supabase
       .from('Review')
       .select('*, User(username), Medium(mediatype, title, genre, picurl)')
-      .eq('mediumid', id);
+      .eq('mediumid', id)
+      .order('created_at', { ascending: false });
 
     if (error) throw error;
     return data;
@@ -35,7 +36,19 @@ export class ReviewQueryService {
   async getAllReviews() {
     const { data, error } = await this.supabase
       .from('Review')
-      .select('*, User(username), Medium(mediatype, title, genre, picurl)');
+      .select('*, User(username), Medium(mediatype, title, genre, picurl)')
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    return data;
+  }
+
+  async getUserReviews(userId: string) {
+    const { data, error } = await this.supabase
+      .from('Review')
+      .select('*, User(username), Medium(mediatype, title, genre, picurl)')
+      .eq('userid', userId)
+      .order('created_at', { ascending: false });
+
     if (error) throw error;
     return data;
   }

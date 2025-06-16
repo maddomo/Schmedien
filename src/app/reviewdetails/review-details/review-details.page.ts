@@ -3,6 +3,7 @@ import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
+import { ImageService } from 'src/app/supabase/image.service';
 import { Router } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
 import {
@@ -75,11 +76,15 @@ export class ReviewDetailsPage implements OnInit {
     },
   };
 
+  profileImageUrl: string =
+    'https://avatar.iran.liara.run/public/boy?username=Ash';
+
   constructor(
     private route: ActivatedRoute,
     private reviewQueryService: ReviewQueryService,
     private router: Router,
-    private location: Location
+    private location: Location,
+    private imageService: ImageService
   ) {}
 
   async ngOnInit() {
@@ -93,6 +98,9 @@ export class ReviewDetailsPage implements OnInit {
     if (!!this.paramId) {
       try {
         this.review = await this.reviewQueryService.getReview(this.paramId);
+        this.profileImageUrl = await this.imageService.getImageUrl(
+          this.review.userid
+        );
       } catch (error) {
         console.log('error while loading Review');
       }

@@ -21,3 +21,13 @@
   z-index: 10;
   cursor: pointer;
 }
+
+.no-items-container{
+  display:flex;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+ion-col{
+  padding: 0;
+}

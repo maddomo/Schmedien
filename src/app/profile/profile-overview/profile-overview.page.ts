@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
+import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
+import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import {
   IonContent,
   IonButton,
@@ -10,32 +12,12 @@ import {
   IonCol,
   IonToast,
 } from '@ionic/angular/standalone';
-import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
-import { NavbarComponent } from 'src/app/components/navbar/navbar.component';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { Subscription } from 'rxjs';
 import { ImageService } from 'src/app/supabase/image.service';
 
-interface Review {
-  id: number;
-  score: number;
-}
-
-interface Medium {
-  id: number;
-  releasedate?: string;
-  mediatype?: string;
-  title?: string;
-  description?: string;
-  genre?: string;
-  authorid?: number;
-  userid: string;
-  Review?: Review;
-  picurl?: string;
-}
-
-interface User {
+type User = {
   id: string;
   createdat?: string;
   email: string;
@@ -43,8 +25,7 @@ interface User {
   firstname?: string;
   lastname?: string;
   usersettings?: boolean;
-  Medium?: Medium[];
-}
+};
 
 @Component({
   selector: 'app-profile-overview',
@@ -60,7 +41,7 @@ interface User {
     IonContent,
     CommonModule,
     FormsModule,
-    MediaCardComponent,
+    ReviewCardComponent,
   ],
 })
 export class ProfileOverviewPage implements OnInit {
@@ -83,7 +64,8 @@ export class ProfileOverviewPage implements OnInit {
     private router: Router,
     private authService: AuthService,
     private userProfilQuery: UserProfilQueriesService,
-    private imageService: ImageService
+    private imageService: ImageService,
+    private reviewQueryService: ReviewQueryService
   ) {
     authService
       .session()
@@ -117,35 +99,19 @@ export class ProfileOverviewPage implements OnInit {
   async loadUserData() {
     const { data } = await this.authService.session();
     this.userid = data?.session?.user?.id || '';
-    this.userItem = await this.userProfilQuery.getUserWithMedia(this.userid);
     this.profileImageUrl = `${await this.imageService.getImageUrl(
       this.userid
     )}?t=${new Date().getTime()}`;
+
+    this.loadUser(this.userid);
+    this.loadReviews(this.userid);
   }
 
   clearUserData() {
     this.userid = '';
     this.userItem = { id: '', email: '' };
     this.profileImageUrl = `https://avatar.iran.liara.run/public/boy?username=Ash&t=${new Date().getTime()}`;
-  }
-
-  getUserMediaData() {
-    return (
-      this.userItem.Medium?.map((medium) => ({
-        id: medium.id ?? 0,
-        title: medium.title ?? '',
-        description: medium.description ?? '',
-        type: medium.mediatype ?? '',
-        img: medium.picurl,
-        review: Array.isArray(medium.Review)
-          ? medium.Review[0]?.score ?? 0
-          : medium.Review?.score ?? 0,
-        tag:
-          typeof medium.genre === 'string'
-            ? medium.genre.split(',').map((t) => t.trim())
-            : [],
-      })) || []
-    );
+    this.cardItems = [];
   }
 
   logout() {
@@ -168,5 +134,31 @@ export class ProfileOverviewPage implements OnInit {
 
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;
+  }
+
+  loadReviews(userId: string) {
+    this.reviewQueryService
+      .getUserReviews(userId)
+      .then((result) => {
+        this.cardItems = result;
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }
+
+  loadUser(userId: string) {
+    this.userProfilQuery
+      .getUser(userId)
+      .then((result) => {
+        this.userItem = result;
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }
+
+  viewReview(id: string) {
+    this.router.navigate(['review-details', { id: id }]);
   }
 }

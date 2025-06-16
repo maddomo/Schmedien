@@ -12,29 +12,28 @@
 
       <div class="profile-info">
         <h2 class="username">{{ userItem.username }}</h2>
-        <p class="review-count">{{ getUserMediaData().length }} Rezensionen</p>
+        <p class="review-count">{{ cardItems.length }} Rezensionen</p>
 
         @if (isSignedin) {
-        <ion-button
-          size="small"
-          fill="outline"
-          color="primary"
-          (click)="editProfile()"
-        >
-          Profil bearbeiten
-        </ion-button>
-        <ion-button
-          size="small"
-          fill="outline"
-          color="primary"
-          (click)="logout()"
-        >
-          Abmelden
-        </ion-button>
+        <div class="profile-buttons">
+          <ion-button
+            size="small"
+            color="primary"
+            (click)="editProfile()"
+          >
+            Bearbeiten
+          </ion-button>
+          <ion-button
+            size="small"
+            color="primary"
+            (click)="logout()"
+          >
+            Abmelden
+          </ion-button>
+        </div>
         } @else {
         <ion-button
           size="small"
-          fill="outline"
           color="primary"
           (click)="signin()"
         >
@@ -46,17 +45,17 @@
   </div>
 
   <div class="profile-content">
-    @if (getUserMediaData().length === 0) {
-    <div class="emptyFilteredList">
-      <h2>Medien wurden nicht gefunden</h2>
-    </div>
+    @if (cardItems.length === 0) {
+      <div class="empty-message">
+        Keine Rezensionen vorhanden.
+      </div>
     } @else {
     <ion-grid>
       <ion-row>
-        @if (getUserMediaData().length > 1) { @for (card of getUserMediaData();
-        track card.id) {
+        @if (cardItems.length > 0) { @for (review of cardItems;
+        track review.id) {
         <ion-col size="6">
-          <app-media-card [card]="card"></app-media-card>
+          <app-review-card [card]="review" (click)="viewReview(review.id)"></app-review-card>
         </ion-col>
         } }
       </ion-row>

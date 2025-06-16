@@ -1,13 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EdgefunctionUploadService } from '../edgefunction-upload.service';
-import {
-  FormsModule,
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormsModule, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import {
   IonContent,
   IonHeader,
@@ -56,20 +50,12 @@ export class UploadStep2Page implements OnInit {
   stars = [1, 2, 3, 4, 5];
 
   constructor(
-    private fb: FormBuilder,
     private router: Router,
     private dataService: UploadDataService,
     private edgeFunctionUploadService: EdgefunctionUploadService
   ) {
     this.step1Data = this.dataService.getAllData().step1 || {};
-    this.form = this.fb.group({
-      rating: ['', Validators.required],
-      ratingStars: [
-        '',
-        [Validators.required, Validators.min(0), Validators.max(5)],
-      ],
-      description: ['', Validators.required],
-    });
+    this.form = this.dataService.form2;
   }
 
   ngOnInit() {
@@ -107,6 +93,8 @@ export class UploadStep2Page implements OnInit {
       console.log(mediaData);
       await this.edgeFunctionUploadService.mediaUpload(mediaData);
       console.log('Upload Erfolgreich');
+      this.dataService.resetAll();
+      this.router.navigate(['/']);
     } catch (error) {
       console.error('Fehler beim Hoclasem', error);
     }

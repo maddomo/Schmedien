@@ -45,9 +45,6 @@
         <ion-label class="item-label">
           <div class="item-row">
             <span>{{ list.name }}</span>
-            <span class="value">
-              <ion-icon slot="icon-only" name="arrow-forward"></ion-icon>
-            </span>
           </div>
         </ion-label>
       </ion-item>
@@ -67,10 +64,10 @@
     </ion-fab-button>
   </ion-fab>
   <div *ngIf="!session" class="session-overlay">
-    <div class="overlay-content">
+    <ion-card class="overlay-content">
       <h2>Bitte anmelden</h2>
       <p>Um fortzufahren, musst du angemeldet sein.</p>
       <ion-button (click)="goToLogin()">Zur Anmeldung</ion-button>
-    </div>
+    </ion-card>
   </div>
 </ion-content>
