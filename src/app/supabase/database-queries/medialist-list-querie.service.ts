@@ -59,4 +59,22 @@ export class MedialistListQuerieService {
 
     return data;
   }
+
+  async getUserLists(userid: string) {
+    const { data, error } = await this.supabase
+      .from('MediaList')
+      .select('id, name')
+      .eq('userid', userid);
+    if (error) throw error;
+    return data;
+  }
+
+  async addMediumToList(listid: string, mediumid: string) {
+    const { data, error } = await this.supabase.from('MediaList_Media').insert({
+      medialistid: listid,
+      mediumid: mediumid,
+    });
+    if (error) throw error;
+    return data;
+  }
 }
