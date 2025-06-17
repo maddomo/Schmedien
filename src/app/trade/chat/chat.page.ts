@@ -14,6 +14,7 @@ import {
 } from '@ionic/angular/standalone';
 import { ModalController, NavParams } from '@ionic/angular';
 import { AfterViewInit, ViewChild } from '@angular/core';
+import { Platform } from '@ionic/angular';
 
 @Component({
   selector: 'app-chat',
@@ -43,8 +44,11 @@ export class ChatPage implements OnInit, AfterViewInit {
   messages: any[] = [];
   newMessage: string = '';
   nextId = 3;
+  isAndroid = false;
 
-  constructor(private modalCtrl: ModalController) {}
+  constructor(private modalCtrl: ModalController, private platform: Platform) {
+    this.isAndroid = this.platform.is('android');
+  }
 
   inputMessage(event: CustomEvent) {
     this.newMessage = (event.detail?.value ?? '').toString();

@@ -27,6 +27,7 @@ import {
   PopoverController,
   ToastController,
 } from '@ionic/angular/standalone';
+import { Platform } from '@ionic/angular';
 
 interface Medium {
   id: string;
@@ -88,6 +89,7 @@ export class MediaDetailsPage implements OnInit {
   userLists: any[] = [];
   userid: string = '';
   mediaReviews: any[] = [];
+  isAndroid = false;
 
   constructor(
     private router: Router,
@@ -98,8 +100,11 @@ export class MediaDetailsPage implements OnInit {
     private mediaListQueryService: MedialistListQuerieService,
     private authService: AuthService,
     private popoverController: PopoverController,
-    private toastCtrl: ToastController
-  ) {}
+    private toastCtrl: ToastController,
+    private platform: Platform
+  ) {
+    this.isAndroid = this.platform.is('android');
+  }
 
   async ngOnInit() {
     this.paramId = this.route.snapshot.paramMap.get('id');

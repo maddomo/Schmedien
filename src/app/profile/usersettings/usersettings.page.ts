@@ -23,6 +23,8 @@ import { AuthService } from 'src/app/supabase/auth.service';
 import { Router } from '@angular/router';
 import { Camera, CameraResultType, Photo } from '@capacitor/camera';
 import { ImageService } from 'src/app/supabase/image.service';
+import { Platform } from '@ionic/angular';
+
 @Component({
   selector: 'app-usersettings',
   templateUrl: './usersettings.page.html',
@@ -62,10 +64,13 @@ export class UsersettingsPage implements OnInit {
   toastMessage: string = '';
   imageToUpload: string | undefined;
   profileImageUrl: string | undefined;
+  isAndroid = false;
+
   constructor(
     private authService: AuthService,
     private router: Router,
-    private imageService: ImageService
+    private imageService: ImageService,
+    private platform: Platform
   ) {
     this.authService
       .getUser()
@@ -88,6 +93,7 @@ export class UsersettingsPage implements OnInit {
         this.toastMessage = 'Fehler beim Laden der Benutzerdaten';
         this.setOpen(true);
       });
+    this.isAndroid = this.platform.is('android');
   }
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;

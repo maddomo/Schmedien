@@ -19,6 +19,8 @@ import {
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
+import { Platform } from '@ionic/angular';
+
 @Component({
   selector: 'app-upload-step2',
   templateUrl: './upload-step2.page.html',
@@ -48,14 +50,17 @@ export class UploadStep2Page implements OnInit {
   step1Data: any;
   rating = 0;
   stars = [1, 2, 3, 4, 5];
+  isAndroid = false;
 
   constructor(
     private router: Router,
     private dataService: UploadDataService,
-    private edgeFunctionUploadService: EdgefunctionUploadService
+    private edgeFunctionUploadService: EdgefunctionUploadService,
+    private platform: Platform
   ) {
     this.step1Data = this.dataService.getAllData().step1 || {};
     this.form = this.dataService.form2;
+    this.isAndroid = this.platform.is('android');
   }
 
   ngOnInit() {

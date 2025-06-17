@@ -1,4 +1,7 @@
-<ion-header [translucent]="true">
+<ion-header
+  [ngClass]="{ 'android-padding-top': isAndroid }"
+  [translucent]="true"
+>
   @if (!searchVisible){
   <ion-toolbar>
     <ion-title> Schmedien </ion-title>
@@ -14,14 +17,14 @@
   </ion-toolbar>
   } @if (searchVisible) {
   <ion-toolbar>
-  <ion-searchbar
-    #searchbar
-    (ionInput)="doSearch($event)"
-    (ionClear)="cancelSearch()"
-    showCancelButton="always"
-    placeholder="Medien Suche"
-  >
-  </ion-searchbar>
+    <ion-searchbar
+      #searchbar
+      (ionInput)="doSearch($event)"
+      (ionClear)="cancelSearch()"
+      showCancelButton="always"
+      placeholder="Medien Suche"
+    >
+    </ion-searchbar>
   </ion-toolbar>
   }
 </ion-header>

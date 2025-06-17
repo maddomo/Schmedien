@@ -18,6 +18,8 @@ import {
   IonIcon,
   IonText,
 } from '@ionic/angular/standalone';
+import { Platform } from '@ionic/angular';
+
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
@@ -57,7 +59,7 @@ export class UploadStep1Page implements OnInit {
 
   form: FormGroup;
   imagePreview: string | null;
-
+  isAndroid = false;
   session: any = null;
   private sessionSubscription!: Subscription;
   isSignedin: boolean = false;
@@ -66,10 +68,12 @@ export class UploadStep1Page implements OnInit {
     private dataService: UploadDataService,
     private mediaSearch: MediaSearchService,
     private edgeMovieApi: EdgefunctionUploadService,
-    private authService: AuthService
+    private authService: AuthService,
+    private platform: Platform
   ) {
     this.form = this.dataService.form1;
     this.imagePreview = this.dataService.imagePreview;
+    this.isAndroid = this.platform.is('android');
   }
 
   async ngOnInit() {

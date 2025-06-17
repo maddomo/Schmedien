@@ -1,4 +1,4 @@
-<ion-header translucent>
+<ion-header translucent [ngClass]="{ 'android-padding-top': isAndroid }">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/"></ion-back-button>
@@ -10,19 +10,19 @@
 <ion-content class="ion-padding">
   <form [formGroup]="form">
     <div class="center-container">
-    <div class="image-upload-box">
-      <img *ngIf="imagePreview" [src]="imagePreview" class="image-preview" />
-      <div
-        *ngIf="imagePreview === 'https://th.bing.com/th/id/R.b2ce5903728e7722f15202afa1bc120e?rik=3Vr%2bHCDLWTjK7g&pid=ImgRaw&r=0'"
-        class="overlay-text"
-      >
-        <ul>
-          <li>Wähle einen Typ</li>
-          <li>Gib deinen Titel ein</li>
-          <li>Drücke das Suchicon</li>
-          <li>Fülle den Rest aus</li>
-        </ul>
-      </div>
+      <div class="image-upload-box">
+        <img *ngIf="imagePreview" [src]="imagePreview" class="image-preview" />
+        <div
+          *ngIf="imagePreview === 'https://th.bing.com/th/id/R.b2ce5903728e7722f15202afa1bc120e?rik=3Vr%2bHCDLWTjK7g&pid=ImgRaw&r=0'"
+          class="overlay-text"
+        >
+          <ul>
+            <li>Wähle einen Typ</li>
+            <li>Gib deinen Titel ein</li>
+            <li>Drücke das Suchicon</li>
+            <li>Fülle den Rest aus</li>
+          </ul>
+        </div>
       </div>
     </div>
 

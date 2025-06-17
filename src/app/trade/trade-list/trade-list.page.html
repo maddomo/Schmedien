@@ -1,4 +1,7 @@
-<ion-header [translucent]="true">
+<ion-header
+  [translucent]="true"
+  [ngClass]="{ 'android-padding-top': isAndroid }"
+>
   @if(!searchVisible){
   <ion-toolbar class="head">
     <ion-title>trade-list</ion-title>
@@ -8,16 +11,16 @@
     </ion-button>
   </ion-toolbar>
   } @if (searchVisible) {
-    <ion-toolbar>
-  <ion-searchbar
-    #searchbar
-    (ionInput)="doSearch($event)"
-    (ionClear)="cancelSearch()"
-    showCancelButton="always"
-    placeholder="Medien Suche"
-    class="searchbar"
-  >
-  </ion-searchbar>
+  <ion-toolbar>
+    <ion-searchbar
+      #searchbar
+      (ionInput)="doSearch($event)"
+      (ionClear)="cancelSearch()"
+      showCancelButton="always"
+      placeholder="Medien Suche"
+      class="searchbar"
+    >
+    </ion-searchbar>
   </ion-toolbar>
   }
 </ion-header>

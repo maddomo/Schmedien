@@ -17,6 +17,7 @@ import {
   IonButton,
   IonIcon,
 } from '@ionic/angular/standalone';
+import { Platform } from '@ionic/angular';
 
 import { TradeService } from '../trade-service';
 import { ChatPage } from '../chat/chat.page';
@@ -79,11 +80,15 @@ export class TradeListPage implements OnInit {
       releaseDate: this.formatDate('1997-06-26'),
     },
   ];
+  isAndroid = false;
 
   constructor(
     private tradeService: TradeService,
-    private modalController: ModalController
-  ) {}
+    private modalController: ModalController,
+    private platform: Platform
+  ) {
+    this.isAndroid = this.platform.is('android');
+  }
 
   filteredTradeList = this.trade_list;
   tagsList: String[] = [];

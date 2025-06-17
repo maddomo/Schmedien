@@ -1,4 +1,7 @@
-<ion-header [translucent]="true">
+<ion-header
+  [ngClass]="{ 'android-padding-top': isAndroid }"
+  [translucent]="true"
+>
   <ion-toolbar *ngIf="!showSearchbar">
     <ion-title>Meine Listen</ion-title>
     <ion-buttons slot="end">

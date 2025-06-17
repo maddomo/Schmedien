@@ -22,6 +22,7 @@ import { MediaCardComponent } from 'src/app/components/card/media-card/media-car
 import { ActivatedRoute } from '@angular/router';
 import { Share } from '@capacitor/share';
 import { Router } from '@angular/router';
+import { Platform } from '@ionic/angular';
 
 interface Review {
   id: number;
@@ -76,13 +77,16 @@ export class MediaListDetailsPage implements OnInit {
   isToastOpen = false;
   selectedCardIds: string[] = [];
   isLongPress: boolean = false;
+  isAndroid = false;
   constructor(
     private route: ActivatedRoute,
     private mediaListQuery: MedialistListQuerieService,
-    private router: Router
+    private router: Router,
+    private platform: Platform
   ) {
     this.listId = '';
     this.listName = '';
+    this.isAndroid = this.platform.is('android');
   }
 
   async ngOnInit() {

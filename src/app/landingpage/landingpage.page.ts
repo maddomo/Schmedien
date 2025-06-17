@@ -10,6 +10,7 @@ import {
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { register } from 'swiper/element/bundle';
 import { Router } from '@angular/router';
+import { Platform } from '@ionic/angular';
 
 register();
 
@@ -29,7 +30,11 @@ register();
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class LandingpagePage implements OnInit {
-  constructor(public router: Router) {}
+  isAndroid = false;
+
+  constructor(public router: Router, private platform: Platform) {
+    this.isAndroid = this.platform.is('android');
+  }
 
   isActive(path: string): boolean {
     return this.router.url.startsWith(path);

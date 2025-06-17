@@ -14,6 +14,7 @@ import {
 } from '@ionic/angular/standalone';
 import { FilterService } from '../filter.service';
 import { ModalController } from '@ionic/angular';
+import { Platform } from '@ionic/angular';
 
 @Component({
   selector: 'app-tags-picker',
@@ -41,14 +42,18 @@ export class TagsPickerPage implements OnInit {
   tagsList: String[] = [];
   tagsSelectionList: String[] = [];
   selectedTypes: Set<number> = new Set();
+  isAndroid = false;
 
   @ViewChild('filterSearchBar', { static: false }) filterSearchBar!:
     | IonSearchbar
     | undefined;
   constructor(
     private modalController: ModalController,
-    private filterService: FilterService
-  ) {}
+    private filterService: FilterService,
+    private platform: Platform
+  ) {
+    this.isAndroid = this.platform.is('android');
+  }
 
   ngOnInit() {
     this.tagsList = this.filterService.findAll();

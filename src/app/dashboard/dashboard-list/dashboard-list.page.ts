@@ -1,4 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { Platform } from '@ionic/angular';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
@@ -46,6 +48,7 @@ import { AuthService } from 'src/app/supabase/auth.service';
 })
 export class DashboardListPage implements OnInit {
   searchVisible = false;
+  isAndroid = false;
   isToastOpen = false;
   toastMessage = '';
   #searchbar: IonSearchbar | undefined;
@@ -60,8 +63,11 @@ export class DashboardListPage implements OnInit {
     private router: Router,
     private reviewQueryService: ReviewQueryService,
     private authService: AuthService,
-    private route: ActivatedRoute
-  ) {}
+    private route: ActivatedRoute,
+    private platform: Platform
+  ) {
+    this.isAndroid = this.platform.is('android');
+  }
 
   async ngOnInit() {
     await this.loadReviews();

@@ -31,6 +31,7 @@ import {
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { compileDeclareInjectableFromMetadata } from '@angular/compiler';
+import { Platform } from '@ionic/angular';
 
 interface MediaItem {
   id: string;
@@ -77,6 +78,8 @@ export class MediaListPage implements OnInit {
   isEmpty = false;
   userid = '';
   isSignedin: boolean = false;
+  isAndroid = false;
+
   private sessionSubscription!: Subscription;
   listItems: MediaItem[] = [];
   #searchbar: IonSearchbar | undefined;
@@ -94,8 +97,11 @@ export class MediaListPage implements OnInit {
     private createListService: CreateListEdgeService,
     private toastCtrl: ToastController,
     private mediaListQuery: MedialistListQuerieService,
-    private authService: AuthService
-  ) {}
+    private authService: AuthService,
+    private platform: Platform
+  ) {
+    this.isAndroid = this.platform.is('android');
+  }
 
   async ngOnInit() {
     try {

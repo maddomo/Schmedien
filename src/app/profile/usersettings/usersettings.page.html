@@ -1,4 +1,7 @@
-<ion-header [translucent]="true">
+<ion-header
+  [translucent]="true"
+  [ngClass]="{ 'android-padding-top': isAndroid }"
+>
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="profile-overview"></ion-back-button>

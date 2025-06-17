@@ -24,6 +24,7 @@ import {
   PopoverController,
   ToastController,
 } from '@ionic/angular/standalone';
+import { Platform } from '@ionic/angular';
 
 type Review = {
   id: string;
@@ -80,6 +81,7 @@ export class ReviewDetailsPage implements OnInit {
       picurl: '',
     },
   };
+  isAndroid = false;
 
   userLists: any[] = [];
   userid: string = '';
@@ -96,8 +98,11 @@ export class ReviewDetailsPage implements OnInit {
     private mediaListQueryService: MedialistListQuerieService,
     private authService: AuthService,
     private popoverController: PopoverController,
-    private toastCtrl: ToastController
-  ) {}
+    private toastCtrl: ToastController,
+    private platform: Platform
+  ) {
+    this.isAndroid = this.platform.is('android');
+  }
 
   async ngOnInit() {
     this.paramId = this.route.snapshot.paramMap.get('id');

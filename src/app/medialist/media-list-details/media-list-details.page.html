@@ -1,4 +1,7 @@
-<ion-header [translucent]="true">
+<ion-header
+  [ngClass]="{ 'android-padding-top': isAndroid }"
+  [translucent]="true"
+>
   <ion-toolbar *ngIf="!showSearchbar && !isLongPress">
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/media-list"></ion-back-button>
