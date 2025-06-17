@@ -1,12 +1,12 @@
 <ion-header>
   <ion-toolbar class="tb">
     @if (!filterSearchVisible){
-    <ion-buttons>
-      <ion-back-button defaultHref="/" (click)="goBack()"></ion-back-button>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()"
+        ><ion-icon name="arrow-back" slot="start"> </ion-icon
+      ></ion-button>
     </ion-buttons>
-    <ion-title>
-      Wähle dein Lieblingsgenre
-    </ion-title>
+    <ion-title> Wähle dein Lieblingsgenre </ion-title>
     } @if (filterSearchVisible) {
     <div class="tb-sb">
       <ion-searchbar
@@ -47,7 +47,7 @@
   </div>
 
   <div class="tags-scroll-wrapper">
-    <h3 style="text-align: center;">Genre wählen</h3>
+    <h3 style="text-align: center">Genre wählen</h3>
     <div class="tag-content">
       @for (tag of filteredTagsList; track tag){
       <button

@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import { ImageService } from 'src/app/supabase/image.service';
-import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-querie.service';
+import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-query.service';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { ListPopoverComponent } from 'src/app/components/popover/list-popover';
 import { Router } from '@angular/router';

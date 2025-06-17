@@ -5,7 +5,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 import { MediaQueryService } from 'src/app/supabase/database-queries/media-query.service';
-import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-querie.service';
+import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-query.service';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';

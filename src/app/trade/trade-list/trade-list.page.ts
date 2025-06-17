@@ -16,10 +16,19 @@ import {
   IonAccordion,
   IonButton,
   IonIcon,
+  IonFab,
+  IonFabButton,
+  IonGrid,
+  IonCard,
 } from '@ionic/angular/standalone';
 
-import { TradeService } from '../trade-service';
 import { ChatPage } from '../chat/chat.page';
+import { TradelistQueryService } from 'src/app/supabase/database-queries/tradelist-query.service';
+import type { Medium, TradeItem } from 'src/app/types';
+import { OfferUploadPage } from '../offer-upload/offer-upload.page';
+import { Subscription } from 'rxjs';
+import { AuthService } from 'src/app/supabase/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-trade-list',
@@ -27,6 +36,10 @@ import { ChatPage } from '../chat/chat.page';
   styleUrls: ['./trade-list.page.scss'],
   standalone: true,
   imports: [
+    IonCard,
+    IonGrid,
+    IonFabButton,
+    IonFab,
     IonIcon,
     IonButton,
     IonAccordion,
@@ -49,57 +62,94 @@ export class TradeListPage implements OnInit {
   @ViewChild('searchbar', { static: false }) searchbar!:
     | IonSearchbar
     | undefined;
+  session: any = null;
+  private sessionSubscription!: Subscription;
+  isSignedin: boolean = false;
 
-  public trade_list = [
-    {
-      id: 1,
-      bookId: 1,
-      title: 'Der Herr der Ringe',
-      type: 'Buch',
-      description: 'J.R.R. Tolkien',
-      tag: ['Fantasy', 'Abenteuer'],
-      releaseDate: this.formatDate('1954-07-29'),
-    },
-    {
-      id: 2,
-      bookId: 2,
-      title: '1984',
-      type: 'Buch',
-      description: 'George Orwell',
-      tag: ['Dystopie', 'Roman'],
-      releaseDate: this.formatDate('1949-06-08'),
-    },
-    {
-      id: 3,
-      bookId: 3,
-      title: 'Harry Potter und der Stein der Weisen',
-      type: 'Buch',
-      description: 'J.K. Rowling',
-      tag: ['Fantasy', 'Jugendbuch'],
-      releaseDate: this.formatDate('1997-06-26'),
-    },
-  ];
+  tradeList: TradeItem[] = [];
+  filteredTradeList: TradeItem[] = [];
+  mediaList: Medium[] = [];
+  tagsList: String[] = [];
+  sortId = 1;
+  stateMapping: Record<number, string> = {
+    0: 'neu',
+    1: 'sehr gut',
+    2: 'gut',
+    3: 'mängel',
+  };
 
   constructor(
-    private tradeService: TradeService,
-    private modalController: ModalController
+    private tradelistQueryService: TradelistQueryService,
+    private modalController: ModalController,
+    private authService: AuthService,
+    private router: Router
   ) {}
 
-  filteredTradeList = this.trade_list;
-  tagsList: String[] = [];
-  sort_id = 1;
+  async ngOnInit() {
+    try {
+      this.sessionSubscription = this.authService.sessionState$.subscribe(
+        (isLoggedIn) => {
+          this.isSignedin = isLoggedIn;
+          if (isLoggedIn) {
+            this.loadUserData();
+            this.getTradeList();
+          } else {
+            this.clearUserData();
+          }
+        }
+      );
+      this.loadUserData();
+      this.getTradeList();
+    } catch (err) {
+      console.error('Fehler beim Laden des Benutzers:', err);
+    }
+  }
+  async loadUserData() {
+    this.session = await this.authService.getUser();
+  }
+  clearUserData() {
+    this.session = null;
+    this.tradeList = [];
+    this.filteredTradeList = [];
+    this.mediaList = [];
+  }
+  getAmountOfMedia(mediaId: string): number {
+    return this.tradeList.filter((trade) => trade.Medium.id === mediaId).length;
+  }
 
-  ngOnInit() {}
-  getAmountOfMedia(media_id: number): number {
-    return this.tradeService.getTradeList(media_id).length;
+  setMediaList() {
+    this.mediaList = this.filteredTradeList
+      .map((trade) => trade.Medium)
+      .filter(
+        (medium, index, self) =>
+          index === self.findIndex((m) => m.id === medium.id)
+      );
+  }
+
+  getTradeList() {
+    if (!this.isSignedin) {
+      this.tradeList = [];
+      this.filteredTradeList = [];
+      return;
+    }
+    this.tradelistQueryService
+      .getList()
+      .then((tradeList) => {
+        this.tradeList = tradeList;
+        this.filteredTradeList = this.tradeList;
+        this.setMediaList();
+      })
+      .catch((error) => {
+        console.error('Error fetching trade list:', error);
+      });
   }
 
   formatDate(isoDate: string): string {
     const [year, month, day] = isoDate.split('-');
     return `${day}.${month}.${year}`;
   }
-  getAvailableTrades(media_id: number) {
-    return this.tradeService.getTradeList(media_id);
+  getAvailableTrades(mediaId: string) {
+    return this.tradeList.filter((trade) => trade.Medium.id === mediaId);
   }
   async openChat(user: any) {
     const modal = await this.modalController.create({
@@ -120,16 +170,18 @@ export class TradeListPage implements OnInit {
     const { data: selectedTags } = await modal.onWillDismiss();
 
     if (selectedTags && selectedTags.length > 0) {
-      this.filteredTradeList = this.trade_list.filter((tl) =>
-        tl.tag.some((t) => selectedTags.includes(t))
-      );
+      this.filteredTradeList = this.tradeList.filter((tl) => {
+        const genres = tl.Medium.genre.split(',').map((genre) => genre.trim());
+        console.log(genres);
+        return genres.some((t: string) => selectedTags.includes(t.trim()));
+      });
       this.tagsList = selectedTags;
     } else {
-      this.filteredTradeList = this.trade_list;
+      this.filteredTradeList = this.tradeList;
       this.tagsList = [];
     }
-
     console.log('Gefilterte Tags:', selectedTags);
+    this.setMediaList();
   }
 
   toggleSearchbar() {
@@ -142,59 +194,77 @@ export class TradeListPage implements OnInit {
   doSearch(event: any) {
     const query = event.target.value?.toLowerCase() || '';
     if (query === undefined || query === null) {
-      this.filteredTradeList = this.trade_list;
+      this.filteredTradeList = this.tradeList;
     }
 
     if (query === '') {
-      this.filteredTradeList = this.trade_list;
+      this.filteredTradeList = this.tradeList;
     }
-    this.filteredTradeList = this.trade_list.filter(
+    this.filteredTradeList = this.tradeList.filter(
       (tl) =>
-        tl.title.toLowerCase().includes(query) ||
-        tl.description.toLocaleLowerCase().includes(query)
+        tl.Medium.title.toLowerCase().includes(query) ||
+        tl.Medium.description.toLocaleLowerCase().includes(query)
     );
+    this.setMediaList();
   }
 
   cancelSearch() {
     this.searchVisible = !this.searchVisible;
 
-    this.filteredTradeList = this.trade_list;
+    this.filteredTradeList = this.tradeList;
     if (this.#searchbar) {
       this.#searchbar.value = '';
     }
+    this.setMediaList();
   }
 
   resetSearch() {
     this.searchVisible = !this.searchVisible;
 
-    this.filteredTradeList = this.trade_list;
+    this.filteredTradeList = this.tradeList;
     if (this.#searchbar) {
       this.#searchbar.value = '';
     }
     this.tagsList = [];
+    this.setMediaList();
   }
   removeTags(tag: String) {
     this.tagsList = this.tagsList.filter((t) => t !== tag);
-    if (this.tagsList.length === 0) this.filteredTradeList = this.trade_list;
+    if (this.tagsList.length === 0) this.filteredTradeList = this.tradeList;
     else {
-      this.filteredTradeList = this.trade_list.filter((trade) =>
-        trade.tag.some((t) => this.tagsList.includes(t))
-      );
+      this.filteredTradeList = this.tradeList.filter((trade) => {
+        const genres = trade.Medium.genre
+          .split(',')
+          .map((genre) => genre.trim());
+        return genres.some((t) => this.tagsList.includes(t));
+      });
     }
+    this.setMediaList();
   }
-  sort(sort_id: number, media_id?: number) {
+  sort(sort_id: number) {
     if (sort_id === 1) {
       this.filteredTradeList = [...this.filteredTradeList].sort((a, b) =>
-        a.title.localeCompare(b.title)
+        a.Medium.title.localeCompare(b.Medium.title)
       );
     } else if (sort_id === 2) {
       this.filteredTradeList = [...this.filteredTradeList].sort((a, b) =>
-        b.title.localeCompare(a.title)
+        b.Medium.title.localeCompare(a.Medium.title)
       );
     }
   }
   toggleSortOrder() {
-    this.sort_id = this.sort_id === 1 ? 2 : 1;
-    this.sort(this.sort_id);
+    this.sortId = this.sortId === 1 ? 2 : 1;
+    this.sort(this.sortId);
+  }
+  async uploadOffer() {
+    const modal = await this.modalController.create({
+      component: OfferUploadPage,
+    });
+    await modal.present();
+    const { data } = await modal.onWillDismiss();
+    if (data) this.getTradeList();
+  }
+  goToLogin() {
+    this.router.navigate(['signup']);
   }
 }

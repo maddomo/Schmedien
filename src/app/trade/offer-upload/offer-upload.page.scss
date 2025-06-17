@@ -1,0 +1,18 @@
+ion-item {
+  display: flex;
+  justify-content: space-between; /* Label links, Wert rechts */
+  align-items: center; /* Vertikale Zentrierung */
+  padding: 0 16px; /* Abstand links und rechts */
+}
+
+ion-label {
+  flex: 1; /* Label nimmt den verfügbaren Platz links ein */
+  text-align: left; /* Text des Labels links ausrichten */
+}
+
+ion-input,
+ion-select {
+  flex: 1; /* Wert nimmt den verfügbaren Platz rechts ein */
+  text-align: right; /* Text des Werts rechts ausrichten */
+  justify-items: end;
+}

@@ -1,6 +1,4 @@
-<ion-toolbar>
-  
-</ion-toolbar>
+<ion-toolbar> </ion-toolbar>
 <ion-content>
   @if (isLoading) {
   <div class="loading-info">
@@ -19,27 +17,15 @@
 
         @if (isSignedin) {
         <div class="profile-buttons">
-          <ion-button
-            size="small"
-            color="primary"
-            (click)="editProfile()"
-          >
+          <ion-button size="small" color="primary" (click)="editProfile()">
             Bearbeiten
           </ion-button>
-          <ion-button
-            size="small"
-            color="primary"
-            (click)="logout()"
-          >
+          <ion-button size="small" color="primary" (click)="logout()">
             Abmelden
           </ion-button>
         </div>
         } @else {
-        <ion-button
-          size="small"
-          color="primary"
-          (click)="signin()"
-        >
+        <ion-button size="small" color="primary" (click)="signin()">
           Anmelden
         </ion-button>
         }
@@ -49,16 +35,17 @@
 
   <div class="profile-content">
     @if (cardItems.length === 0) {
-      <div class="empty-message">
-        Keine Rezensionen vorhanden.
-      </div>
+    <div class="empty-message">Keine Rezensionen vorhanden.</div>
     } @else {
     <ion-grid>
       <ion-row>
-        @if (cardItems.length > 0) { @for (review of cardItems;
-        track review.id) {
+        @if (cardItems.length > 0) { @for (review of cardItems; track review.id)
+        {
         <ion-col size="6">
-          <app-review-card [card]="review" (click)="viewReview(review.id)"></app-review-card>
+          <app-review-card
+            [card]="review"
+            (click)="viewReview(review.id)"
+          ></app-review-card>
         </ion-col>
         } }
       </ion-row>
@@ -69,7 +56,7 @@
   <ion-toast
     [isOpen]="isToastOpen"
     [message]="toastMessage"
-    [duration]="3000"
+    [duration]="1000"
     (didDismiss)="setOpen(false)"
   ></ion-toast>
 </ion-content>

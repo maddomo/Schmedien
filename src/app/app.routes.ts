@@ -99,6 +99,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'offer-upload',
+    loadComponent: () =>
+      import('./trade/offer-upload/offer-upload.page').then(
+        (m) => m.OfferUploadPage
+      ),
+  },
+  {
     path: 'review-details',
     loadComponent: () =>
       import('./reviewdetails/review-details/review-details.page').then(

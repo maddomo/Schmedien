@@ -17,7 +17,7 @@ import {
   IonSearchbar,
   IonToast,
 } from '@ionic/angular/standalone';
-import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-querie.service';
+import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-query.service';
 import { MediaCardComponent } from 'src/app/components/card/media-card/media-card.component';
 import { ActivatedRoute } from '@angular/router';
 import { Share } from '@capacitor/share';
