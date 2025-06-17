@@ -86,6 +86,14 @@ export class MediaListDetailsPage implements OnInit {
   }
 
   async ngOnInit() {
+    this.loadData();
+  }
+
+  async ionViewWillEnter() {
+    this.loadData();
+  }
+
+  async loadData() {
     this.route.queryParams.subscribe((params) => {
       this.listName = params['name'];
     });
