@@ -3,6 +3,7 @@ import { ClientService } from '../supabase/client.service';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { AuthService } from '../supabase/auth.service';
 import { from, Observable } from 'rxjs';
+import type { OfferData } from 'src/app/types';
 
 type MediaData = {
   title: string;
@@ -69,5 +70,26 @@ export class EdgefunctionUploadService {
         return res.json();
       })
     );
+  }
+
+  async offerUpload(offerData: OfferData) {
+    const token = await this.authService.session();
+    const res = await fetch(
+      'https://hdgspoapahmnkjkjeiyi.supabase.co/functions/v1/upload-offer',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token?.data.session?.access_token}`,
+        },
+        body: JSON.stringify(offerData),
+      }
+    );
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Request failed');
+    }
+    return data;
   }
 }

@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar class="head">
     @if(!searchVisible){
-    <ion-title>trade-list</ion-title>
+    <ion-title>Tauschanfragen</ion-title>
     }
     <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
       <ion-icon name="search" color="dark"></ion-icon>
@@ -18,7 +18,6 @@
     }
   </ion-toolbar>
 </ion-header>
-
 <ion-content [fullscreen]="true">
   <div class="upper-sort-content">
     <div class="sort-container" (click)="toggleSortOrder()">
@@ -91,22 +90,35 @@
           <!-- Accordion Inhalt -->
           <div class="ion-padding" slot="content">
             @for (tradeItem of getAvailableTrades(media.id); track tradeItem) {
-            <div class="accordion-content" (click)="openChat(tradeItem)">
-              <img
-                class="user-pic"
-                [src]=""
-                alt="UserCover"
-                width="45px"
-                height="45px"
-              />
-              <p class="user-items">{{ tradeItem.User.username }}</p>
-              <p>
-                Zustand: {{ stateMapping[tradeItem.state] }}
-                <ion-button class="accordion-btn" (click)="null">
-                  Anfrage <br />senden
-                </ion-button>
-              </p>
-            </div>
+            <ion-grid class="accordion-grid">
+              <ion-row class="accordion-row">
+                <!-- User Image -->
+                <ion-col size="2" class="user-pic-col">
+                  <img
+                    class="user-pic"
+                    [src]=""
+                    alt="UserCover"
+                    width="45px"
+                    height="45px"
+                  />
+                </ion-col>
+
+                <!-- User Info -->
+                <ion-col size="6" class="user-info-col">
+                  <p class="user-items">{{ tradeItem.User.username }}</p>
+                  <p class="user-state">
+                    Zustand: {{ stateMapping[tradeItem.state] }}
+                  </p>
+                </ion-col>
+
+                <!-- Action Button -->
+                <ion-col size="4" class="action-button-col">
+                  <ion-button class="accordion-btn" (click)="null">
+                    Anfrage <br />senden
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
             }
           </div>
         </ion-accordion>
@@ -116,7 +128,7 @@
   </div>
   <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="custom-fab">
     <ion-fab-button>
-      <ion-icon name="add" button (click)="addItem()"></ion-icon>
+      <ion-icon name="add" button (click)="uploadOffer()"></ion-icon>
     </ion-fab-button>
   </ion-fab>
 </ion-content>

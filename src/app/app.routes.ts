@@ -98,4 +98,8 @@ export const routes: Routes = [
         (m) => m.MediaDetailsPage
       ),
   },
+  {
+    path: 'offer-upload',
+    loadComponent: () => import('./trade/offer-upload/offer-upload.page').then( m => m.OfferUploadPage)
+  },
 ];

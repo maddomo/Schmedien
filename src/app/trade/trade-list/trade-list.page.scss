@@ -202,3 +202,52 @@
   bottom: 30px !important;
   right: 30px !important;
 }
+
+.accordion-grid {
+  width: 100%;
+  padding: 10px 0;
+}
+
+.accordion-row {
+  align-items: center; /* Vertikale Zentrierung */
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.user-pic-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-pic {
+  border-radius: 50%;
+  object-fit: cover;
+  width: 45px;
+  height: 45px;
+}
+
+.user-info-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.user-items {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.user-state {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.action-button-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

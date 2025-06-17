@@ -18,6 +18,13 @@ export type Medium = {
   description: string;
   Author: Author;
 };
+
+export type OfferData = {
+  medium: Medium;
+  state: number;
+  desiredMediaId: string[] | null;
+};
+
 type User = {
   id: string;
   username: string;

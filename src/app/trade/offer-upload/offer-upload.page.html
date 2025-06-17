@@ -1,0 +1,75 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Tauschanfrage Erstellen</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="form">
+    <!-- Medium -->
+    <ion-item button (click)="openOfferedMediumModal()">
+      <ion-label>Medium</ion-label>
+      <ion-input
+        formControlName="medium"
+        readonly
+        placeholder="Medium auswählen"
+        [value]="form.get('medium')?.value?.title || ''"
+      ></ion-input>
+    </ion-item>
+    <ion-item
+      lines="none"
+      *ngIf="form.get('medium')?.invalid && form.get('medium')?.touched"
+    >
+      <ion-label color="danger" class="ion-text-wrap">
+        <ion-text color="danger">
+          <p>Medium ist erforderlich</p>
+        </ion-text>
+      </ion-label>
+    </ion-item>
+
+    <!-- Zustand -->
+    <ion-item>
+      <ion-label>Zustand</ion-label>
+      <ion-select
+        formControlName="state"
+        placeholder="Zustand"
+        interface="popover"
+      >
+        <ion-select-option value="0">Neu</ion-select-option>
+        <ion-select-option value="1">Sehr gut</ion-select-option>
+        <ion-select-option value="2">Gut</ion-select-option>
+        <ion-select-option value="3">Mängel</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item
+      lines="none"
+      *ngIf="form.get('state')?.touched && form.get('state')?.invalid"
+    >
+      <ion-label color="danger" class="ion-text-wrap">
+        <ion-text color="danger">
+          <p>Zustand ist erforderlich</p>
+        </ion-text>
+      </ion-label>
+    </ion-item>
+
+    <!-- Gewünschte Medien -->
+    <ion-item button (click)="openDesiredMediaModal()">
+      <ion-label>Gewünschte Medien</ion-label>
+      <ion-input
+        readonly
+        placeholder="Medien auswählen"
+        [value]="desiredMediaList.join(', ')"
+      ></ion-input>
+    </ion-item>
+
+    <!-- Absenden -->
+    <ion-button expand="block" [disabled]="form.invalid" (click)="submitForm()">
+      Absenden
+    </ion-button>
+  </form>
+</ion-content>

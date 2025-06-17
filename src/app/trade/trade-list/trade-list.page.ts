@@ -18,11 +18,13 @@ import {
   IonIcon,
   IonFab,
   IonFabButton,
+  IonGrid,
 } from '@ionic/angular/standalone';
 
 import { ChatPage } from '../chat/chat.page';
 import { TradelistQueryService } from 'src/app/supabase/database-queries/tradelist-query.service';
 import type { Medium, TradeItem } from 'src/app/types';
+import { OfferUploadPage } from '../offer-upload/offer-upload.page';
 
 @Component({
   selector: 'app-trade-list',
@@ -30,6 +32,7 @@ import type { Medium, TradeItem } from 'src/app/types';
   styleUrls: ['./trade-list.page.scss'],
   standalone: true,
   imports: [
+    IonGrid,
     IonFabButton,
     IonFab,
     IonIcon,
@@ -95,7 +98,6 @@ export class TradeListPage implements OnInit {
         this.tradeList = tradeList;
         this.filteredTradeList = this.tradeList;
         this.setMediaList();
-        console.log('Trade List:', this.tradeList);
       })
       .catch((error) => {
         console.error('Error fetching trade list:', error);
@@ -211,8 +213,12 @@ export class TradeListPage implements OnInit {
     this.sortId = this.sortId === 1 ? 2 : 1;
     this.sort(this.sortId);
   }
-  addItem() {
-    // Placeholder for add item functionality
-    console.log('Add item functionality not implemented yet.');
+  async uploadOffer() {
+    const modal = await this.modalController.create({
+      component: OfferUploadPage,
+    });
+    await modal.present();
+    const { data } = await modal.onWillDismiss();
+    if (data) this.getTradeList();
   }
 }
