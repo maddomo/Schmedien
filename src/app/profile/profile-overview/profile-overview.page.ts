@@ -11,6 +11,7 @@ import {
   IonRow,
   IonCol,
   IonToast,
+  IonToolbar
 } from '@ionic/angular/standalone';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
@@ -42,6 +43,7 @@ type User = {
     CommonModule,
     FormsModule,
     ReviewCardComponent,
+    IonToolbar
   ],
 })
 export class ProfileOverviewPage implements OnInit {

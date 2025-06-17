@@ -8,6 +8,7 @@
     </ion-button>
   </ion-toolbar>
   } @if (searchVisible) {
+    <ion-toolbar>
   <ion-searchbar
     #searchbar
     (ionInput)="doSearch($event)"
@@ -17,6 +18,7 @@
     class="searchbar"
   >
   </ion-searchbar>
+  </ion-toolbar>
   }
 </ion-header>
 
