@@ -6,13 +6,18 @@
       </ion-button>
     </ion-buttons>
     <ion-title>{{media.title}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openListPopover($event)">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
   <!--image-->
   <div class="image-container">
-        <img
+    <img
       class="card-list-image"
       [ngSrc]="media.picurl || 'https://placehold.co/240x240?text=No+Image'"
       width="300"
@@ -38,13 +43,10 @@
     <ion-item>
       <ion-label>
         <h2>Bewertung</h2>
-          <div class="card-list-stars">
-      @for (i of [0, 1, 2, 3, 4]; track i) {
-      <ion-icon
-        [name]="'star-outline'"
-        class="stars"
-      ></ion-icon>
-      }
+        <div class="card-list-stars">
+          @for (i of [0, 1, 2, 3, 4]; track i) {
+          <ion-icon [name]="'star-outline'" class="stars"></ion-icon>
+          }
         </div>
       </ion-label>
     </ion-item>
@@ -52,9 +54,7 @@
       <ion-label>
         <h2>Beschreibung</h2>
         <div class="description-scroll">
-          <p>
-            {{media.description}}
-          </p>
+          <p>{{media.description}}</p>
         </div>
       </ion-label>
     </ion-item>
@@ -77,7 +77,10 @@
       <ion-row>
         @for (review of mediaReviews; track review.id) {
         <ion-col size="6">
-            <app-review-card (click)="viewReview(review.id)" [card]="review"></app-review-card>
+          <app-review-card
+            (click)="viewReview(review.id)"
+            [card]="review"
+          ></app-review-card>
         </ion-col>
         }
       </ion-row>

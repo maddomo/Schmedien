@@ -4,6 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import { ImageService } from 'src/app/supabase/image.service';
+import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-querie.service';
+import { AuthService } from 'src/app/supabase/auth.service';
+import { ListPopoverComponent } from 'src/app/components/popover/list-popover';
 import { Router } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
 import {
@@ -18,6 +21,8 @@ import {
   IonIcon,
   IonAvatar,
   IonButton,
+  PopoverController,
+  ToastController,
 } from '@ionic/angular/standalone';
 
 type Review = {
@@ -76,6 +81,9 @@ export class ReviewDetailsPage implements OnInit {
     },
   };
 
+  userLists: any[] = [];
+  userid: string = '';
+
   profileImageUrl: string =
     'https://avatar.iran.liara.run/public/boy?username=Ash';
 
@@ -84,7 +92,11 @@ export class ReviewDetailsPage implements OnInit {
     private reviewQueryService: ReviewQueryService,
     private router: Router,
     private location: Location,
-    private imageService: ImageService
+    private imageService: ImageService,
+    private mediaListQueryService: MedialistListQuerieService,
+    private authService: AuthService,
+    private popoverController: PopoverController,
+    private toastCtrl: ToastController
   ) {}
 
   async ngOnInit() {
@@ -92,6 +104,8 @@ export class ReviewDetailsPage implements OnInit {
     if (this.paramId) {
       await this.loadReview();
     }
+    const userObj = await this.authService.getUser();
+    this.userid = userObj?.id || '';
   }
 
   async loadReview() {
@@ -115,5 +129,62 @@ export class ReviewDetailsPage implements OnInit {
 
   goBack() {
     this.location.back();
+  }
+
+  async openListPopover(ev: Event) {
+    //Listen holen
+    await this.mediaListQueryService
+      .getUserLists(this.userid)
+      .then((results) => {
+        this.userLists = results;
+        console.log(this.userLists);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+
+    const popover = await this.popoverController.create({
+      component: ListPopoverComponent,
+      event: ev,
+      componentProps: {
+        lists: this.userLists,
+      },
+    });
+
+    await popover.present();
+
+    const { data: selectedList } = await popover.onDidDismiss();
+
+    if (selectedList) {
+      this.addMediumToList(
+        selectedList.id,
+
+        selectedList.name
+      );
+    }
+  }
+
+  async addMediumToList(listid: string, name: string) {
+    await this.mediaListQueryService
+      .addMediumToList(listid, this.review.mediumid)
+      .then(async () => {
+        const toast = await this.toastCtrl.create({
+          message: `Das Medium wurde erfolgreich zur Liste ${name} hinzugefügt`,
+          duration: 2000,
+          color: 'primary',
+          position: 'bottom',
+        });
+        await toast.present();
+      })
+      .catch(async (error) => {
+        console.log(error);
+        const toast = await this.toastCtrl.create({
+          message: `Das Medium konnte nicht zur Liste ${name} hinzugefügt werden`,
+          duration: 2000,
+          color: 'danger',
+          position: 'bottom',
+        });
+        await toast.present();
+      });
   }
 }
