@@ -47,4 +47,34 @@ export class MedialistListQuerieService {
 
     return itemData;
   }
+
+  async deleteListItem(listid: string, mediumids: string[]) {
+    const { data, error } = await this.supabase
+      .from('MediaList_Media')
+      .delete()
+      .eq('medialistid', listid)
+      .in('mediumid', mediumids);
+
+    if (error) throw error;
+
+    return data;
+  }
+
+  async getUserLists(userid: string) {
+    const { data, error } = await this.supabase
+      .from('MediaList')
+      .select('id, name')
+      .eq('userid', userid);
+    if (error) throw error;
+    return data;
+  }
+
+  async addMediumToList(listid: string, mediumid: string) {
+    const { data, error } = await this.supabase.from('MediaList_Media').insert({
+      medialistid: listid,
+      mediumid: mediumid,
+    });
+    if (error) throw error;
+    return data;
+  }
 }

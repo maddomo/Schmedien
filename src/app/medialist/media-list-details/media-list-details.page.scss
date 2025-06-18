@@ -8,3 +8,26 @@
   font-size: 1.2rem;
   color: var(--ion-color-medium);
 }
+
+.card-select-wrapper {
+  position: relative;
+}
+
+.select-box {
+  position: absolute;
+  top: 8px;
+  right: 18px;
+  font-size: 20px;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.no-items-container{
+  display:flex;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+ion-col{
+  padding: 0;
+}

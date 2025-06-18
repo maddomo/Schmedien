@@ -5,7 +5,7 @@ ion-content {
 }
 
 .tags-scroll-wrapper {
-  max-height: 300px; // Höhe begrenzen
+  max-height: 80%; // Höhe begrenzen
   overflow-y: auto; // macht es scrollbar
   padding: 8px;
 }
@@ -14,6 +14,11 @@ ion-content {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+ion-searchbar {
+  padding-top: 7px;
+  position: relative;
+  top: 2px;
 }
 
 .tag {
@@ -75,6 +80,7 @@ ion-content {
 }
 .header-text {
   padding-left: 10px;
+  color: var(--text-color-default);
 }
 .type-content {
   display: flex;

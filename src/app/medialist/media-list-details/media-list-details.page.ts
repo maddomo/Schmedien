@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { LongPressDirective } from './longPress';
 import {
   IonContent,
   IonHeader,
@@ -20,6 +21,7 @@ import { MedialistListQuerieService } from 'src/app/supabase/database-queries/me
 import { MediaCardComponent } from 'src/app/components/card/media-card/media-card.component';
 import { ActivatedRoute } from '@angular/router';
 import { Share } from '@capacitor/share';
+import { Router } from '@angular/router';
 
 interface Review {
   id: number;
@@ -37,7 +39,6 @@ interface Medium {
   Review?: Review;
   picurl?: string;
 }
-
 @Component({
   selector: 'app-media-list-details',
   templateUrl: './media-list-details.page.html',
@@ -61,6 +62,7 @@ interface Medium {
     MediaCardComponent,
     IonSearchbar,
     IonToast,
+    LongPressDirective,
   ],
 })
 export class MediaListDetailsPage implements OnInit {
@@ -72,15 +74,26 @@ export class MediaListDetailsPage implements OnInit {
   searchText: string = '';
   toastMessage = '';
   isToastOpen = false;
+  selectedCardIds: string[] = [];
+  isLongPress: boolean = false;
   constructor(
     private route: ActivatedRoute,
-    private mediaListQuery: MedialistListQuerieService
+    private mediaListQuery: MedialistListQuerieService,
+    private router: Router
   ) {
     this.listId = '';
     this.listName = '';
   }
 
   async ngOnInit() {
+    this.loadData();
+  }
+
+  async ionViewWillEnter() {
+    this.loadData();
+  }
+
+  async loadData() {
     this.route.queryParams.subscribe((params) => {
       this.listName = params['name'];
     });
@@ -147,8 +160,9 @@ export class MediaListDetailsPage implements OnInit {
   }
 
   goToCardDetail(id: string) {
-    console.log('not implemented yet', id);
+    this.router.navigate(['media-details', { id: id }]);
   }
+
   shareList() {
     Share.canShare().then((canShare) => {
       if (canShare.value) {
@@ -167,5 +181,43 @@ export class MediaListDetailsPage implements OnInit {
   }
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;
+  }
+
+  toggleSelection(id: string, event: Event) {
+    event.stopPropagation(); // Verhindert, dass Karte geklickt wird
+    const index = this.selectedCardIds.indexOf(id);
+    if (index >= 0) {
+      this.selectedCardIds.splice(index, 1);
+    } else {
+      this.selectedCardIds.push(id);
+    }
+  }
+
+  isSelected(id: string): boolean {
+    return this.selectedCardIds.includes(id);
+  }
+
+  async deleteCard() {
+    try {
+      this.listId = this.route.snapshot.paramMap.get('id') || '';
+      const result = await this.mediaListQuery.deleteListItem(
+        this.listId,
+        this.selectedCardIds
+      );
+
+      console.log('Hier ist alles super', result);
+      this.ngOnInit();
+      this.selectedCardIds = [];
+    } catch (error) {
+      console.error('Hier ist nichts super', error);
+    }
+  }
+
+  onLongPress() {
+    this.isLongPress = true;
+  }
+
+  exitSelection() {
+    this.isLongPress = false;
   }
 }

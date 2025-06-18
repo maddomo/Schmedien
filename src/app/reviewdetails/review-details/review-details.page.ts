@@ -1,0 +1,190 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule, Location } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
+import { ImageService } from 'src/app/supabase/image.service';
+import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-query.service';
+import { AuthService } from 'src/app/supabase/auth.service';
+import { ListPopoverComponent } from 'src/app/components/popover/list-popover';
+import { Router } from '@angular/router';
+import { NgOptimizedImage } from '@angular/common';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonButtons,
+  IonList,
+  IonItem,
+  IonLabel,
+  IonIcon,
+  IonAvatar,
+  IonButton,
+  PopoverController,
+  ToastController,
+} from '@ionic/angular/standalone';
+
+type Review = {
+  id: string;
+  title: string;
+  body: string;
+  score: number;
+  mediumid: string;
+  userid: string;
+  User?: {
+    username: string | null;
+  };
+  Medium?: {
+    title: string;
+    picurl: string;
+  };
+};
+
+@Component({
+  selector: 'app-review-details',
+  templateUrl: './review-details.page.html',
+  styleUrls: ['./review-details.page.scss'],
+  standalone: true,
+  imports: [
+    IonButton,
+    IonAvatar,
+    IonIcon,
+    IonLabel,
+    IonItem,
+    IonList,
+    IonButtons,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    CommonModule,
+    FormsModule,
+    NgOptimizedImage,
+  ],
+})
+export class ReviewDetailsPage implements OnInit {
+  paramId: string | null = null;
+  review: Review = {
+    id: '',
+    title: '',
+    body: '',
+    score: 0,
+    mediumid: '',
+    userid: '',
+    User: {
+      username: '',
+    },
+    Medium: {
+      title: '',
+      picurl: '',
+    },
+  };
+
+  userLists: any[] = [];
+  userid: string = '';
+
+  profileImageUrl: string =
+    'https://avatar.iran.liara.run/public/boy?username=Ash';
+
+  constructor(
+    private route: ActivatedRoute,
+    private reviewQueryService: ReviewQueryService,
+    private router: Router,
+    private location: Location,
+    private imageService: ImageService,
+    private mediaListQueryService: MedialistListQuerieService,
+    private authService: AuthService,
+    private popoverController: PopoverController,
+    private toastCtrl: ToastController
+  ) {}
+
+  async ngOnInit() {
+    this.paramId = this.route.snapshot.paramMap.get('id');
+    if (this.paramId) {
+      await this.loadReview();
+    }
+    const userObj = await this.authService.getUser();
+    this.userid = userObj?.id || '';
+  }
+
+  async loadReview() {
+    if (!!this.paramId) {
+      try {
+        this.review = await this.reviewQueryService.getReview(this.paramId);
+        this.profileImageUrl = await this.imageService.getImageUrl(
+          this.review.userid
+        );
+      } catch (error) {
+        console.log('error while loading Review');
+      }
+    } else {
+      console.log('no id received');
+    }
+  }
+
+  viewMedia(id: string) {
+    this.router.navigate(['media-details', { id: id }]);
+  }
+
+  goBack() {
+    this.location.back();
+  }
+
+  async openListPopover(ev: Event) {
+    //Listen holen
+    await this.mediaListQueryService
+      .getUserLists(this.userid)
+      .then((results) => {
+        this.userLists = results;
+        console.log(this.userLists);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+
+    const popover = await this.popoverController.create({
+      component: ListPopoverComponent,
+      event: ev,
+      componentProps: {
+        lists: this.userLists,
+      },
+    });
+
+    await popover.present();
+
+    const { data: selectedList } = await popover.onDidDismiss();
+
+    if (selectedList) {
+      this.addMediumToList(
+        selectedList.id,
+
+        selectedList.name
+      );
+    }
+  }
+
+  async addMediumToList(listid: string, name: string) {
+    await this.mediaListQueryService
+      .addMediumToList(listid, this.review.mediumid)
+      .then(async () => {
+        const toast = await this.toastCtrl.create({
+          message: `Das Medium wurde erfolgreich zur Liste ${name} hinzugefügt`,
+          duration: 2000,
+          color: 'primary',
+          position: 'bottom',
+        });
+        await toast.present();
+      })
+      .catch(async (error) => {
+        console.log(error);
+        const toast = await this.toastCtrl.create({
+          message: `Das Medium konnte nicht zur Liste ${name} hinzugefügt werden`,
+          duration: 2000,
+          color: 'danger',
+          position: 'bottom',
+        });
+        await toast.present();
+      });
+  }
+}

@@ -1,6 +1,7 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import {
   IonContent,
   IonHeader,
@@ -15,10 +16,9 @@ import {
   IonToast,
   IonTitle,
 } from '@ionic/angular/standalone';
-import { MediaCardComponent } from '../../components/card/media-card/media-card.component';
+import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
 import { ModalController } from '@ionic/angular';
-import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/supabase/auth.service';
 @Component({
@@ -29,7 +29,6 @@ import { AuthService } from 'src/app/supabase/auth.service';
   imports: [
     IonTitle,
     IonToast,
-    IonText,
     IonIcon,
     IonButton,
     IonContent,
@@ -40,13 +39,12 @@ import { AuthService } from 'src/app/supabase/auth.service';
     IonGrid,
     IonRow,
     IonCol,
-    MediaCardComponent,
+    ReviewCardComponent,
     IonSearchbar,
-    TagsPickerPage,
   ],
   providers: [ModalController],
 })
-export class DashboardListPage {
+export class DashboardListPage implements OnInit {
   searchVisible = false;
   isToastOpen = false;
   toastMessage = '';
@@ -55,172 +53,19 @@ export class DashboardListPage {
     | IonSearchbar
     | undefined;
 
-  private CardList = [
-    {
-      id: 1,
-      title: 'Der Herr der Ringe',
-      type: 'Buch',
-      description: 'J.R.R. Tolkien',
-      tag: ['Fantasy', 'Abenteuer'],
-      review: 5,
-    },
-    {
-      id: 2,
-      title: '1984',
-      type: 'Buch',
-      description: 'George Orwell',
-      tag: ['Dystopie', 'Roman'],
-      review: 4,
-    },
-    {
-      id: 3,
-      title: 'Harry Potter und der Stein der Weisen',
-      type: 'Buch',
-      description: 'J.K. Rowling',
-      tag: ['Fantasy', 'Jugendbuch'],
-      review: 5,
-    },
-    {
-      id: 4,
-      title: 'Die Verwandlung',
-      type: 'Buch',
-      description: 'Franz Kafka',
-      tag: ['Mystery', 'Roman'],
-      review: 4,
-    },
-    {
-      id: 5,
-      title: 'Sofies Welt',
-      type: 'Buch',
-      description: 'Jostein Gaarder',
-      tag: ['Philosophie', 'Sachbuch'],
-      review: 3,
-    },
-    {
-      id: 6,
-      title: 'Schuld und Sühne',
-      type: 'Buch',
-      description: 'Fjodor Dostojewski',
-      tag: ['Drama', 'Klassiker'],
-      review: 5,
-    },
-    {
-      id: 7,
-      title: 'Eine kurze Geschichte der Menschheit',
-      type: 'Buch',
-      description: 'Yuval Noah Harari',
-      tag: ['Geschichte', 'Sachbuch'],
-      review: 5,
-    },
-    {
-      id: 8,
-      title: 'Der goldene Kompass',
-      type: 'Buch',
-      description: 'Philip Pullman',
-      tag: ['Fantasy', 'Abenteuer'],
-      review: 4,
-    },
-    {
-      id: 9,
-      title: 'Der Alchimist',
-      type: 'Buch',
-      description: 'Paulo Coelho',
-      tag: ['Roman', 'Philosophie'],
-      review: 4,
-    },
-    {
-      id: 10,
-      title: 'Der Report der Magd',
-      type: 'Buch',
-      description: 'Margaret Atwood',
-      tag: ['Dystopie', 'Drama'],
-      review: 4,
-    },
-  ];
+  CardList: any[] = [];
 
   constructor(
     private modalController: ModalController,
-    private route: ActivatedRoute,
+    private router: Router,
+    private reviewQueryService: ReviewQueryService,
     private authService: AuthService,
-    private router: Router
+    private route: ActivatedRoute
   ) {}
-  filteredCardList = this.CardList;
-  tagsList: String[] = [];
 
-  async selectTags() {
-    const modal = await this.modalController.create({
-      component: TagsPickerPage,
-      cssClass: 'small-modal', // CSS-Klasse definieren
-    });
-    await modal.present();
+  async ngOnInit() {
+    await this.loadReviews();
 
-    const { data: selectedTags } = await modal.onWillDismiss();
-
-    if (selectedTags && selectedTags.length > 0) {
-      this.filteredCardList = this.CardList.filter((card) =>
-        card.tag.some((t) => selectedTags.includes(t))
-      );
-      this.tagsList = selectedTags;
-    } else {
-      this.filteredCardList = this.CardList;
-      this.tagsList = [];
-    }
-
-    console.log('Gefilterte Tags:', selectedTags);
-  }
-
-  toggleSearchbar() {
-    this.searchVisible = !this.searchVisible;
-    setTimeout(() => {
-      this.searchbar?.setFocus();
-    }, 100);
-  }
-
-  doSearch(event: any) {
-    const query = event.target.value?.toLowerCase() || '';
-    if (query === undefined || query === null) {
-      this.filteredCardList = this.CardList;
-    }
-
-    if (query === '') {
-      this.filteredCardList = this.CardList;
-    }
-    this.filteredCardList = this.CardList.filter(
-      (fc) =>
-        fc.title.toLowerCase().includes(query) ||
-        fc.description.toLocaleLowerCase().includes(query)
-    );
-  }
-
-  cancelSearch() {
-    this.searchVisible = !this.searchVisible;
-
-    this.filteredCardList = this.CardList;
-    if (this.#searchbar) {
-      this.#searchbar.value = '';
-    }
-  }
-
-  resetSearch() {
-    this.searchVisible = !this.searchVisible;
-
-    this.filteredCardList = this.CardList;
-    if (this.#searchbar) {
-      this.#searchbar.value = '';
-    }
-    this.tagsList = [];
-  }
-
-  removeTags(tag: String) {
-    this.tagsList = this.tagsList.filter((t) => t !== tag);
-    if (this.tagsList.length === 0) this.filteredCardList = this.CardList;
-    else {
-      this.filteredCardList = this.CardList.filter((card) =>
-        card.tag.some((t) => this.tagsList.includes(t))
-      );
-    }
-  }
-  ngOnInit() {
     // Extract query parameters from the URL fragment
     const fragment = this.route.snapshot.fragment;
 
@@ -280,6 +125,109 @@ export class DashboardListPage {
       replaceUrl: true,
     });
   }
+
+  async ionViewWillEnter() {
+    await this.loadReviews();
+  }
+
+  filteredCardList = this.CardList;
+  tagsList: String[] = [];
+
+  async selectTags() {
+    const modal = await this.modalController.create({
+      component: TagsPickerPage,
+      cssClass: 'small-modal', // CSS-Klasse definieren
+    });
+    await modal.present();
+
+    const { data: selectedTags } = await modal.onWillDismiss();
+
+    if (selectedTags && selectedTags.length > 0) {
+      this.filteredCardList = this.CardList.filter((card) =>
+        card.Medium?.genre
+          .split(',')
+          .some((t: string) => selectedTags.includes(t.trim()))
+      );
+      this.tagsList = selectedTags;
+    } else {
+      this.filteredCardList = this.CardList;
+      this.tagsList = [];
+    }
+
+    console.log('Gefilterte Tags:', selectedTags);
+  }
+
+  //async selectTags() {}
+
+  toggleSearchbar() {
+    this.searchVisible = !this.searchVisible;
+    setTimeout(() => {
+      this.searchbar?.setFocus();
+    }, 100);
+  }
+
+  doSearch(event: any) {
+    const query = event.target.value?.toLowerCase() || '';
+    if (query === undefined || query === null) {
+      this.filteredCardList = this.CardList;
+    }
+
+    if (query === '') {
+      this.filteredCardList = this.CardList;
+    }
+    this.filteredCardList = this.CardList.filter(
+      (fc) =>
+        fc.title.toLowerCase().includes(query) ||
+        fc.body.toLocaleLowerCase().includes(query)
+    );
+  }
+
+  cancelSearch() {
+    this.searchVisible = !this.searchVisible;
+
+    this.filteredCardList = this.CardList;
+    if (this.#searchbar) {
+      this.#searchbar.value = '';
+    }
+  }
+
+  resetSearch() {
+    this.searchVisible = !this.searchVisible;
+
+    this.filteredCardList = this.CardList;
+    if (this.#searchbar) {
+      this.#searchbar.value = '';
+    }
+    this.tagsList = [];
+  }
+
+  removeTags(tag: String) {
+    this.tagsList = this.tagsList.filter((t) => t !== tag);
+    if (this.tagsList.length === 0) this.filteredCardList = this.CardList;
+    else {
+      this.filteredCardList = this.CardList.filter((card) =>
+        card.Medium?.genre
+          .split(',')
+          .some((t: string) => this.tagsList.includes(t.trim()))
+      );
+    }
+  }
+
+  //removeTags(tag: String) {}
+
+  viewReview(id: string) {
+    this.router.navigate(['review-details', { id: id }]);
+  }
+
+  async loadReviews() {
+    try {
+      this.CardList = await this.reviewQueryService.getAllReviews();
+      this.filteredCardList = this.CardList;
+    } catch (error) {
+      console.log('error while loading reviews');
+    }
+  }
+
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;
   }

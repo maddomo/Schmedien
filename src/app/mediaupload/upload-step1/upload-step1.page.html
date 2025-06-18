@@ -9,6 +9,7 @@
 
 <ion-content class="ion-padding">
   <form [formGroup]="form">
+    <div class="center-container">
     <div class="image-upload-box">
       <img *ngIf="imagePreview" [src]="imagePreview" class="image-preview" />
       <div
@@ -21,6 +22,7 @@
           <li>Drücke das Suchicon</li>
           <li>Fülle den Rest aus</li>
         </ul>
+      </div>
       </div>
     </div>
 
@@ -144,6 +146,16 @@
       </ion-item>
     </ion-card>
 
-    <ion-button expand="block" (click)="nextStep()">WEITER</ion-button>
+    <ion-button [disabled]="!session" expand="block" (click)="nextStep()"
+      >WEITER</ion-button
+    >
   </form>
+
+  <div *ngIf="!session" class="session-overlay">
+    <ion-card class="overlay-content">
+      <h2>Bitte anmelden</h2>
+      <p>Um fortzufahren, musst du angemeldet sein.</p>
+      <ion-button (click)="goToLogin()">Zur Anmeldung</ion-button>
+    </ion-card>
+  </div>
 </ion-content>

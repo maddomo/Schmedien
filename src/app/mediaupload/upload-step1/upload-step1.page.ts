@@ -1,12 +1,6 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  FormsModule,
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormsModule, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import {
   IonContent,
   IonHeader,
@@ -24,10 +18,12 @@ import {
   IonIcon,
   IonText,
 } from '@ionic/angular/standalone';
+import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
 import { EdgefunctionUploadService } from '../edgefunction-upload.service';
+import { AuthService } from 'src/app/supabase/auth.service';
 
 @Component({
   selector: 'app-upload-step1',
@@ -56,31 +52,55 @@ import { EdgefunctionUploadService } from '../edgefunction-upload.service';
   ],
 })
 export class UploadStep1Page implements OnInit {
-  form: FormGroup;
   @ViewChild('typeSelect') typeSelect!: IonSelect;
   @ViewChild('imageInput') imageInput!: ElementRef<HTMLInputElement>;
 
-  imagePreview: string | null =
-    'https://th.bing.com/th/id/R.b2ce5903728e7722f15202afa1bc120e?rik=3Vr%2bHCDLWTjK7g&pid=ImgRaw&r=0';
+  form: FormGroup;
+  imagePreview: string | null;
 
+  session: any = null;
+  private sessionSubscription!: Subscription;
+  isSignedin: boolean = false;
   constructor(
-    private fb: FormBuilder,
     private router: Router,
     private dataService: UploadDataService,
     private mediaSearch: MediaSearchService,
-    private edgeMovieApi: EdgefunctionUploadService
+    private edgeMovieApi: EdgefunctionUploadService,
+    private authService: AuthService
   ) {
-    this.form = this.fb.group({
-      image: [''],
-      type: ['', Validators.required],
-      title: ['', Validators.required],
-      author: ['', Validators.required],
-      year: ['', Validators.required],
-      tags: ['', Validators.required],
-    });
+    this.form = this.dataService.form1;
+    this.imagePreview = this.dataService.imagePreview;
   }
 
-  ngOnInit() {}
+  async ngOnInit() {
+    try {
+      this.sessionSubscription = this.authService.sessionState$.subscribe(
+        (isLoggedIn) => {
+          this.isSignedin = isLoggedIn;
+          if (isLoggedIn) {
+            this.loadUserData();
+          } else {
+            this.clearUserData();
+          }
+        }
+      );
+      this.loadUserData();
+    } catch (err) {
+      console.error('Fehler beim Laden des Benutzers:', err);
+    }
+  }
+
+  async loadUserData() {
+    this.session = await this.authService.getUser();
+  }
+
+  clearUserData() {
+    this.session = null;
+  }
+
+  ionViewWillEnter() {
+    this.imagePreview = this.dataService.imagePreview;
+  }
 
   nextStep() {
     if (this.form.invalid) {
@@ -123,7 +143,7 @@ export class UploadStep1Page implements OnInit {
         (data) => {
           if (data && data.response !== 'False') {
             const imageUrl = data.Poster || null;
-            this.imagePreview = imageUrl;
+            if (!!imageUrl && imageUrl != 'N/A') this.imagePreview = imageUrl;
             this.dataService.setData('description', data.Plot);
             this.form.patchValue({
               title: data.Title,
@@ -148,7 +168,7 @@ export class UploadStep1Page implements OnInit {
             info.imageLinks?.thumbnail ||
             info.imageLinks?.smallThumbnail ||
             null;
-          this.imagePreview = imageUrl;
+          if (!!imageUrl && imageUrl != 'N/A') this.imagePreview = imageUrl;
           this.dataService.setData('description', info.description || '');
           this.form.patchValue({
             title: info.title || '',
@@ -162,5 +182,9 @@ export class UploadStep1Page implements OnInit {
         }
       });
     }
+  }
+
+  goToLogin() {
+    this.router.navigate(['signup']);
   }
 }

@@ -1,22 +1,26 @@
 <ion-header [translucent]="true">
+  @if(!searchVisible){
   <ion-toolbar class="head">
     @if(!searchVisible){
     <ion-title>Tauschanfragen</ion-title>
     }
     <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
-      <ion-icon name="search" color="dark"></ion-icon>
+      <ion-icon slot="icon-only" name="search" color="dark"></ion-icon>
     </ion-button>
-    @if (searchVisible) {
+  </ion-toolbar>
+  } @if (searchVisible) {
+  <ion-toolbar>
     <ion-searchbar
       #searchbar
       (ionInput)="doSearch($event)"
       (ionClear)="cancelSearch()"
       showCancelButton="always"
       placeholder="Medien Suche"
+      class="searchbar"
     >
     </ion-searchbar>
-    }
   </ion-toolbar>
+  }
 </ion-header>
 <ion-content [fullscreen]="true">
   <div class="upper-sort-content">
@@ -46,7 +50,7 @@
   @if(filteredTradeList.length === 0){
   <div class="emptyFilteredList">
     <h2>Das Medium wurde nicht gefunden</h2>
-    <button (click)="resetSearch()">Reset</button>
+    <ion-button color="primary" (click)="resetSearch()">Reset</ion-button>
   </div>
   }
   <div class="trade_list">
@@ -131,4 +135,11 @@
       <ion-icon name="add" button (click)="uploadOffer()"></ion-icon>
     </ion-fab-button>
   </ion-fab>
+  <div *ngIf="!session" class="session-overlay">
+    <ion-card class="overlay-content">
+      <h2>Bitte anmelden</h2>
+      <p>Um fortzufahren, musst du angemeldet sein.</p>
+      <ion-button (click)="goToLogin()">Zur Anmeldung</ion-button>
+    </ion-card>
+  </div>
 </ion-content>

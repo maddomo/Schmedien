@@ -26,6 +26,8 @@ import {
   swapVerticalOutline,
   pencil,
   shareSocialOutline,
+  checkbox,
+  squareOutline,
   arrowBack,
 } from 'ionicons/icons';
 
@@ -61,6 +63,8 @@ export class AppComponent {
       swapVerticalOutline,
       pencil,
       shareSocialOutline,
+      checkbox,
+      squareOutline,
       arrowBack,
     });
   }

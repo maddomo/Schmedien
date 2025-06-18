@@ -59,7 +59,7 @@ export class SigninPage implements OnInit {
             );
             return;
           }
-          this.router.navigate(['home']);
+          this.router.navigate(['/']);
         })
         .catch(() =>
           this.errors.set(

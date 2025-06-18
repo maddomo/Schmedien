@@ -1,6 +1,5 @@
 .profile-header {
-  margin-bottom: 20px;
-  box-shadow: 0 4px 4px -2px rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid var(--border-line-color);
 
   .profile-header-content {
     display: flex;
@@ -8,6 +7,8 @@
     gap: 16px;
     padding-left: 10px;
     padding-right: 10px;
+    margin-top: 10px;
+    padding-bottom: 10px;
   }
 
   .profile-picture-container {
@@ -35,9 +36,11 @@
 
   .profile-info {
     display: flex;
+    flex:1;
     flex-direction: column;
     justify-content: center;
     margin-top: 10px;
+    right: 0;
 
     .username {
       margin: 0;
@@ -48,16 +51,28 @@
     .review-count {
       margin: 4px 0;
       font-size: 16px;
-      color: #666;
+      color: var(--text-color-default);
+    }
+
+    .profile-buttons{
+      display:flex;
     }
 
     ion-button {
       margin-top: 10px;
       align-self: flex-start;
       font-size: 12px;
+      width: 100%;
     }
   }
 }
+
+.profile-content{
+  ion-col{
+    padding:0
+  }
+}
+
 .loading-info {
   display: flex;
   flex-direction: column;
@@ -67,4 +82,15 @@
   text-align: center;
   font-size: 1.2rem;
   color: var(--ion-color-medium);
+}
+
+.empty-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--ion-color-medium);
+  padding: 16px;
 }

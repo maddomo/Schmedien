@@ -19,12 +19,16 @@ import {
   IonFab,
   IonFabButton,
   IonGrid,
+  IonCard,
 } from '@ionic/angular/standalone';
 
 import { ChatPage } from '../chat/chat.page';
 import { TradelistQueryService } from 'src/app/supabase/database-queries/tradelist-query.service';
 import type { Medium, TradeItem } from 'src/app/types';
 import { OfferUploadPage } from '../offer-upload/offer-upload.page';
+import { Subscription } from 'rxjs';
+import { AuthService } from 'src/app/supabase/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-trade-list',
@@ -32,6 +36,7 @@ import { OfferUploadPage } from '../offer-upload/offer-upload.page';
   styleUrls: ['./trade-list.page.scss'],
   standalone: true,
   imports: [
+    IonCard,
     IonGrid,
     IonFabButton,
     IonFab,
@@ -57,6 +62,9 @@ export class TradeListPage implements OnInit {
   @ViewChild('searchbar', { static: false }) searchbar!:
     | IonSearchbar
     | undefined;
+  session: any = null;
+  private sessionSubscription!: Subscription;
+  isSignedin: boolean = false;
 
   tradeList: TradeItem[] = [];
   filteredTradeList: TradeItem[] = [];
@@ -72,11 +80,38 @@ export class TradeListPage implements OnInit {
 
   constructor(
     private tradelistQueryService: TradelistQueryService,
-    private modalController: ModalController
+    private modalController: ModalController,
+    private authService: AuthService,
+    private router: Router
   ) {}
 
-  ngOnInit() {
-    this.getTradeList();
+  async ngOnInit() {
+    try {
+      this.sessionSubscription = this.authService.sessionState$.subscribe(
+        (isLoggedIn) => {
+          this.isSignedin = isLoggedIn;
+          if (isLoggedIn) {
+            this.loadUserData();
+            this.getTradeList();
+          } else {
+            this.clearUserData();
+          }
+        }
+      );
+      this.loadUserData();
+      this.getTradeList();
+    } catch (err) {
+      console.error('Fehler beim Laden des Benutzers:', err);
+    }
+  }
+  async loadUserData() {
+    this.session = await this.authService.getUser();
+  }
+  clearUserData() {
+    this.session = null;
+    this.tradeList = [];
+    this.filteredTradeList = [];
+    this.mediaList = [];
   }
   getAmountOfMedia(mediaId: string): number {
     return this.tradeList.filter((trade) => trade.Medium.id === mediaId).length;
@@ -92,6 +127,11 @@ export class TradeListPage implements OnInit {
   }
 
   getTradeList() {
+    if (!this.isSignedin) {
+      this.tradeList = [];
+      this.filteredTradeList = [];
+      return;
+    }
     this.tradelistQueryService
       .getList()
       .then((tradeList) => {
@@ -132,15 +172,16 @@ export class TradeListPage implements OnInit {
     if (selectedTags && selectedTags.length > 0) {
       this.filteredTradeList = this.tradeList.filter((tl) => {
         const genres = tl.Medium.genre.split(',').map((genre) => genre.trim());
-        genres.some((t) => selectedTags.includes(t));
+        console.log(genres);
+        return genres.some((t: string) => selectedTags.includes(t.trim()));
       });
       this.tagsList = selectedTags;
     } else {
       this.filteredTradeList = this.tradeList;
       this.tagsList = [];
     }
-
     console.log('Gefilterte Tags:', selectedTags);
+    this.setMediaList();
   }
 
   toggleSearchbar() {
@@ -174,6 +215,7 @@ export class TradeListPage implements OnInit {
     if (this.#searchbar) {
       this.#searchbar.value = '';
     }
+    this.setMediaList();
   }
 
   resetSearch() {
@@ -194,9 +236,10 @@ export class TradeListPage implements OnInit {
         const genres = trade.Medium.genre
           .split(',')
           .map((genre) => genre.trim());
-        genres.some((t) => this.tagsList.includes(t));
+        return genres.some((t) => this.tagsList.includes(t));
       });
     }
+    this.setMediaList();
   }
   sort(sort_id: number) {
     if (sort_id === 1) {
@@ -220,5 +263,8 @@ export class TradeListPage implements OnInit {
     await modal.present();
     const { data } = await modal.onWillDismiss();
     if (data) this.getTradeList();
+  }
+  goToLogin() {
+    this.router.navigate(['signup']);
   }
 }
