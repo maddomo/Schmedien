@@ -12,9 +12,10 @@ import {
   IonSearchbar,
   IonButton,
   IonIcon,
-  IonText,
   IonToast,
   IonTitle,
+  IonRefresherContent,
+  IonRefresher,
 } from '@ionic/angular/standalone';
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
@@ -27,6 +28,8 @@ import { AuthService } from 'src/app/supabase/auth.service';
   styleUrls: ['./dashboard-list.page.scss'],
   standalone: true,
   imports: [
+    IonRefresher,
+    IonRefresherContent,
     IonTitle,
     IonToast,
     IonIcon,
@@ -54,6 +57,9 @@ export class DashboardListPage implements OnInit {
     | undefined;
 
   CardList: any[] = [];
+
+  filteredCardList = this.CardList;
+  tagsList: String[] = [];
 
   constructor(
     private modalController: ModalController,
@@ -130,9 +136,6 @@ export class DashboardListPage implements OnInit {
     await this.loadReviews();
   }
 
-  filteredCardList = this.CardList;
-  tagsList: String[] = [];
-
   async selectTags() {
     const modal = await this.modalController.create({
       component: TagsPickerPage,
@@ -157,8 +160,27 @@ export class DashboardListPage implements OnInit {
     console.log('Gefilterte Tags:', selectedTags);
   }
 
-  //async selectTags() {}
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000); // 1 Sekunde Mindestzeit
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000)); // 5 Sekunden Maximalzeit
 
+    try {
+      const load = this.loadReviews(); // Lädt die Daten vom Server
+
+      // Warte auf die längste von: minTime + Daten laden, aber maximal 5 Sekunden
+      await Promise.race([
+        Promise.all([load, minTime]), // Beide müssen abgeschlossen sein
+        maxTime, // ...aber nicht länger als 5 Sekunden
+      ]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete(); // Refresher schließen
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
   toggleSearchbar() {
     this.searchVisible = !this.searchVisible;
     setTimeout(() => {
