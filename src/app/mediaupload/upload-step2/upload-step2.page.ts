@@ -108,7 +108,7 @@ export class UploadStep2Page implements OnInit {
   }
 
   back() {
-    this.router.navigate(['upload-step1']);
+    this.router.navigate(['search-media']);
   }
 
   setRating(value: number) {

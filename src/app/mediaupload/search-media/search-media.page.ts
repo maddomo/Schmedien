@@ -5,7 +5,13 @@ import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
 import { EdgefunctionUploadService } from '../edgefunction-upload.service';
 import { Router } from '@angular/router';
-
+import { firstValueFrom } from 'rxjs';
+import {
+  debounceTime,
+  distinctUntilChanged,
+  filter,
+  switchMap,
+} from 'rxjs/operators';
 import {
   IonContent,
   IonHeader,
@@ -19,6 +25,7 @@ import {
   IonLabel,
   IonInput,
   IonText,
+  IonList,
 } from '@ionic/angular/standalone';
 
 @Component({
@@ -27,6 +34,7 @@ import {
   styleUrls: ['./search-media.page.scss'],
   standalone: true,
   imports: [
+    IonList,
     IonText,
     IonLabel,
     IonItem,
@@ -49,6 +57,7 @@ export class SearchMediaPage implements OnInit {
   form: FormGroup;
   type: string = '';
   route: string = '';
+  suggestions: string[] = [];
 
   constructor(
     private router: Router,
@@ -63,6 +72,44 @@ export class SearchMediaPage implements OnInit {
 
   ionViewWillEnter() {
     this.focusInput();
+    this.getSuggestions();
+  }
+
+  getSuggestions() {
+    const type = this.dataService.formData['typestep'];
+    if (type === 'Buch') {
+      this.form
+        .get('title')
+        ?.valueChanges.pipe(
+          debounceTime(300), // 300ms warten nach dem Tippen
+          distinctUntilChanged(),
+          filter((value: string) => value.length >= 3),
+          switchMap((title) => this.mediaSearch.searchBook(title))
+        )
+        .subscribe((response) => {
+          const items = response.items || [];
+          this.suggestions = items.map((item: any) => item.volumeInfo.title);
+        });
+    } else {
+      const apiType = type === 'Film' ? 'movie' : 'series';
+      this.form
+        .get('title')
+        ?.valueChanges.pipe(
+          debounceTime(300),
+          distinctUntilChanged(),
+          filter((val: string) => val.length >= 3),
+
+          switchMap((title) => this.edgeMovieApi.getSuggestions(title, apiType))
+        )
+        .subscribe((response: any) => {
+          if (response.False) {
+            this.suggestions = [];
+          } else {
+            const items = response.Search;
+            this.suggestions = items.map((item: any) => item.Title);
+          }
+        });
+    }
   }
 
   focusInput() {
@@ -153,7 +200,12 @@ export class SearchMediaPage implements OnInit {
     }
 
     this.dataService.setData('title', this.form.value.title);
-
+    this.suggestions = [];
     this.onSearchTitle();
+  }
+
+  selectSuggestion(title: string) {
+    this.form.patchValue({ title });
+    this.suggestions = []; // Vorschläge ausblenden
   }
 }

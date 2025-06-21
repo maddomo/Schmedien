@@ -22,6 +22,15 @@
           type="text"
         ></ion-input>
       </ion-item>
+      <ion-list *ngIf="suggestions.length > 0">
+        <ion-item
+          *ngFor="let suggestion of suggestions"
+          (click)="selectSuggestion(suggestion)"
+          class="title-item"
+        >
+          {{ suggestion }}
+        </ion-item>
+      </ion-list>
 
       <ion-item
         lines="none"

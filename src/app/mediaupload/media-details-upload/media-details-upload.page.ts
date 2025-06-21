@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -44,12 +44,17 @@ import {
   ],
 })
 export class MediaDetailsUploadPage implements OnInit {
+  @ViewChild('titleInput', { static: false }) titleInput!: IonInput;
   form: FormGroup;
   constructor(private router: Router, private dataService: UploadDataService) {
     this.form = this.dataService.form3;
   }
 
   ngOnInit() {}
+
+  ionViewWillEnter() {
+    this.focusInput();
+  }
 
   next() {
     if (this.form.invalid) {
@@ -66,5 +71,11 @@ export class MediaDetailsUploadPage implements OnInit {
     );
     this.router.navigate(['/upload-step2']);
     console.log(this.form);
+  }
+
+  focusInput() {
+    setTimeout(() => {
+      this.titleInput.setFocus();
+    }, 100); // kleine Verzögerung empfohlen
   }
 }
