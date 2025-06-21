@@ -1,12 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { UploadStep1Page } from './upload-step1.page';
+import { SelectTypePage } from './select-type.page';
 
-describe('UploadStep1Page', () => {
-  let component: UploadStep1Page;
-  let fixture: ComponentFixture<UploadStep1Page>;
+describe('SelectTypePage', () => {
+  let component: SelectTypePage;
+  let fixture: ComponentFixture<SelectTypePage>;
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(UploadStep1Page);
+    fixture = TestBed.createComponent(SelectTypePage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

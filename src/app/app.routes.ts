@@ -56,13 +56,6 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'upload-step1',
-    loadComponent: () =>
-      import('./mediaupload/upload-step1/upload-step1.page').then(
-        (m) => m.UploadStep1Page
-      ),
-  },
-  {
     path: 'upload-step2',
     loadComponent: () =>
       import('./mediaupload/upload-step2/upload-step2.page').then(
@@ -111,5 +104,27 @@ export const routes: Routes = [
       import('./reviewdetails/review-details/review-details.page').then(
         (m) => m.ReviewDetailsPage
       ),
+  },
+  {
+    path: 'select-type',
+    loadComponent: () =>
+      import('./mediaupload/select-type/select-type.page').then(
+        (m) => m.SelectTypePage
+      ),
+  },
+  {
+    path: 'search-media',
+    loadComponent: () =>
+      import('./mediaupload/search-media/search-media.page').then(
+        (m) => m.SearchMediaPage
+      ),
+  },
+
+  {
+    path: 'media-details-upload',
+    loadComponent: () =>
+      import(
+        './mediaupload/media-details-upload/media-details-upload.page'
+      ).then((m) => m.MediaDetailsUploadPage),
   },
 ];

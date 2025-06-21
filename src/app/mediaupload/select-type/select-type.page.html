@@ -1,0 +1,63 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Hochladen</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="form">
+    <div class="info-text">
+      <h2>Wähle den Typ des Mediums</h2>
+      <p>
+        Bitte wähle aus, ob du ein Buch, eine Serie oder einen Film hochladen
+        möchtest.
+      </p>
+    </div>
+    <div class="center-box">
+      <ion-item
+        button
+        (click)="openTypeSelect()"
+        lines="inset"
+        class="select-item"
+      >
+        <ion-label>Typ</ion-label>
+        <ion-select
+          #typeSelect
+          formControlName="type"
+          slot="end"
+          interface="popover"
+        >
+          <ion-select-option value="Film">Film</ion-select-option>
+          <ion-select-option value="Serie">Serie</ion-select-option>
+          <ion-select-option value="Buch">Buch</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item
+        lines="none"
+        *ngIf="form.get('type')?.invalid && form.get('type')?.touched"
+        class="select-item"
+      >
+        <ion-label color="danger" class="ion-text-wrap">
+          <ion-text color="danger">
+            <p>Typ ist erforderlich</p>
+          </ion-text>
+        </ion-label>
+      </ion-item>
+    </div>
+  </form>
+  <div *ngIf="!session" class="session-overlay">
+    <ion-card class="overlay-content">
+      <h2>Bitte anmelden</h2>
+      <p>Um fortzufahren, musst du angemeldet sein.</p>
+      <ion-button (click)="goToLogin()">Zur Anmeldung</ion-button>
+    </ion-card>
+  </div>
+</ion-content>
+<ion-footer
+  ><ion-button [disabled]="!session" expand="block" (click)="next()"
+    >Weiter</ion-button
+  ></ion-footer
+>
