@@ -11,6 +11,12 @@ export class AuthService {
   public sessionState$ = this.sessionState.asObservable();
   constructor(private clientService: ClientService) {
     this.supabase = clientService.supabase;
+    this.initializeSessionState();
+  }
+
+  private async initializeSessionState() {
+    const session = await this.session();
+    this.sessionState.next(!!session.data.session);
   }
   async signUpNewUser(
     email: string,
