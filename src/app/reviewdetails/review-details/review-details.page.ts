@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
 import { ReviewEditPage } from '../review-edit/review-edit.page';
 import { ModalController } from '@ionic/angular';
+import { AlertController } from '@ionic/angular';
 
 import {
   IonContent,
@@ -103,7 +104,8 @@ export class ReviewDetailsPage implements OnInit {
     private authService: AuthService,
     private popoverController: PopoverController,
     private toastCtrl: ToastController,
-    private modalController: ModalController
+    private modalController: ModalController,
+    private alertController: AlertController
   ) {}
 
   async ngOnInit() {
@@ -206,5 +208,33 @@ export class ReviewDetailsPage implements OnInit {
     await modal.present();
 
     const { data: editedReview } = await modal.onWillDismiss();
+  }
+
+  async confirmDelete(reviewId: string) {
+    const alert = await this.alertController.create({
+      header: 'Rezension löschen',
+      message: 'Möchtest du diese Rezension wirklich löschen?',
+      buttons: [
+        {
+          text: 'Abbrechen',
+          role: 'cancel',
+        },
+        {
+          text: 'Löschen',
+          role: 'destructive',
+          handler: () => {
+            this.deleteReview(reviewId); // deine Methode zum Löschen
+          },
+        },
+      ],
+    });
+
+    await alert.present();
+  }
+
+  async deleteReview(reviewId: string) {
+    await this.reviewQueryService.deleteReview(reviewId);
+    await this.loadReview(); // <-- neu laden
+    this.goBack();
   }
 }
