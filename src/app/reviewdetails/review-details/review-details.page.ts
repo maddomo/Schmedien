@@ -9,6 +9,9 @@ import { AuthService } from 'src/app/supabase/auth.service';
 import { ListPopoverComponent } from 'src/app/components/popover/list-popover';
 import { Router } from '@angular/router';
 import { NgOptimizedImage } from '@angular/common';
+import { ReviewEditPage } from '../review-edit/review-edit.page';
+import { ModalController } from '@ionic/angular';
+
 import {
   IonContent,
   IonHeader,
@@ -62,6 +65,7 @@ type Review = {
     FormsModule,
     NgOptimizedImage,
   ],
+  providers: [ModalController],
 })
 export class ReviewDetailsPage implements OnInit {
   paramId: string | null = null;
@@ -87,6 +91,8 @@ export class ReviewDetailsPage implements OnInit {
   profileImageUrl: string =
     'https://avatar.iran.liara.run/public/boy?username=Ash';
 
+  editIsOpen = false;
+
   constructor(
     private route: ActivatedRoute,
     private reviewQueryService: ReviewQueryService,
@@ -96,7 +102,8 @@ export class ReviewDetailsPage implements OnInit {
     private mediaListQueryService: MedialistListQuerieService,
     private authService: AuthService,
     private popoverController: PopoverController,
-    private toastCtrl: ToastController
+    private toastCtrl: ToastController,
+    private modalController: ModalController
   ) {}
 
   async ngOnInit() {
@@ -186,5 +193,18 @@ export class ReviewDetailsPage implements OnInit {
         });
         await toast.present();
       });
+  }
+
+  async edit(review: any) {
+    this.editIsOpen = true;
+    const modal = await this.modalController.create({
+      component: ReviewEditPage,
+      componentProps: {
+        reviewData: this.review, // Übergib die Daten an das Modal
+      },
+    });
+    await modal.present();
+
+    const { data: editedReview } = await modal.onWillDismiss();
   }
 }

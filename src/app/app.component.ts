@@ -29,6 +29,7 @@ import {
   checkbox,
   squareOutline,
   arrowBack,
+  pencilSharp,
 } from 'ionicons/icons';
 
 @Component({
@@ -66,6 +67,7 @@ export class AppComponent {
       checkbox,
       squareOutline,
       arrowBack,
+      pencilSharp,
     });
   }
 }

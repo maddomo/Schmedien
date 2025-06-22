@@ -112,4 +112,11 @@ export const routes: Routes = [
         (m) => m.ReviewDetailsPage
       ),
   },
+  {
+    path: 'review-edit',
+    loadComponent: () =>
+      import('./reviewdetails/review-edit/review-edit.page').then(
+        (m) => m.ReviewEditPage
+      ),
+  },
 ];
