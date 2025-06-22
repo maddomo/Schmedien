@@ -1,0 +1,33 @@
+.center-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-top: 30%;
+}
+
+.info-text {
+  text-align: center;
+  margin-top: 10vh;
+
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color-default);
+  }
+
+  p {
+    color: var(--text-color-subtitle);
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+}
+
+.title-item {
+  width: 250px;
+  max-width: 90%;
+  --padding-start: 16px;
+  --min-height: 45px;
+  font-size: 0.95rem;
+}

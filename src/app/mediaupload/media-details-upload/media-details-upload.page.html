@@ -1,0 +1,113 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/search-media"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Hochladen</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="form">
+    <div class="info-text">
+      <h2>Gebe die Details zu deinem Medium ein</h2>
+      <p>
+        Dein Medium wurde nicht in unserer Datenbank gefunden, gebe deshalb die
+        Details selber ein.
+      </p>
+    </div>
+    <div class="center-box">
+      <ion-item button lines="inset" class="title-item">
+        <ion-input
+          placeholder="Autor"
+          formControlName="author"
+          type="text"
+          #titleInput
+        ></ion-input>
+      </ion-item>
+      <ion-item
+        lines="none"
+        *ngIf="form.get('author')?.invalid && form.get('author')?.touched"
+        class="title-item"
+      >
+        <ion-label color="danger" class="ion-text-wrap">
+          <ion-text
+            color="danger"
+            *ngIf="form.get('author')?.invalid && form.get('author')?.touched"
+          >
+            <p>Autor ist erforderlich</p>
+          </ion-text>
+        </ion-label>
+      </ion-item>
+      <ion-item button lines="inset" class="title-item">
+        <ion-input
+          placeholder="Erscheinungsjahr"
+          #titleInput
+          formControlName="year"
+          type="text"
+        ></ion-input>
+      </ion-item>
+      <ion-item
+        lines="none"
+        *ngIf="form.get('year')?.invalid && form.get('year')?.touched"
+        class="title-item"
+      >
+        <ion-label color="danger" class="ion-text-wrap">
+          <ion-text
+            color="danger"
+            *ngIf="form.get('year')?.invalid && form.get('year')?.touched"
+          >
+            <p>Jahr ist erforderlich</p>
+          </ion-text>
+        </ion-label>
+      </ion-item>
+      <ion-item button lines="inset" class="title-item">
+        <ion-input
+          placeholder="Genre"
+          #titleInput
+          formControlName="tags"
+          type="text"
+        ></ion-input>
+      </ion-item>
+      <ion-item
+        lines="none"
+        *ngIf="form.get('tags')?.invalid && form.get('tags')?.touched"
+        class="title-item"
+      >
+        <ion-label color="danger" class="ion-text-wrap">
+          <ion-text
+            color="danger"
+            *ngIf="form.get('tags')?.invalid && form.get('tags')?.touched"
+          >
+            <p>Genre ist erforderlich</p>
+          </ion-text>
+        </ion-label>
+      </ion-item>
+      <ion-item button lines="inset" class="title-item">
+        <ion-textarea
+          placeholder="Beschreibung"
+          #titleInput
+          formControlName="description"
+          type="text"
+        ></ion-textarea>
+      </ion-item>
+      <ion-item
+        lines="none"
+        *ngIf="form.get('description')?.invalid && form.get('description')?.touched"
+        class="title-item"
+      >
+        <ion-label color="danger" class="ion-text-wrap">
+          <ion-text
+            color="danger"
+            *ngIf="form.get('description')?.invalid && form.get('description')?.touched"
+          >
+            <p>Beschreibung ist erforderlich</p>
+          </ion-text>
+        </ion-label>
+      </ion-item>
+    </div>
+  </form>
+</ion-content>
+<ion-footer
+  ><ion-button expand="block" (click)="next()">Weiter</ion-button></ion-footer
+>
