@@ -29,6 +29,8 @@ import {
   checkbox,
   squareOutline,
   arrowBack,
+  swapHorizontal,
+  swapHorizontalOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -66,6 +68,8 @@ export class AppComponent {
       checkbox,
       squareOutline,
       arrowBack,
+      swapHorizontal,
+      swapHorizontalOutline,
     });
   }
 }

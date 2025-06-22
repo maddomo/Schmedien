@@ -2,7 +2,7 @@
   @if(!searchVisible){
   <ion-toolbar class="head">
     @if(!searchVisible){
-    <ion-title>Tauschanfragen</ion-title>
+    <ion-title>Tauschbörse</ion-title>
     }
     <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
       <ion-icon slot="icon-only" name="search" color="dark"></ion-icon>
@@ -117,7 +117,10 @@
 
                 <!-- Action Button -->
                 <ion-col size="4" class="action-button-col">
-                  <ion-button class="accordion-btn" (click)="null">
+                  <ion-button
+                    class="accordion-btn"
+                    (click)="openChat(tradeItem)"
+                  >
                     Anfrage <br />senden
                   </ion-button>
                 </ion-col>
@@ -131,8 +134,8 @@
     }
   </div>
   <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="custom-fab">
-    <ion-fab-button>
-      <ion-icon name="add" button (click)="uploadOffer()"></ion-icon>
+    <ion-fab-button (click)="uploadOffer()">
+      <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>
   <div *ngIf="!session" class="session-overlay">
