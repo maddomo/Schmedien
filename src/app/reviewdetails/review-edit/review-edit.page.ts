@@ -7,6 +7,8 @@ import { ImageService } from 'src/app/supabase/image.service';
 import { NgOptimizedImage } from '@angular/common';
 import { ModalController } from '@ionic/angular';
 
+import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
+
 import {
   IonContent,
   IonHeader,
@@ -83,7 +85,8 @@ export class ReviewEditPage implements OnInit {
     private router: Router,
     private location: Location,
     private imageService: ImageService,
-    private modalCtrl: ModalController
+    private modalCtrl: ModalController,
+    private reviewQueryService: ReviewQueryService
   ) {}
 
   ngOnInit() {
@@ -94,5 +97,10 @@ export class ReviewEditPage implements OnInit {
 
   goBack() {
     this.modalCtrl.dismiss(); // <--- KEIN { data: ... }
+  }
+
+  async saveEditedReview(reviewId: string, score: number, body: string) {
+    await this.reviewQueryService.editReview(reviewId, score, body);
+    this.modalCtrl.dismiss({ updated: true });
   }
 }

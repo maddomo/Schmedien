@@ -30,6 +30,7 @@ import {
   squareOutline,
   arrowBack,
   pencilSharp,
+  addSharp,
 } from 'ionicons/icons';
 
 @Component({

@@ -16,20 +16,20 @@
   <div class="image-container">
     <img
       class="card-list-image"
-      [ngSrc]="review.Medium?.picurl || 'https://placehold.co/240x240?text=No+Image'"
+      [ngSrc]="review.Medium?.picurl || 'https://placehold.co/300x400?text=No+Image'"
       width="300"
       height="400"
     />
-    <div class="image-overlay">
-      <ion-icon name="add" class="plus-icon"></ion-icon>
-    </div>
   </div>
 
   <div class="ion-padding">
     <ion-list lines="none">
       <ion-item>
+        <h1 class="medium_title">{{ review.Medium?.title || 'Kein Titel' }}</h1>
+      </ion-item>
+      <ion-item>
         <ion-label>
-          <h2 style="font-weight: 600; font-size: 18px">Rezension</h2>
+          <h2 class="rez">Rezension</h2>
         </ion-label>
       </ion-item>
       <ion-item class="review_body">
@@ -43,7 +43,7 @@
       </ion-item>
       <ion-item>
         <div class="valuation">
-          <p style="font-weight: 500; font-size: 16px; align-items: center">
+          <p style="font-weight: 600; font-size: 18px; align-items: center">
             Bewertung:
           </p>
           <div class="card-list-stars">
@@ -57,6 +57,13 @@
           </div>
         </div>
       </ion-item>
+      <ion-button
+        color="primary"
+        class="save_btn"
+        (click)="saveEditedReview(review.id, review.score, review.body)"
+      >
+        Speichern
+      </ion-button>
     </ion-list>
   </div>
 </ion-content>

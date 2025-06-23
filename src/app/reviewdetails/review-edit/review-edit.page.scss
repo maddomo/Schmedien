@@ -4,8 +4,8 @@
   margin-left: auto;
   margin-right: auto;
   margin-top: 20px;
-  width: 300px;
-  height: 400px;
+  width: 200px;
+  height: 330px;
   overflow: hidden;
   border-radius: 12px;
 }
@@ -14,27 +14,18 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(40%);
   display: block;
 }
 
-.image-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.medium_title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 22px;
+  font-weight: normal;
 }
-
-.plus-icon {
-  font-size: 48px;
-  color: white;
-  opacity: 0.8;
-}
-
 .card-list-stars {
   display: flex;
   gap: 4px;
@@ -48,14 +39,13 @@
 }
 
 .ion-padding {
-  border: none var(--ion-color-primary);
-  border-right: 2px;
-  border-left: 2px;
-  border-bottom: 2px;
-  border-radius: 2%;
+  margin-top: 5px;
+  border-radius: 12px;
   margin-right: 10%;
   margin-left: 10%;
+  padding-top: 0;
   align-items: center;
+  background-color: var(--ion-color-black);
 }
 
 .valuation {
@@ -64,8 +54,17 @@
   align-items: center;
 }
 
+ion-list {
+  padding-bottom: 20px;
+}
 ion-icon {
   font-size: 24px;
+}
+
+.rez {
+  font-weight: 600;
+  font-size: 18px;
+  background: none;
 }
 
 .review_body {
@@ -76,14 +75,15 @@ ion-icon {
   margin-left: auto;
   margin-right: auto;
   box-sizing: border-box;
-  height: 80px;
+  height: 160px;
+  overflow-y: auto;
+  background-color: transparent;
 }
 
 .card-list-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(40%);
   display: block;
 }
 
@@ -98,8 +98,35 @@ ion-icon {
   align-items: center;
 }
 
-.plus-icon {
-  font-size: 48px;
-  color: white;
-  opacity: 0.8;
+.save_btn {
+  display: flex;
+  justify-content: center;
+  width: 50%;
+  align-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  height: 20px;
+}
+.score_txt {
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  align-content: center;
+}
+
+@media (prefers-color-scheme: light) {
+  .ion-padding {
+    margin-top: 5px;
+    border-radius: 12px;
+    margin-right: 10%;
+    margin-left: 10%;
+    padding-top: 0;
+    align-items: center;
+    background-color: transparent;
+  }
+  .medium_title {
+    font-weight: 900;
+    font-size: 18px;
+    background: none;
+  }
 }

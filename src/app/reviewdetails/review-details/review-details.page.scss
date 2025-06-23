@@ -32,7 +32,7 @@ ion-avatar img {
   border-right: 2px;
   border-left: 2px;
   border-bottom: 2px;
-  border-radius: 2%;
+  border-radius: 100%;
   margin-right: 10%;
   margin-left: 10%;
   align-items: center;
@@ -46,4 +46,12 @@ ion-avatar img {
 
 ion-icon {
   font-size: 20px;
+}
+
+.list {
+}
+.username {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

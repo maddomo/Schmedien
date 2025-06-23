@@ -208,6 +208,9 @@ export class ReviewDetailsPage implements OnInit {
     await modal.present();
 
     const { data: editedReview } = await modal.onWillDismiss();
+    if (editedReview?.updated) {
+      await this.loadReview(); // Daten neu laden
+    }
   }
 
   async confirmDelete(reviewId: string) {
