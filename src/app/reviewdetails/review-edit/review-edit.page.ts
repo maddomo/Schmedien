@@ -6,6 +6,7 @@ import { Input } from '@angular/core';
 import { ImageService } from 'src/app/supabase/image.service';
 import { NgOptimizedImage } from '@angular/common';
 import { ModalController } from '@ionic/angular';
+import { AlertController } from '@ionic/angular';
 
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 
@@ -86,7 +87,8 @@ export class ReviewEditPage implements OnInit {
     private location: Location,
     private imageService: ImageService,
     private modalCtrl: ModalController,
-    private reviewQueryService: ReviewQueryService
+    private reviewQueryService: ReviewQueryService,
+    private alertController: AlertController
   ) {}
 
   ngOnInit() {
@@ -102,5 +104,31 @@ export class ReviewEditPage implements OnInit {
   async saveEditedReview(reviewId: string, score: number, body: string) {
     await this.reviewQueryService.editReview(reviewId, score, body);
     this.modalCtrl.dismiss({ updated: true });
+  }
+
+  async confirmDelete(reviewId: string) {
+    const alert = await this.alertController.create({
+      header: 'Rezension löschen',
+      message: 'Möchtest du diese Rezension wirklich löschen?',
+      buttons: [
+        {
+          text: 'Abbrechen',
+          role: 'cancel',
+        },
+        {
+          text: 'Löschen',
+          role: 'destructive',
+          handler: () => {
+            this.deleteReview(reviewId); // deine Methode zum Löschen
+          },
+        },
+      ],
+    });
+
+    await alert.present();
+  }
+  async deleteReview(reviewId: string) {
+    await this.reviewQueryService.deleteReview(reviewId);
+    this.router.navigate(['/profile-overview']);
   }
 }

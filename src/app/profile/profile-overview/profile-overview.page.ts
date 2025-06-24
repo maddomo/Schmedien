@@ -11,7 +11,7 @@ import {
   IonRow,
   IonCol,
   IonToast,
-  IonToolbar
+  IonToolbar,
 } from '@ionic/angular/standalone';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
@@ -43,7 +43,7 @@ type User = {
     CommonModule,
     FormsModule,
     ReviewCardComponent,
-    IonToolbar
+    IonToolbar,
   ],
 })
 export class ProfileOverviewPage implements OnInit {
@@ -101,9 +101,12 @@ export class ProfileOverviewPage implements OnInit {
   async loadUserData() {
     const { data } = await this.authService.session();
     this.userid = data?.session?.user?.id || '';
-    this.profileImageUrl = `${await this.imageService.getImageUrl(
-      this.userid
-    )}?t=${new Date().getTime()}`;
+    const imageUrl = await this.imageService.getImageUrl(this.userid);
+    this.profileImageUrl = imageUrl
+      ? `${imageUrl}?t=${new Date().getTime()}`
+      : `https://ui-avatars.com/api/?name=${
+          this.userItem.username || 'Profil'
+        }`;
 
     this.loadUser(this.userid);
     this.loadReviews(this.userid);
@@ -112,7 +115,9 @@ export class ProfileOverviewPage implements OnInit {
   clearUserData() {
     this.userid = '';
     this.userItem = { id: '', email: '' };
-    this.profileImageUrl = `https://avatar.iran.liara.run/public/boy?username=Ash&t=${new Date().getTime()}`;
+    this.profileImageUrl = `https://ui-avatars.com/api/?name=${
+      this.userItem.username || 'Profil'
+    }`;
     this.cardItems = [];
   }
 
