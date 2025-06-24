@@ -16,6 +16,8 @@ import {
   IonIcon,
   IonSearchbar,
   IonToast,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-query.service';
 import { MediaCardComponent } from 'src/app/components/card/media-card/media-card.component';
@@ -45,6 +47,8 @@ interface Medium {
   styleUrls: ['./media-list-details.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonToast,
     IonIcon,
     IonButton,
@@ -219,5 +223,22 @@ export class MediaListDetailsPage implements OnInit {
 
   exitSelection() {
     this.isLongPress = false;
+  }
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadData();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }

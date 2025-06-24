@@ -161,21 +161,17 @@ export class DashboardListPage implements OnInit {
   }
 
   async doRefresh(event: any) {
-    const minTime = this.delay(1000); // 1 Sekunde Mindestzeit
-    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000)); // 5 Sekunden Maximalzeit
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
 
     try {
-      const load = this.loadReviews(); // Lädt die Daten vom Server
+      const load = this.loadReviews();
 
-      // Warte auf die längste von: minTime + Daten laden, aber maximal 5 Sekunden
-      await Promise.race([
-        Promise.all([load, minTime]), // Beide müssen abgeschlossen sein
-        maxTime, // ...aber nicht länger als 5 Sekunden
-      ]);
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
     } catch (error) {
       console.error('Fehler beim Aktualisieren der Reviews:', error);
     } finally {
-      event.target.complete(); // Refresher schließen
+      event.target.complete();
     }
   }
   delay(ms: number) {

@@ -11,7 +11,9 @@ import {
   IonRow,
   IonCol,
   IonToast,
-  IonToolbar
+  IonToolbar,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
@@ -34,6 +36,8 @@ type User = {
   styleUrls: ['./profile-overview.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonToast,
     IonCol,
     IonRow,
@@ -43,7 +47,7 @@ type User = {
     CommonModule,
     FormsModule,
     ReviewCardComponent,
-    IonToolbar
+    IonToolbar,
   ],
 })
 export class ProfileOverviewPage implements OnInit {
@@ -162,5 +166,22 @@ export class ProfileOverviewPage implements OnInit {
 
   viewReview(id: string) {
     this.router.navigate(['review-details', { id: id }]);
+  }
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadUserData();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }
