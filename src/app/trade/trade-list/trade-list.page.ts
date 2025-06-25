@@ -25,7 +25,7 @@ import {
 import { ChatPage } from '../chat/chat.page';
 import { TradelistQueryService } from 'src/app/supabase/database-queries/tradelist-query.service';
 import type { Medium, TradeItem } from 'src/app/types';
-import { OfferUploadPage } from './offer-upload/offer-upload.page';
+import { OfferUploadPage } from '../offer-upload/offer-upload.page';
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { Router } from '@angular/router';

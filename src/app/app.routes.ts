@@ -90,7 +90,7 @@ export const routes: Routes = [
   {
     path: 'offer-upload',
     loadComponent: () =>
-      import('./trade/trade-list/offer-upload/offer-upload.page').then(
+      import('./trade/offer-upload/offer-upload.page').then(
         (m) => m.OfferUploadPage
       ),
   },

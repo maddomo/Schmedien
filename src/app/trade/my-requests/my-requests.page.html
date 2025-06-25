@@ -1,14 +1,14 @@
 <ion-header [translucent]="true">
-  @if(!searchVisible){
+  @if(!searchVisible && !isLongPress) {
   <ion-toolbar class="head">
-    @if(!searchVisible){
+    @if(!searchVisible && !isLongPress){
     <ion-title>Meine Tauschanfragen</ion-title>
     }
     <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
       <ion-icon slot="icon-only" name="search" color="dark"></ion-icon>
     </ion-button>
   </ion-toolbar>
-  } @if (searchVisible) {
+  } @if (searchVisible && !isLongPress) {
   <ion-toolbar>
     <ion-searchbar
       #searchbar
@@ -19,6 +19,19 @@
       class="searchbar"
     >
     </ion-searchbar>
+  </ion-toolbar>
+  } @if (isLongPress) {
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="exitSelection()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="deleteRequests()">
+        <ion-icon color="danger" name="trash"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
   }
 </ion-header>
@@ -56,9 +69,12 @@
   }
   <div class="trade_list">
     @for (media of mediaList; track media.id) {
-    <div class="trade_item">
+    <div class="trade_item" appLongPress (longPress)="onLongPress(media.id)">
       <ion-accordion-group>
-        <ion-accordion value="offer-{{media.id}}">
+        <ion-accordion
+          value="offer-{{media.id}}"
+          (click)="toggleSelection(media.id)"
+        >
           <!-- Die ganze Zeile als Header klickbar -->
           <ion-row slot="header" style="cursor: pointer">
             <!-- Bild -->
@@ -85,6 +101,21 @@
                 </div>
                 <div class="media-date">Zustand: {{ getState(media.id) }}</div>
               </div>
+              <div *ngIf="isLongPress">
+                <ion-icon
+                  name="checkbox"
+                  *ngIf="isSelected(media.id)"
+                  class="select-box"
+                  color="primary"
+                ></ion-icon>
+
+                <ion-icon
+                  name="square-outline"
+                  *ngIf="!isSelected(media.id)"
+                  class="select-box"
+                  color="medium"
+                ></ion-icon>
+              </div>
             </ion-col>
           </ion-row>
         </ion-accordion>
@@ -92,6 +123,11 @@
     </div>
     }
   </div>
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="custom-fab">
+    <ion-fab-button (click)="uploadOffer()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
   <div *ngIf="!user" class="session-overlay">
     <ion-card class="overlay-content">
       <h2>Bitte anmelden</h2>

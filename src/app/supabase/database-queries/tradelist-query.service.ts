@@ -22,4 +22,15 @@ export class TradelistQueryService {
     if (error) throw error;
     return data;
   }
+
+  async deleteRequests(mediumids: string[]) {
+    const { data, error } = await this.supabase
+      .from('TradeItem')
+      .delete()
+      .in('medium_id', mediumids);
+
+    if (error) throw error;
+
+    return data;
+  }
 }

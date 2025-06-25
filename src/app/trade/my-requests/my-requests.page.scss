@@ -287,3 +287,12 @@
 ion-header {
   width: 102%;
 }
+
+.select-box {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  font-size: 20px;
+  z-index: 10;
+  cursor: pointer;
+}

@@ -18,17 +18,18 @@ import {
   IonIcon,
   IonFab,
   IonFabButton,
-  IonGrid,
   IonCard,
+  IonButtons,
 } from '@ionic/angular/standalone';
 
-import { ChatPage } from '../chat/chat.page';
+import { OfferUploadPage } from '../offer-upload/offer-upload.page';
 import { TradelistQueryService } from 'src/app/supabase/database-queries/tradelist-query.service';
 import type { Medium, TradeItem } from 'src/app/types';
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { Router } from '@angular/router';
 import type { User } from '@supabase/supabase-js';
+import { LongPressDirective } from 'src/app/components/longPress';
 
 @Component({
   selector: 'app-my-requests',
@@ -36,10 +37,8 @@ import type { User } from '@supabase/supabase-js';
   styleUrls: ['./my-requests.page.scss'],
   standalone: true,
   imports: [
+    IonButtons,
     IonCard,
-    IonGrid,
-    IonFabButton,
-    IonFab,
     IonIcon,
     IonButton,
     IonAccordion,
@@ -53,6 +52,9 @@ import type { User } from '@supabase/supabase-js';
     IonToolbar,
     CommonModule,
     FormsModule,
+    LongPressDirective,
+    IonFabButton,
+    IonFab,
   ],
   providers: [ModalController],
 })
@@ -77,6 +79,8 @@ export class MyRequestsPage implements OnInit {
     2: 'gut',
     3: 'mängel',
   };
+  selectedMediaIds: string[] = [];
+  isLongPress: boolean = false;
 
   constructor(
     private tradelistQueryService: TradelistQueryService,
@@ -250,5 +254,59 @@ export class MyRequestsPage implements OnInit {
   }
   goToLogin() {
     this.router.navigate(['signup']);
+  }
+  async uploadOffer() {
+    const modal = await this.modalController.create({
+      component: OfferUploadPage,
+    });
+    await modal.present();
+    const { data } = await modal.onWillDismiss();
+    if (data) this.getTradeList();
+  }
+
+  toggleSelection(id: string) {
+    if (!this.isLongPress) {
+      return;
+    }
+    const index = this.selectedMediaIds.indexOf(id);
+    if (index >= 0) {
+      this.selectedMediaIds.splice(index, 1);
+    } else {
+      this.selectedMediaIds.push(id);
+    }
+    if (this.selectedMediaIds.length == 0) {
+      this.isLongPress = false;
+    }
+  }
+
+  onLongPress(id: string) {
+    if (this.isLongPress) return;
+    this.isLongPress = true;
+    this.selectedMediaIds.push(id);
+  }
+
+  exitSelection() {
+    this.isLongPress = false;
+    this.selectedMediaIds = [];
+  }
+
+  isSelected(id: string): boolean {
+    return this.selectedMediaIds.includes(id);
+  }
+  deleteRequests() {
+    if (this.selectedMediaIds.length === 0) {
+      console.warn('Keine Medien ausgewählt zum Löschen.');
+      return;
+    }
+    this.tradelistQueryService
+      .deleteRequests(this.selectedMediaIds)
+      .then(() => {
+        console.log('Anfragen erfolgreich gelöscht');
+        this.getTradeList();
+        this.exitSelection();
+      })
+      .catch((error) => {
+        console.error('Fehler beim Löschen der Anfragen:', error);
+      });
   }
 }

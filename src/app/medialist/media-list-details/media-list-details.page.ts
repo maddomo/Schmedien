@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LongPressDirective } from './longPress';
+import { LongPressDirective } from 'src/app/components/longPress';
 import {
   IonContent,
   IonHeader,
@@ -159,7 +159,11 @@ export class MediaListDetailsPage implements OnInit {
     );
   }
 
-  goToCardDetail(id: string) {
+  goToCardDetail(id: string, event: Event) {
+    if (this.isLongPress) {
+      this.toggleSelection(id, event);
+      return;
+    }
     this.router.navigate(['media-details', { id: id }]);
   }
 
@@ -184,12 +188,18 @@ export class MediaListDetailsPage implements OnInit {
   }
 
   toggleSelection(id: string, event: Event) {
+    if (!this.isLongPress) {
+      return;
+    }
     event.stopPropagation(); // Verhindert, dass Karte geklickt wird
     const index = this.selectedCardIds.indexOf(id);
     if (index >= 0) {
       this.selectedCardIds.splice(index, 1);
     } else {
       this.selectedCardIds.push(id);
+    }
+    if (this.selectedCardIds.length == 0) {
+      this.isLongPress = false;
     }
   }
 
@@ -213,11 +223,14 @@ export class MediaListDetailsPage implements OnInit {
     }
   }
 
-  onLongPress() {
+  onLongPress(id: string) {
+    if (this.isLongPress) return;
     this.isLongPress = true;
+    this.selectedCardIds.push(id);
   }
 
   exitSelection() {
     this.isLongPress = false;
+    this.selectedCardIds = [];
   }
 }
