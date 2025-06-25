@@ -20,6 +20,8 @@ import {
   IonFabButton,
   IonGrid,
   IonCard,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 
 import { ChatPage } from '../chat/chat.page';
@@ -36,6 +38,8 @@ import { Router } from '@angular/router';
   styleUrls: ['./trade-list.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonCard,
     IonGrid,
     IonFabButton,
