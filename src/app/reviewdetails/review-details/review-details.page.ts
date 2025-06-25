@@ -88,6 +88,7 @@ export class ReviewDetailsPage implements OnInit {
 
   userLists: any[] = [];
   userid: string = '';
+  isUserSession: boolean = false;
 
   profileImageUrl: string =
     'https://avatar.iran.liara.run/public/boy?username=Ash';
@@ -115,6 +116,7 @@ export class ReviewDetailsPage implements OnInit {
     }
     const userObj = await this.authService.getUser();
     this.userid = userObj?.id || '';
+    this.isUserSession = this.review.userid === this.userid ? true : false;
   }
 
   async loadReview() {
@@ -202,41 +204,45 @@ export class ReviewDetailsPage implements OnInit {
   }
 
   async edit(review: any) {
-    this.editIsOpen = true;
-    const modal = await this.modalController.create({
-      component: ReviewEditPage,
-      componentProps: {
-        reviewData: this.review, // Übergib die Daten an das Modal
-      },
-    });
-    await modal.present();
+    if (this.isUserSession) {
+      this.editIsOpen = true;
+      const modal = await this.modalController.create({
+        component: ReviewEditPage,
+        componentProps: {
+          reviewData: this.review, // Übergib die Daten an das Modal
+        },
+      });
+      await modal.present();
 
-    const { data: editedReview } = await modal.onWillDismiss();
-    if (editedReview?.updated) {
-      await this.loadReview(); // Daten neu laden
+      const { data: editedReview } = await modal.onWillDismiss();
+      if (editedReview?.updated) {
+        await this.loadReview(); // Daten neu laden
+      }
     }
   }
 
   async confirmDelete(reviewId: string) {
-    const alert = await this.alertController.create({
-      header: 'Rezension löschen',
-      message: 'Möchtest du diese Rezension wirklich löschen?',
-      buttons: [
-        {
-          text: 'Abbrechen',
-          role: 'cancel',
-        },
-        {
-          text: 'Löschen',
-          role: 'destructive',
-          handler: () => {
-            this.deleteReview(reviewId); // deine Methode zum Löschen
+    if (this.isUserSession) {
+      const alert = await this.alertController.create({
+        header: 'Rezension löschen',
+        message: 'Möchtest du diese Rezension wirklich löschen?',
+        buttons: [
+          {
+            text: 'Abbrechen',
+            role: 'cancel',
           },
-        },
-      ],
-    });
+          {
+            text: 'Löschen',
+            role: 'destructive',
+            handler: () => {
+              this.deleteReview(reviewId); // deine Methode zum Löschen
+            },
+          },
+        ],
+      });
 
-    await alert.present();
+      await alert.present();
+    }
   }
 
   async deleteReview(reviewId: string) {
