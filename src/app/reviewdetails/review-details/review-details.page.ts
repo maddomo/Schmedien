@@ -184,6 +184,10 @@ export class ReviewDetailsPage implements OnInit {
           position: 'bottom',
         });
         await toast.present();
+        this.router.navigate([
+          'media-list-details',
+          { id: listid, name: name },
+        ]);
       })
       .catch(async (error) => {
         console.log(error);

@@ -59,11 +59,11 @@
           <div
             class="card-select-wrapper"
             appLongPress
-            (longPress)="onLongPress()"
+            (longPress)="onLongPress(card.id)"
           >
             <app-media-card
               [card]="card"
-              (click)="goToCardDetail(card.id)"
+              (click)="isLongPress ? toggleSelection(card.id, $event) : goToCardDetail(card.id)"
             ></app-media-card>
             <div *ngIf="isLongPress">
               <ion-icon

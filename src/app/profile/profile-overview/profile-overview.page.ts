@@ -98,6 +98,9 @@ export class ProfileOverviewPage implements OnInit {
     }
   }
 
+  ionViewWillEnter() {
+    this.loadUserData();
+  }
   async loadUserData() {
     const { data } = await this.authService.session();
     this.userid = data?.session?.user?.id || '';

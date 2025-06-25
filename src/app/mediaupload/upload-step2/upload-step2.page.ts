@@ -45,7 +45,15 @@ import { UploadDataService } from '../upload-data.service';
 })
 export class UploadStep2Page implements OnInit {
   form: FormGroup;
-  step1Data: any;
+
+  typestep: string = '';
+  description: string = '';
+  tags: string = '';
+  author: string = '';
+  year: string = '';
+  image: string = '';
+  title: string = '';
+
   rating = 0;
   stars = [1, 2, 3, 4, 5];
 
@@ -54,17 +62,19 @@ export class UploadStep2Page implements OnInit {
     private dataService: UploadDataService,
     private edgeFunctionUploadService: EdgefunctionUploadService
   ) {
-    this.step1Data = this.dataService.getAllData().step1 || {};
-    this.form = this.dataService.form2;
+    this.form = this.dataService.form4;
   }
 
-  ngOnInit() {
-    const storedDescription = this.dataService.getAllData()?.description;
-    if (storedDescription) {
-      this.form.patchValue({
-        description: storedDescription,
-      });
-    }
+  ngOnInit() {}
+
+  ionViewWillEnter() {
+    this.typestep = this.dataService.getAllData().typestep || {};
+    this.description = this.dataService.getAllData().description || {};
+    this.author = this.dataService.getAllData().author || {};
+    this.tags = this.dataService.getAllData().tags || {};
+    this.year = this.dataService.getAllData().year || {};
+    this.image = this.dataService.getAllData().image || {};
+    this.title = this.dataService.getAllData().title || {};
   }
 
   async submit() {
@@ -73,20 +83,16 @@ export class UploadStep2Page implements OnInit {
       return;
     }
 
-    const finalData = {
-      ...this.step1Data,
-      ...this.form.value,
-    };
     const mediaData = {
-      title: finalData.title,
-      author: finalData.author,
-      type: finalData.type,
-      releasedate: finalData.year,
-      genre: finalData.tags,
-      description: this.form.value.description,
+      title: this.title,
+      author: this.author,
+      type: this.typestep,
+      releasedate: this.year,
+      genre: this.tags,
+      description: this.description,
       rating: this.form.value.rating,
       ratingStars: this.form.value.ratingStars,
-      image: finalData.image,
+      image: this.image,
     };
 
     try {
@@ -94,6 +100,7 @@ export class UploadStep2Page implements OnInit {
       await this.edgeFunctionUploadService.mediaUpload(mediaData);
       console.log('Upload Erfolgreich');
       this.dataService.resetAll();
+      this.rating = 0;
       this.router.navigate(['/']);
     } catch (error) {
       console.error('Fehler beim Hoclasem', error);
@@ -101,7 +108,7 @@ export class UploadStep2Page implements OnInit {
   }
 
   back() {
-    this.router.navigate(['upload-step1']);
+    this.router.navigate(['search-media']);
   }
 
   setRating(value: number) {

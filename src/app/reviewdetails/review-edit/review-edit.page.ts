@@ -129,6 +129,7 @@ export class ReviewEditPage implements OnInit {
   }
   async deleteReview(reviewId: string) {
     await this.reviewQueryService.deleteReview(reviewId);
+    this.goBack();
     this.router.navigate(['/profile-overview']);
   }
 }
