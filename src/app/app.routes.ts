@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { TradePage } from './trade/trade.page';
 
 export const routes: Routes = [
   {
@@ -63,11 +64,6 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'trade-list',
-    loadComponent: () =>
-      import('./trade/trade-list/trade-list.page').then((m) => m.TradeListPage),
-  },
-  {
     path: 'chat',
     loadComponent: () =>
       import('./trade/chat/chat.page').then((m) => m.ChatPage),
@@ -94,7 +90,7 @@ export const routes: Routes = [
   {
     path: 'offer-upload',
     loadComponent: () =>
-      import('./trade/offer-upload/offer-upload.page').then(
+      import('./trade/trade-list/offer-upload/offer-upload.page').then(
         (m) => m.OfferUploadPage
       ),
   },
@@ -126,5 +122,37 @@ export const routes: Routes = [
       import(
         './mediaupload/media-details-upload/media-details-upload.page'
       ).then((m) => m.MediaDetailsUploadPage),
+  },
+  {
+    path: 'trade',
+    component: TradePage,
+    children: [
+      {
+        path: 'trade-list',
+        loadComponent: () =>
+          import('./trade/trade-list/trade-list.page').then(
+            (m) => m.TradeListPage
+          ),
+      },
+      {
+        path: 'my-requests',
+        loadComponent: () =>
+          import('./trade/my-requests/my-requests.page').then(
+            (m) => m.MyRequestsPage
+          ),
+      },
+      {
+        path: 'chat-list',
+        loadComponent: () =>
+          import('./trade/chat-list/chat-list.page').then(
+            (m) => m.ChatListPage
+          ),
+      },
+      {
+        path: '',
+        redirectTo: '/trade/trade-list',
+        pathMatch: 'full',
+      },
+    ],
   },
 ];

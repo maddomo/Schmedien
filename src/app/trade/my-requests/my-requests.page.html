@@ -1,0 +1,102 @@
+<ion-header [translucent]="true">
+  @if(!searchVisible){
+  <ion-toolbar class="head">
+    @if(!searchVisible){
+    <ion-title>Meine Tauschanfragen</ion-title>
+    }
+    <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
+      <ion-icon slot="icon-only" name="search" color="dark"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+  } @if (searchVisible) {
+  <ion-toolbar>
+    <ion-searchbar
+      #searchbar
+      (ionInput)="doSearch($event)"
+      (ionClear)="cancelSearch()"
+      showCancelButton="always"
+      placeholder="Medien Suche"
+      class="searchbar"
+    >
+    </ion-searchbar>
+  </ion-toolbar>
+  }
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="upper-sort-content">
+    <div class="sort-container" (click)="toggleSortOrder()">
+      <ion-icon name="swap-vertical-outline" class="sort-icon"></ion-icon>
+      <span class="sort-label">Sort by</span>
+      <span class="sort-order">{{ sortId === 1 ? 'A - Z' : 'Z - A' }}</span>
+    </div>
+  </div>
+  <div class="upper-content">
+    <ion-button class="filter-button" (click)="selectTags()">
+      <ion-icon slot="start" name="filter-outline"></ion-icon>
+      Filters
+    </ion-button>
+    @for (tag of tagsList ; track tag){
+    <div class="tag">
+      {{tag}}
+      <ion-icon
+        name="close-circle-outline"
+        class="remove-icon"
+        (click)="removeTags(tag)"
+      ></ion-icon>
+    </div>
+    }
+  </div>
+
+  @if(filteredTradeList.length === 0){
+  <div class="emptyFilteredList">
+    <h2>Das Medium wurde nicht gefunden</h2>
+    <ion-button color="primary" (click)="resetSearch()">Reset</ion-button>
+  </div>
+  }
+  <div class="trade_list">
+    @for (media of mediaList; track media.id) {
+    <div class="trade_item">
+      <ion-accordion-group>
+        <ion-accordion value="offer-{{media.id}}">
+          <!-- Die ganze Zeile als Header klickbar -->
+          <ion-row slot="header" style="cursor: pointer">
+            <!-- Bild -->
+            <ion-col size="3">
+              <img
+                class="media-pic"
+                [src]="media.picurl"
+                alt="MediaCover"
+                width="100%"
+                height="100%"
+              />
+            </ion-col>
+
+            <!-- Inhalt -->
+            <ion-col size="9">
+              <div class="book-info">
+                <div class="media-type">{{media.mediatype}}</div>
+                <div class="media-title">{{ media.title }}</div>
+                <div class="media-author">
+                  Autor: {{ media.Author.firstname }}
+                </div>
+                <div class="media-date">
+                  Veröffentlicht: {{ media.releasedate }}
+                </div>
+                <div class="media-date">Zustand: {{ getState(media.id) }}</div>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-accordion>
+      </ion-accordion-group>
+    </div>
+    }
+  </div>
+  <div *ngIf="!user" class="session-overlay">
+    <ion-card class="overlay-content">
+      <h2>Bitte anmelden</h2>
+      <p>Um fortzufahren, musst du angemeldet sein.</p>
+      <ion-button (click)="goToLogin()">Zur Anmeldung</ion-button>
+    </ion-card>
+  </div>
+</ion-content>

@@ -25,16 +25,16 @@ import {
 import { ChatPage } from '../chat/chat.page';
 import { TradelistQueryService } from 'src/app/supabase/database-queries/tradelist-query.service';
 import type { Medium, TradeItem } from 'src/app/types';
-import { OfferUploadPage } from '../offer-upload/offer-upload.page';
+import { OfferUploadPage } from './offer-upload/offer-upload.page';
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { Router } from '@angular/router';
+import type { User } from '@supabase/supabase-js';
 
 @Component({
   selector: 'app-trade-list',
   templateUrl: './trade-list.page.html',
   styleUrls: ['./trade-list.page.scss'],
-  standalone: true,
   imports: [
     IonCard,
     IonGrid,
@@ -62,7 +62,7 @@ export class TradeListPage implements OnInit {
   @ViewChild('searchbar', { static: false }) searchbar!:
     | IonSearchbar
     | undefined;
-  session: any = null;
+  user: User | null = null;
   private sessionSubscription!: Subscription;
   isSignedin: boolean = false;
 
@@ -105,10 +105,10 @@ export class TradeListPage implements OnInit {
     }
   }
   async loadUserData() {
-    this.session = await this.authService.getUser();
+    this.user = await this.authService.getUser();
   }
   clearUserData() {
-    this.session = null;
+    this.user = null;
     this.tradeList = [];
     this.filteredTradeList = [];
     this.mediaList = [];
@@ -135,7 +135,9 @@ export class TradeListPage implements OnInit {
     this.tradelistQueryService
       .getList()
       .then((tradeList) => {
-        this.tradeList = tradeList;
+        this.tradeList = tradeList.filter(
+          (trade) => trade.User.id !== this.user?.id
+        );
         this.filteredTradeList = this.tradeList;
         this.setMediaList();
       })
