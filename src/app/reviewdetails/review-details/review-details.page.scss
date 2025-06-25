@@ -7,22 +7,51 @@
     width: 60%;
     max-width: 300px;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   }
 }
 
 .card-list-stars {
-  padding-top: 3px;
   display: flex;
   gap: 4px;
-  margin-top: 4px;
+  align-items: center;
+  margin-left: 15%;
 }
 
 .stars {
-  font-size: 18px;
+  font-size: 20px;
   color: gold;
 }
 
 ion-avatar img {
   object-fit: cover;
+}
+
+.ion-padding {
+  border: none var(--ion-color-primary);
+  border-right: 2px;
+  border-left: 2px;
+  border-bottom: 2px;
+  border-radius: 100%;
+  margin-right: 10%;
+  margin-left: 10%;
+  align-items: center;
+}
+
+.valuation {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+ion-icon {
+  font-size: 20px;
+}
+
+.list {
+}
+.username {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
