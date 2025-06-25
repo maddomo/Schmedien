@@ -168,20 +168,25 @@ export class DashboardListPage implements OnInit {
 
   doSearch(event: any) {
     const query = event.target.value?.toLowerCase() || '';
-    if (query === undefined || query === null) {
+
+    if (!query) {
       this.filteredCardList = this.CardList;
+      return;
     }
 
-    if (query === '') {
-      this.filteredCardList = this.CardList;
-    }
-    this.filteredCardList = this.CardList.filter(
-      (fc) =>
-        fc.title.toLowerCase().includes(query) ||
-        fc.body.toLocaleLowerCase().includes(query)
-    );
+    this.filteredCardList = this.CardList.filter((fc) => {
+      const titleMatch = fc.title?.toLowerCase().includes(query);
+      const bodyMatch = fc.body?.toLowerCase().includes(query);
+
+      const genres = (fc.Medium?.genre || '')
+        .split(',')
+        .map((g: string) => g.trim().toLowerCase());
+
+      const genreMatch = genres.some((g: string) => g.includes(query));
+
+      return titleMatch || bodyMatch || genreMatch;
+    });
   }
-
   cancelSearch() {
     this.searchVisible = !this.searchVisible;
 
