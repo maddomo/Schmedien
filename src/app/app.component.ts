@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { Platform } from '@ionic/angular';
 import { Keyboard } from '@capacitor/keyboard';
+import { Router } from '@angular/router';
+import { AuthService } from './supabase/auth.service';
+
 import {
   add,
   trash,
@@ -32,7 +35,6 @@ import {
   squareOutline,
   arrowBack,
   pencilSharp,
-  addSharp,
 } from 'ionicons/icons';
 
 @Component({
@@ -41,13 +43,15 @@ import {
   templateUrl: 'app.component.html',
   imports: [IonApp, IonRouterOutlet, NavbarComponent],
 })
-export class AppComponent {
-  constructor(private platform: Platform) {
-
+export class AppComponent implements OnInit {
+  constructor(
+    private platform: Platform,
+    private router: Router,
+    private authService: AuthService
+  ) {
     this.platform.ready().then(() => {
-      Keyboard.setScroll({ isDisabled: true});
-      
-    })
+      Keyboard.setScroll({ isDisabled: true });
+    });
 
     addIcons({
       add,
@@ -78,5 +82,15 @@ export class AppComponent {
       arrowBack,
       pencilSharp,
     });
+  }
+  async ngOnInit(): Promise<void> {
+    const session = await this.authService.session();
+
+    if (!session.data.session) {
+      console.log('Du bist nicht engeloggt!');
+      this.router.navigate(['/landingpage']);
+    } else {
+      this.router.navigate(['/dashboard-list']);
+    }
   }
 }
