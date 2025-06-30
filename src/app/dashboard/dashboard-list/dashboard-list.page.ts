@@ -131,6 +131,8 @@ export class DashboardListPage implements OnInit {
   }
 
   filteredCardList = this.CardList;
+  tagsFilteredCardList = this.CardList;
+
   tagsList: String[] = [];
 
   async selectTags() {
@@ -143,11 +145,12 @@ export class DashboardListPage implements OnInit {
     const { data: selectedTags } = await modal.onWillDismiss();
 
     if (selectedTags && selectedTags.length > 0) {
-      this.filteredCardList = this.CardList.filter((card) =>
+      this.tagsFilteredCardList = this.CardList.filter((card) =>
         card.Medium?.genre
           .split(',')
           .some((t: string) => selectedTags.includes(t.trim()))
       );
+      this.filteredCardList = this.tagsFilteredCardList;
       this.tagsList = selectedTags;
     } else {
       this.filteredCardList = this.CardList;
@@ -170,11 +173,11 @@ export class DashboardListPage implements OnInit {
     const query = event.target.value?.toLowerCase() || '';
 
     if (!query) {
-      this.filteredCardList = this.CardList;
+      this.filteredCardList = this.tagsFilteredCardList;
       return;
     }
 
-    this.filteredCardList = this.CardList.filter((fc) => {
+    this.filteredCardList = this.tagsFilteredCardList.filter((fc) => {
       const titleMatch = fc.title?.toLowerCase().includes(query);
       const bodyMatch = fc.body?.toLowerCase().includes(query);
 
@@ -190,7 +193,7 @@ export class DashboardListPage implements OnInit {
   cancelSearch() {
     this.searchVisible = !this.searchVisible;
 
-    this.filteredCardList = this.CardList;
+    this.filteredCardList = this.tagsFilteredCardList;
     if (this.#searchbar) {
       this.#searchbar.value = '';
     }
@@ -200,6 +203,8 @@ export class DashboardListPage implements OnInit {
     this.searchVisible = !this.searchVisible;
 
     this.filteredCardList = this.CardList;
+    this.tagsFilteredCardList = this.CardList;
+
     if (this.#searchbar) {
       this.#searchbar.value = '';
     }
@@ -208,17 +213,18 @@ export class DashboardListPage implements OnInit {
 
   removeTags(tag: String) {
     this.tagsList = this.tagsList.filter((t) => t !== tag);
-    if (this.tagsList.length === 0) this.filteredCardList = this.CardList;
-    else {
-      this.filteredCardList = this.CardList.filter((card) =>
+    if (this.tagsList.length === 0) {
+      this.filteredCardList = this.CardList;
+      this.tagsFilteredCardList = this.CardList;
+    } else {
+      this.tagsFilteredCardList = this.CardList.filter((card) =>
         card.Medium?.genre
           .split(',')
           .some((t: string) => this.tagsList.includes(t.trim()))
       );
+      this.filteredCardList = this.tagsFilteredCardList;
     }
   }
-
-  //removeTags(tag: String) {}
 
   viewReview(id: string) {
     this.router.navigate(['review-details', { id: id }]);
@@ -228,6 +234,7 @@ export class DashboardListPage implements OnInit {
     try {
       this.CardList = await this.reviewQueryService.getAllReviews();
       this.filteredCardList = this.CardList;
+      this.tagsFilteredCardList = this.CardList;
     } catch (error) {
       console.log('error while loading reviews');
     }
