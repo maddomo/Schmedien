@@ -52,4 +52,34 @@ export class ReviewQueryService {
     if (error) throw error;
     return data;
   }
+  async deleteReview(reviewId: string) {
+    const { error: reviewError } = await this.supabase
+      .from('Review')
+      .delete()
+      .eq('id', reviewId);
+
+    if (reviewError) {
+      console.error('Fehler beim Löschen der Review:', reviewError.message);
+      return;
+    }
+
+    console.log('Zu löschende mediumId:', reviewId);
+
+    console.log('Review und Medium erfolgreich gelöscht');
+  }
+  async editReview(reviewId: string, score: number, body: string) {
+    const { error: reviewError } = await this.supabase
+      .from('Review')
+      .update({ body, score })
+      .eq('id', reviewId);
+    if (reviewError) {
+      console.error(
+        'Fehler beim Aktualisieren der Review:',
+        reviewError.message
+      );
+      throw reviewError;
+    }
+
+    console.log('Review erfolgreich aktualisiert');
+  }
 }
