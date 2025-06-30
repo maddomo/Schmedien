@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -28,7 +28,9 @@ register();
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class LandingpagePage implements OnInit {
+export class LandingpagePagexs {
+  observer!: IntersectionObserver;
+
   constructor(public router: Router) {}
 
   isActive(path: string): boolean {
@@ -39,5 +41,24 @@ export class LandingpagePage implements OnInit {
     this.router.navigate([path]);
   }
 
-  ngOnInit() {}
+  /*
+
+    ngOnInit() {
+    this.observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          console.log('Element sichtbar:', entry.target);
+          observer.unobserve(entry.target); // Nur einmal ausführen
+        }
+      });
+    });
+  }
+
+  ngAfterViewInit() {
+    const dash = document.getElementById('dash');
+    if (dash) {
+      this.observer.observe(dash);
+    }
+  }
+  */
 }
