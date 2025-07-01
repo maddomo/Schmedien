@@ -12,6 +12,7 @@ import {
   IonCol,
   IonToast,
   IonToolbar,
+  IonTitle,
 } from '@ionic/angular/standalone';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
@@ -34,6 +35,7 @@ type User = {
   styleUrls: ['./profile-overview.page.scss'],
   standalone: true,
   imports: [
+    IonTitle,
     IonToast,
     IonCol,
     IonRow,
