@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UploadDataService } from '../upload-data.service';
 import { Router } from '@angular/router';
@@ -11,7 +11,6 @@ import {
   IonTitle,
   IonToolbar,
   IonButtons,
-  IonBackButton,
   IonItem,
   IonLabel,
   IonButton,
@@ -20,6 +19,7 @@ import {
   IonFooter,
   IonText,
   IonCard,
+  IonIcon,
 } from '@ionic/angular/standalone';
 
 @Component({
@@ -28,6 +28,7 @@ import {
   styleUrls: ['./select-type.page.scss'],
   standalone: true,
   imports: [
+    IonIcon,
     IonCard,
     IonText,
     IonFooter,
@@ -35,7 +36,6 @@ import {
     IonLabel,
     IonItem,
     IonSelect,
-    IonBackButton,
     IonButtons,
     IonContent,
     IonHeader,
@@ -59,7 +59,8 @@ export class SelectTypePage implements OnInit {
   constructor(
     private router: Router,
     private dataService: UploadDataService,
-    private authService: AuthService
+    private authService: AuthService,
+    private location: Location
   ) {
     this.form = this.dataService.form1;
   }
@@ -96,6 +97,10 @@ export class SelectTypePage implements OnInit {
 
   openTypeSelect() {
     this.typeSelect.open();
+  }
+  goBack() {
+    this.form.reset();
+    this.location.back();
   }
 
   next() {
