@@ -43,6 +43,11 @@
         <ion-button fill="clear" (click)="confirmDelete(review.id)" slot="end">
           <ion-icon color="primary" name="trash"></ion-icon>
         </ion-button>
+        <ion-buttons slot="end">
+          <ion-button (click)="shareReview()">
+            <ion-icon slot="icon-only" name="share-social-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
         }
       </ion-item>
       <ion-item>
@@ -70,4 +75,11 @@
       </ion-item>
     </ion-list>
   </div>
+  <ion-toast
+    [isOpen]="isToastOpen"
+    message="{{ toastMessage }}"
+    [duration]="3000"
+    (didDismiss)="setOpen(false)"
+  >
+  </ion-toast>
 </ion-content>
