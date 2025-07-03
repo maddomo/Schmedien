@@ -1,11 +1,14 @@
 <ion-header [translucent]="true">
   <ion-toolbar *ngIf="!showSearchbar">
     <ion-title>Meine Listen</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="showSearchbarClick()">
-        <ion-icon slot="icon-only" name="search"></ion-icon>
-      </ion-button>
-    </ion-buttons>
+    <ion-button slot="end" fill="clear" (click)="showSearchbarClick()">
+      <ion-icon
+        class="searchIcon"
+        slot="icon-only"
+        color="dark"
+        name="search"
+      ></ion-icon>
+    </ion-button>
   </ion-toolbar>
   <ion-toolbar *ngIf="showSearchbar">
     <ion-searchbar
