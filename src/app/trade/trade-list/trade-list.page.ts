@@ -20,6 +20,8 @@ import {
   IonFabButton,
   IonGrid,
   IonCard,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 
 import { ChatPage } from '../chat/chat.page';
@@ -36,6 +38,8 @@ import { Router } from '@angular/router';
   styleUrls: ['./trade-list.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonCard,
     IonGrid,
     IonFabButton,
@@ -200,11 +204,21 @@ export class TradeListPage implements OnInit {
     if (query === '') {
       this.filteredTradeList = this.tradeList;
     }
-    this.filteredTradeList = this.tradeList.filter(
-      (tl) =>
-        tl.Medium.title.toLowerCase().includes(query) ||
-        tl.Medium.description.toLocaleLowerCase().includes(query)
-    );
+    this.filteredTradeList = this.tradeList.filter((tl) => {
+      const titleMatch = tl.Medium.title.toLowerCase().includes(query);
+
+      const bodyMatch = tl.Medium.description
+        .toLocaleLowerCase()
+        .includes(query);
+
+      const genres = (tl.Medium?.genre || '')
+        .split(',')
+        .map((g: string) => g.trim().toLowerCase());
+
+      const genreMatch = genres.some((g: string) => g.includes(query));
+
+      return titleMatch || bodyMatch || genreMatch;
+    });
     this.setMediaList();
   }
 

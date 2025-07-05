@@ -18,6 +18,8 @@ import {
   IonModal,
   IonText,
   IonInputPasswordToggle,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { Router } from '@angular/router';
@@ -29,6 +31,8 @@ import { ImageService } from 'src/app/supabase/image.service';
   styleUrls: ['./usersettings.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonText,
     IonModal,
     IonToast,
@@ -67,27 +71,7 @@ export class UsersettingsPage implements OnInit {
     private router: Router,
     private imageService: ImageService
   ) {
-    this.authService
-      .getUser()
-      .then((user) => {
-        if (!user) {
-          // If a client still somehow manages to navigate here without being logged in, redirect them to the signup page.
-          this.router.navigate(['/signup']);
-          return;
-        }
-        this.userId = user.id;
-        this.username = user.user_metadata['username'] || '';
-        this.firstname = user.user_metadata['firstname'] || '';
-        this.lastname = user.user_metadata['lastname'] || '';
-        this.email = user.email || '';
-        this.imageService.getImageUrl(this.userId).then((url) => {
-          this.profileImageUrl = url;
-        });
-      })
-      .catch((error) => {
-        this.toastMessage = 'Fehler beim Laden der Benutzerdaten';
-        this.setOpen(true);
-      });
+    this.loadUserData();
   }
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;
@@ -226,5 +210,43 @@ export class UsersettingsPage implements OnInit {
     }
   }
 
+  async loadUserData() {
+    try {
+      const user = await this.authService.getUser();
+      if (!user) {
+        this.router.navigate(['/signup']);
+        return;
+      }
+
+      this.userId = user.id;
+      this.username = user.user_metadata['username'] || '';
+      this.firstname = user.user_metadata['firstname'] || '';
+      this.lastname = user.user_metadata['lastname'] || '';
+      this.email = user.email || '';
+
+      const url = await this.imageService.getImageUrl(this.userId);
+      this.profileImageUrl = url;
+    } catch (error) {
+      this.toastMessage = 'Fehler beim Laden der Benutzerdaten';
+      this.setOpen(true);
+    }
+  }
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadUserData();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
   ngOnInit() {}
 }

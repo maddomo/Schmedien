@@ -1,5 +1,5 @@
 import { Component, OnInit, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LongPressDirective } from './longPress';
 import {
@@ -8,7 +8,6 @@ import {
   IonTitle,
   IonToolbar,
   IonButtons,
-  IonBackButton,
   IonGrid,
   IonRow,
   IonCol,
@@ -16,6 +15,8 @@ import {
   IonIcon,
   IonSearchbar,
   IonToast,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-query.service';
 import { MediaCardComponent } from 'src/app/components/card/media-card/media-card.component';
@@ -46,13 +47,14 @@ interface Medium {
   styleUrls: ['./media-list-details.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonToast,
     IonIcon,
     IonButton,
     IonCol,
     IonRow,
     IonGrid,
-    IonBackButton,
     IonButtons,
     IonContent,
     IonHeader,
@@ -80,7 +82,8 @@ export class MediaListDetailsPage implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private mediaListQuery: MedialistListQuerieService,
-    private router: Router
+    private router: Router,
+    private location: Location
   ) {
     this.listId = '';
     this.listName = '';
@@ -148,6 +151,10 @@ export class MediaListDetailsPage implements OnInit {
   closeSearchbarClick() {
     this.showSearchbar = false;
     this.searchText = '';
+  }
+
+  goBack() {
+    this.location.back();
   }
 
   getfilteredLists(): any[] {
@@ -239,5 +246,22 @@ export class MediaListDetailsPage implements OnInit {
         this.exitSelection();
       }
     }
+  }
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadData();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }
