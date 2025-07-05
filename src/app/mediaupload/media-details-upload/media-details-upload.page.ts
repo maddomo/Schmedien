@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
@@ -16,7 +16,7 @@ import {
   IonTextarea,
   IonInput,
   IonButtons,
-  IonBackButton,
+  IonIcon,
 } from '@ionic/angular/standalone';
 
 @Component({
@@ -25,7 +25,7 @@ import {
   styleUrls: ['./media-details-upload.page.scss'],
   standalone: true,
   imports: [
-    IonBackButton,
+    IonIcon,
     IonButtons,
     IonButton,
     IonFooter,
@@ -46,7 +46,11 @@ import {
 export class MediaDetailsUploadPage implements OnInit {
   @ViewChild('titleInput', { static: false }) titleInput!: IonInput;
   form: FormGroup;
-  constructor(private router: Router, private dataService: UploadDataService) {
+  constructor(
+    private router: Router,
+    private dataService: UploadDataService,
+    private location: Location
+  ) {
     this.form = this.dataService.form3;
   }
 
@@ -54,6 +58,9 @@ export class MediaDetailsUploadPage implements OnInit {
 
   ionViewWillEnter() {
     this.focusInput();
+  }
+  goBack() {
+    this.location.back();
   }
 
   next() {

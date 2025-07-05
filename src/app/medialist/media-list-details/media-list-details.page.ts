@@ -1,5 +1,5 @@
 import { Component, OnInit, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LongPressDirective } from './longPress';
 import {
@@ -8,7 +8,6 @@ import {
   IonTitle,
   IonToolbar,
   IonButtons,
-  IonBackButton,
   IonGrid,
   IonRow,
   IonCol,
@@ -56,7 +55,6 @@ interface Medium {
     IonCol,
     IonRow,
     IonGrid,
-    IonBackButton,
     IonButtons,
     IonContent,
     IonHeader,
@@ -84,7 +82,8 @@ export class MediaListDetailsPage implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private mediaListQuery: MedialistListQuerieService,
-    private router: Router
+    private router: Router,
+    private location: Location
   ) {
     this.listId = '';
     this.listName = '';
@@ -152,6 +151,10 @@ export class MediaListDetailsPage implements OnInit {
   closeSearchbarClick() {
     this.showSearchbar = false;
     this.searchText = '';
+  }
+
+  goBack() {
+    this.location.back();
   }
 
   getfilteredLists(): any[] {

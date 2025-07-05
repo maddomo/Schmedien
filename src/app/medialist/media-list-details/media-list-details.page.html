@@ -1,7 +1,9 @@
 <ion-header [translucent]="true">
   <ion-toolbar *ngIf="!showSearchbar && !isLongPress">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/media-list"></ion-back-button>
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
     </ion-buttons>
     <ion-title>{{ listName }}</ion-title>
     <ion-buttons slot="end">

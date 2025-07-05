@@ -12,6 +12,7 @@ import {
   IonCol,
   IonToast,
   IonToolbar,
+  IonTitle,
   IonRefresher,
   IonRefresherContent,
 } from '@ionic/angular/standalone';
@@ -36,6 +37,7 @@ type User = {
   styleUrls: ['./profile-overview.page.scss'],
   standalone: true,
   imports: [
+    IonTitle,
     IonRefresherContent,
     IonRefresher,
     IonToast,

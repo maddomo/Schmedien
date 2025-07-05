@@ -12,6 +12,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ReviewEditPage } from '../review-edit/review-edit.page';
 import { ModalController } from '@ionic/angular';
 import { AlertController } from '@ionic/angular';
+import { Share } from '@capacitor/share';
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 
 import {
@@ -28,6 +29,7 @@ import {
   IonButton,
   PopoverController,
   ToastController,
+  IonToast,
   IonRefresher,
   IonRefresherContent,
   IonModal,
@@ -35,6 +37,7 @@ import {
   IonGrid,
   IonRow,
 } from '@ionic/angular/standalone';
+import { share } from 'rxjs';
 
 type Review = {
   id: string;
@@ -58,6 +61,7 @@ type Review = {
   styleUrls: ['./review-details.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
     IonRefresherContent,
     IonRefresher,
     IonRow,
@@ -112,6 +116,9 @@ export class ReviewDetailsPage implements OnInit {
     'https://avatar.iran.liara.run/public/boy?username=Ash';
 
   editIsOpen = false;
+
+  toastMessage = '';
+  isToastOpen = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -287,6 +294,33 @@ export class ReviewDetailsPage implements OnInit {
     await this.reviewQueryService.deleteReview(reviewId);
     await this.loadReview(); // <-- neu laden
     this.goBack();
+  }
+
+  shareReview() {
+    Share.canShare().then((canShare) => {
+      if (canShare.value) {
+        Share.share({
+          title: this.review.title,
+          text:
+            'Titel: ' +
+            this.review.title +
+            '\nBewertung: ' +
+            this.review.score +
+            ' von 5 Sterne \nMeine Meinung dazu: ' +
+            this.review.body,
+
+          dialogTitle: 'Rezension teilen',
+        })
+          .then((m) => console.log('ok', m))
+          .catch((e) => console.log(3));
+      } else {
+        this.toastMessage = 'Teilen auf diesem Gerät ist nicht möglich';
+        this.isToastOpen = true;
+      }
+    });
+  }
+  setOpen(setBol: boolean) {
+    this.isToastOpen = setBol;
   }
   async viewReview(id: string) {
     const modal = await this.modalController.getTop();
