@@ -28,7 +28,7 @@ register();
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class LandingpagePagexs {
+export class LandingpagePage {
   observer!: IntersectionObserver;
 
   constructor(public router: Router) {}

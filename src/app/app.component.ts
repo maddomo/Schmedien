@@ -35,6 +35,7 @@ import {
   squareOutline,
   arrowBack,
   pencilSharp,
+  swapHorizontal,
 } from 'ionicons/icons';
 
 @Component({
@@ -81,6 +82,7 @@ export class AppComponent implements OnInit {
       squareOutline,
       arrowBack,
       pencilSharp,
+      swapHorizontal,
     });
   }
   async ngOnInit(): Promise<void> {
