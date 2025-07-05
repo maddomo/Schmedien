@@ -55,3 +55,43 @@ ion-icon {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.review-content {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 24px;
+  --padding-bottom: 24px;
+}
+
+.review-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-left: 16px;
+  padding-right: 16px;
+  gap: 12px;
+}
+
+.review-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-label h2 {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: left;
+}
+.review-label h3 {
+  font-size: 18px;
+  font-weight: 400;
+  text-align: left;
+}

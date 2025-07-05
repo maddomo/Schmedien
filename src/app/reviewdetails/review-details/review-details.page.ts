@@ -12,6 +12,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ReviewEditPage } from '../review-edit/review-edit.page';
 import { ModalController } from '@ionic/angular';
 import { AlertController } from '@ionic/angular';
+import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 
 import {
   IonContent,
@@ -27,6 +28,10 @@ import {
   IonButton,
   PopoverController,
   ToastController,
+  IonModal,
+  IonCol,
+  IonGrid,
+  IonRow,
 } from '@ionic/angular/standalone';
 
 type Review = {
@@ -51,6 +56,10 @@ type Review = {
   styleUrls: ['./review-details.page.scss'],
   standalone: true,
   imports: [
+    IonRow,
+    IonGrid,
+    IonCol,
+    IonModal,
     IonButton,
     IonAvatar,
     IonIcon,
@@ -65,6 +74,7 @@ type Review = {
     CommonModule,
     FormsModule,
     NgOptimizedImage,
+    ReviewCardComponent,
   ],
   providers: [ModalController],
 })
@@ -85,7 +95,11 @@ export class ReviewDetailsPage implements OnInit {
       picurl: '',
     },
   };
+  isModalOpen = false;
 
+  cardItems: any[] = [];
+
+  listOfReviews: any[] = [];
   userLists: any[] = [];
   userid: string = '';
   isUserSession: boolean = false;
@@ -124,6 +138,9 @@ export class ReviewDetailsPage implements OnInit {
       try {
         this.review = await this.reviewQueryService.getReview(this.paramId);
         this.profileImageUrl = await this.imageService.getImageUrl(
+          this.review.userid
+        );
+        this.listOfReviews = await this.reviewQueryService.getUserReviews(
           this.review.userid
         );
       } catch (error) {
@@ -249,5 +266,19 @@ export class ReviewDetailsPage implements OnInit {
     await this.reviewQueryService.deleteReview(reviewId);
     await this.loadReview(); // <-- neu laden
     this.goBack();
+  }
+  async viewReview(id: string) {
+    const modal = await this.modalController.getTop();
+    if (modal) {
+      await modal.dismiss();
+    }
+    this.isModalOpen = false;
+    this.router.navigate(['review-details', { id: id }]);
+  }
+  openModal() {
+    this.isModalOpen = true;
+  }
+  handleModalDismiss(event: any) {
+    this.isModalOpen = false;
   }
 }
