@@ -43,6 +43,15 @@
 </ion-header>
 
 <ion-content>
+  <ion-refresher
+    slot="fixed"
+    pullMin="60"
+    pullMax="120"
+    (ionRefresh)="doRefresh($event)"
+    mode="ios"
+  >
+    <ion-refresher-content pullingIcon="arrow-down"> </ion-refresher-content>
+  </ion-refresher>
   <div *ngIf="isLoading" class="loading-info">
     <h2>Lade Listeneinträge...</h2>
   </div>

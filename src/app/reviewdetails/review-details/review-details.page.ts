@@ -13,6 +13,7 @@ import { ReviewEditPage } from '../review-edit/review-edit.page';
 import { ModalController } from '@ionic/angular';
 import { AlertController } from '@ionic/angular';
 import { Share } from '@capacitor/share';
+import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 
 import {
   IonContent,
@@ -29,6 +30,12 @@ import {
   PopoverController,
   ToastController,
   IonToast,
+  IonRefresher,
+  IonRefresherContent,
+  IonModal,
+  IonCol,
+  IonGrid,
+  IonRow,
 } from '@ionic/angular/standalone';
 import { share } from 'rxjs';
 
@@ -55,6 +62,12 @@ type Review = {
   standalone: true,
   imports: [
     IonToast,
+    IonRefresherContent,
+    IonRefresher,
+    IonRow,
+    IonGrid,
+    IonCol,
+    IonModal,
     IonButton,
     IonAvatar,
     IonIcon,
@@ -69,6 +82,7 @@ type Review = {
     CommonModule,
     FormsModule,
     NgOptimizedImage,
+    ReviewCardComponent,
   ],
   providers: [ModalController],
 })
@@ -89,7 +103,11 @@ export class ReviewDetailsPage implements OnInit {
       picurl: '',
     },
   };
+  isModalOpen = false;
 
+  cardItems: any[] = [];
+
+  listOfReviews: any[] = [];
   userLists: any[] = [];
   userid: string = '';
   isUserSession: boolean = false;
@@ -131,6 +149,9 @@ export class ReviewDetailsPage implements OnInit {
       try {
         this.review = await this.reviewQueryService.getReview(this.paramId);
         this.profileImageUrl = await this.imageService.getImageUrl(
+          this.review.userid
+        );
+        this.listOfReviews = await this.reviewQueryService.getUserReviews(
           this.review.userid
         );
       } catch (error) {
@@ -209,6 +230,23 @@ export class ReviewDetailsPage implements OnInit {
         await toast.present();
       });
   }
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadReview();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
 
   async edit(review: any) {
     if (this.isUserSession) {
@@ -283,5 +321,19 @@ export class ReviewDetailsPage implements OnInit {
   }
   setOpen(setBol: boolean) {
     this.isToastOpen = setBol;
+  }
+  async viewReview(id: string) {
+    const modal = await this.modalController.getTop();
+    if (modal) {
+      await modal.dismiss();
+    }
+    this.isModalOpen = false;
+    this.router.navigate(['review-details', { id: id }]);
+  }
+  openModal() {
+    this.isModalOpen = true;
+  }
+  handleModalDismiss(event: any) {
+    this.isModalOpen = false;
   }
 }

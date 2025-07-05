@@ -1,5 +1,15 @@
 <ion-toolbar><ion-title> Meine Reviews </ion-title> </ion-toolbar>
 <ion-content>
+  <ion-refresher
+    slot="fixed"
+    pullMin="60"
+    pullMax="120"
+    (ionRefresh)="doRefresh($event)"
+    mode="ios"
+  >
+    <ion-refresher-content pullingIcon="arrow-down"> </ion-refresher-content>
+  </ion-refresher>
+
   @if (isLoading) {
   <div class="loading-info">
     <h2>Lade Benutzerdaten...</h2>

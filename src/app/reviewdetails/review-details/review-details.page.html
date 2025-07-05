@@ -15,6 +15,15 @@
 </ion-header>
 
 <ion-content>
+  <ion-refresher
+    slot="fixed"
+    pullMin="60"
+    pullMax="120"
+    (ionRefresh)="doRefresh($event)"
+    mode="ios"
+  >
+    <ion-refresher-content pullingIcon="arrow-down"> </ion-refresher-content>
+  </ion-refresher>
   <div class="image-container">
     <img
       class="card-list-image"
@@ -28,10 +37,10 @@
   <div class="ion-padding">
     <ion-list class="list" lines="none">
       <ion-item>
-        <ion-avatar slot="start">
+        <ion-avatar (click)="openModal()" slot="start">
           <img [src]="profileImageUrl" alt="" class="profile-picture" />
         </ion-avatar>
-        <ion-label>
+        <ion-label (click)="openModal()">
           <h2 class="username">
             {{review.User?.username || "Unbekannter Nutzer"}}
           </h2>
@@ -86,4 +95,44 @@
     (didDismiss)="setOpen(false)"
   >
   </ion-toast>
+  <ion-modal
+    [isOpen]="isModalOpen"
+    [initialBreakpoint]="0.8"
+    [breakpoints]="[0, 0.5, 0.8, 1]"
+    [expandToScroll]="false"
+    (willDismiss)="handleModalDismiss($event)"
+  >
+    <ng-template>
+      <ion-content class="review-content">
+        <div class="review-header">
+          <ion-avatar slot="start" class="review-avatar">
+            <img [src]="profileImageUrl" alt="Profilbild" />
+          </ion-avatar>
+          <ion-label class="review-label">
+            <h2>{{ review.User?.username || 'Unbekannter Nutzer' }}</h2>
+            <h3>Reviews: {{this.listOfReviews.length}}</h3>
+          </ion-label>
+        </div>
+        <div class="review-cards">
+          @if (this.listOfReviews.length===0) {
+          <div class="empty-message">Keine Rezensionen vorhanden.</div>
+          } @else {
+          <ion-grid>
+            <ion-row>
+              @if (this.listOfReviews.length > 0) { @for (review of
+              this.listOfReviews; track review.id) {
+              <ion-col size="6">
+                <app-review-card
+                  [card]="review"
+                  (click)="viewReview(review.id)"
+                ></app-review-card>
+              </ion-col>
+              } }
+            </ion-row>
+          </ion-grid>
+          }
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>
