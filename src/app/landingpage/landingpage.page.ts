@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -12,6 +12,19 @@ import { register } from 'swiper/element/bundle';
 import { Router } from '@angular/router';
 
 register();
+
+/**
+ * Landingpage-Komponente
+ *
+ * Diese Seite dient als Einstiegspunkt der App für Benutzer, die entweder nicht eingeloggt sind
+ * oder noch keinen Account besitzen.
+ *
+ * Die Landingpage beinhaltet ein Karussell (Swiper), dass das App-Konzept in drei Slides vorstellt.
+ * So bekommt der Benutzer eine kurze Einführung in die Funktionen und Vorteile der Anwendung.
+ *
+ * Am unteren Rand der Seite befinden sich Buttons, über die sich der Benutzer entweder
+ * in ein bestehendes Konto einloggen oder ein neues Konto registrieren kann.
+ */
 
 @Component({
   selector: 'app-landingpage',
@@ -28,37 +41,13 @@ register();
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class LandingpagePage {
-  observer!: IntersectionObserver;
-
+export class LandingpagePage implements OnInit {
   constructor(public router: Router) {}
 
-  isActive(path: string): boolean {
-    return this.router.url.startsWith(path);
-  }
-
+  /*Zum Navigieren zum Konto erstellen oder zum login*/
   navigateTo(path: string) {
     this.router.navigate([path]);
   }
 
-  /*
-
-    ngOnInit() {
-    this.observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          console.log('Element sichtbar:', entry.target);
-          observer.unobserve(entry.target); // Nur einmal ausführen
-        }
-      });
-    });
-  }
-
-  ngAfterViewInit() {
-    const dash = document.getElementById('dash');
-    if (dash) {
-      this.observer.observe(dash);
-    }
-  }
-  */
+  ngOnInit() {}
 }

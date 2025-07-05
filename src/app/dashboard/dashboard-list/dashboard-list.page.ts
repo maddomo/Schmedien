@@ -23,6 +23,15 @@ import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
 import { ModalController } from '@ionic/angular';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/supabase/auth.service';
+
+/**
+ * DashboardListPage-Komponente
+ *
+ * DashBoard zeigt Reviews von (Bücher, Filme & Serien) von allen User nach chronologische Reihenfolge (das neuste zuerst).
+ * Der Benutzer kann Inhalte nach Tags filtern, nach Begriffen suchen und Reviews aktualisieren.
+ * Zusätzlich werden Nachrichten (z. B. nach erfolgreicher Verifizierung) per Toast angezeigt.
+ */
+
 @Component({
   selector: 'app-dashboard-list',
   templateUrl: './dashboard-list.page.html',
@@ -59,6 +68,11 @@ export class DashboardListPage implements OnInit {
 
   CardList: any[] = [];
 
+  filteredCardList = this.CardList;
+  tagsFilteredCardList = this.CardList;
+
+  tagsList: String[] = [];
+
   constructor(
     private modalController: ModalController,
     private router: Router,
@@ -67,10 +81,12 @@ export class DashboardListPage implements OnInit {
     private route: ActivatedRoute
   ) {}
 
+  /**
+   * Initialisiert die Komponente, lädt Reviews und verarbeitet URL-Fragment für Authentifizierungsnachrichten.
+   */
   async ngOnInit() {
     await this.loadReviews();
 
-    // Extract query parameters from the URL fragment
     const fragment = this.route.snapshot.fragment;
 
     const accessToken = fragment
@@ -97,7 +113,6 @@ export class DashboardListPage implements OnInit {
       ?.split('=')[1];
 
     if (accessToken && refreshToken && message) {
-      // Use the tokens to create a proper session
       this.authService
         .setSession(accessToken, refreshToken)
         .then(() => {
@@ -110,7 +125,6 @@ export class DashboardListPage implements OnInit {
           this.isToastOpen = true;
         });
     } else if (error && errorDescription) {
-      // Display errors to the user
       const decodedErrorDescription = decodeURIComponent(
         errorDescription
       ).replace(/\+/g, ' ');
@@ -130,15 +144,17 @@ export class DashboardListPage implements OnInit {
     });
   }
 
+  /**
+   * Wird aufgerufen, wenn die Seite angezeigt wird, lädt die Reviews neu.
+   */
+
   async ionViewWillEnter() {
     await this.loadReviews();
   }
 
-  filteredCardList = this.CardList;
-  tagsFilteredCardList = this.CardList;
-
-  tagsList: String[] = [];
-
+  /**
+   * Öffnet ein Modal zur Auswahl von Tags und filtert die angezeigten Reviews entsprechend.
+   */
   async selectTags() {
     const modal = await this.modalController.create({
       component: TagsPickerPage,
@@ -163,7 +179,10 @@ export class DashboardListPage implements OnInit {
     console.log('Gefilterte Tags:', selectedTags);
   }
 
-  //async selectTags() {}
+  /**
+   * Aktualisiert die Liste der Reviews beim Pull-to-Refresh und begrenzt die Ladezeit.
+   * @param event Refresher-Event
+   */
   async doRefresh(event: any) {
     const minTime = this.delay(1000);
     const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
@@ -178,6 +197,11 @@ export class DashboardListPage implements OnInit {
       event.target.complete();
     }
   }
+  /**
+   * Hilfsmethode zum Verzögern von Ausführung um eine bestimmte Zeit.
+   * @param ms Millisekunden der Verzögerung
+   * @returns Promise, die nach der Verzögerung aufgelöst wird
+   */
   delay(ms: number) {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
@@ -188,6 +212,11 @@ export class DashboardListPage implements OnInit {
     }, 100);
   }
 
+  /**
+   * Filtert die angezeigten Reviews basierend auf dem Suchbegriff.
+   * Suchbegriffe über Tags, Title und Autor
+   * @param event Such-Event mit eingegebenem Text
+   */
   doSearch(event: any) {
     const query = event.target.value?.toLowerCase() || '';
 
@@ -230,6 +259,11 @@ export class DashboardListPage implements OnInit {
     this.tagsList = [];
   }
 
+  /**
+   * Entfernt einen Tag aus der Filterliste und aktualisiert die angezeigten Reviews entsprechend.
+   * @param tag Zu entfernender Tag
+   */
+
   removeTags(tag: String) {
     this.tagsList = this.tagsList.filter((t) => t !== tag);
     if (this.tagsList.length === 0) {
@@ -245,9 +279,17 @@ export class DashboardListPage implements OnInit {
     }
   }
 
+  /**
+   * Navigiert zur Detailseite eines Reviews anhand der ID.
+   * @param id ID des ausgewählten Reviews
+   */
   viewReview(id: string) {
     this.router.navigate(['review-details', { id: id }]);
   }
+
+  /**
+   * Lädt alle Reviews aus dem Backend und aktualisiert die Anzeige.
+   */
 
   async loadReviews() {
     try {
@@ -259,6 +301,10 @@ export class DashboardListPage implements OnInit {
     }
   }
 
+  /**
+   * Steuert das Öffnen und Schließen des Toasts.
+   * @param isOpen Status, ob der Toast geöffnet sein soll
+   */
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;
   }
