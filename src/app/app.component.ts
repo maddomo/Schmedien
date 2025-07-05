@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { Platform } from '@ionic/angular';
+import { Keyboard } from '@capacitor/keyboard';
 import {
   add,
   trash,
@@ -29,6 +31,8 @@ import {
   checkbox,
   squareOutline,
   arrowBack,
+  pencilSharp,
+  addSharp,
 } from 'ionicons/icons';
 
 @Component({
@@ -38,7 +42,13 @@ import {
   imports: [IonApp, IonRouterOutlet, NavbarComponent],
 })
 export class AppComponent {
-  constructor() {
+  constructor(private platform: Platform) {
+
+    this.platform.ready().then(() => {
+      Keyboard.setScroll({ isDisabled: true});
+      
+    })
+
     addIcons({
       add,
       trash,
@@ -66,6 +76,7 @@ export class AppComponent {
       checkbox,
       squareOutline,
       arrowBack,
+      pencilSharp,
     });
   }
 }

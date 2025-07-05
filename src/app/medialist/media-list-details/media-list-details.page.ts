@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LongPressDirective } from './longPress';
@@ -41,6 +41,7 @@ interface Medium {
   Review?: Review;
   picurl?: string;
 }
+
 @Component({
   selector: 'app-media-list-details',
   templateUrl: './media-list-details.page.html',
@@ -164,6 +165,7 @@ export class MediaListDetailsPage implements OnInit {
   }
 
   goToCardDetail(id: string) {
+    if (this.isLongPress) return;
     this.router.navigate(['media-details', { id: id }]);
   }
 
@@ -211,18 +213,36 @@ export class MediaListDetailsPage implements OnInit {
 
       console.log('Hier ist alles super', result);
       this.ngOnInit();
-      this.selectedCardIds = [];
+      this.exitSelection();
     } catch (error) {
       console.error('Hier ist nichts super', error);
     }
   }
 
-  onLongPress() {
-    this.isLongPress = true;
+  onLongPress(id: string) {
+    if (!this.isLongPress) {
+      this.isLongPress = true;
+    }
+
+    if (!this.selectedCardIds.includes(id)) {
+      this.selectedCardIds.push(id);
+    }
   }
 
   exitSelection() {
     this.isLongPress = false;
+    this.selectedCardIds = [];
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (this.isLongPress) {
+      const clickedElement = event.target as HTMLElement;
+
+      if (!clickedElement.closest('app-media-card')) {
+        this.exitSelection();
+      }
+    }
   }
   async doRefresh(event: any) {
     const minTime = this.delay(1000);

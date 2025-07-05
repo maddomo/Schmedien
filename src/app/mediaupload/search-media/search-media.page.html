@@ -1,0 +1,54 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/select-type"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Hochladen</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="form">
+    <div class="info-text">
+      <h2>Gebe den Titel des Medium ein</h2>
+      <p>Bitte geben sie den Titel des Buches Films oder der Serie ein.</p>
+    </div>
+    <div class="center-box">
+      <ion-item button lines="inset" class="title-item">
+        <ion-input
+          placeholder="Titel"
+          #titleInput
+          formControlName="title"
+          type="text"
+        ></ion-input>
+      </ion-item>
+      <ion-list *ngIf="suggestions.length > 0">
+        <ion-item
+          *ngFor="let suggestion of suggestions"
+          (click)="selectSuggestion(suggestion)"
+          class="title-item"
+        >
+          {{ suggestion }}
+        </ion-item>
+      </ion-list>
+
+      <ion-item
+        lines="none"
+        *ngIf="form.get('title')?.invalid && form.get('title')?.touched"
+        class="title-item"
+      >
+        <ion-label color="danger" class="ion-text-wrap">
+          <ion-text
+            color="danger"
+            *ngIf="form.get('title')?.invalid && form.get('title')?.touched"
+          >
+            <p>Titel ist erforderlich</p>
+          </ion-text>
+        </ion-label>
+      </ion-item>
+    </div>
+  </form>
+</ion-content>
+<ion-footer
+  ><ion-button expand="block" (click)="next()">Weiter</ion-button></ion-footer
+>

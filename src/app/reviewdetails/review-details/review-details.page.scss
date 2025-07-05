@@ -12,14 +12,14 @@
 }
 
 .card-list-stars {
-  padding-top: 3px;
   display: flex;
   gap: 4px;
-  margin-top: 4px;
+  align-items: center;
+  margin-left: 15%;
 }
 
 .stars {
-  font-size: 18px;
+  font-size: 20px;
   color: gold;
 }
 
@@ -40,4 +40,72 @@ ion-refresher-content {
   align-items: center;
   font-size: 16px;
   --color: var(--ion-color-primary);
+}
+.ion-padding {
+  border: none var(--ion-color-primary);
+  border-right: 2px;
+  border-left: 2px;
+  border-bottom: 2px;
+  border-radius: 100%;
+  margin-right: 10%;
+  margin-left: 10%;
+  align-items: center;
+}
+
+.valuation {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+ion-icon {
+  font-size: 20px;
+}
+
+.list {
+}
+.username {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.review-content {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 24px;
+  --padding-bottom: 24px;
+}
+
+.review-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-left: 16px;
+  padding-right: 16px;
+  gap: 12px;
+}
+
+.review-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-label h2 {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: left;
+}
+.review-label h3 {
+  font-size: 18px;
+  font-weight: 400;
+  text-align: left;
 }

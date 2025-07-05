@@ -4,6 +4,7 @@ import { SupabaseClient } from '@supabase/supabase-js';
 import { AuthService } from '../supabase/auth.service';
 import { from, Observable } from 'rxjs';
 import type { OfferData } from 'src/app/types';
+import { switchMap } from 'rxjs/operators';
 
 type MediaData = {
   title: string;
@@ -69,6 +70,31 @@ export class EdgefunctionUploadService {
         }
         return res.json();
       })
+    );
+  }
+
+  getSuggestions(title: string, type: string): Observable<any> {
+    return from(this.authService.session()).pipe(
+      switchMap((token) =>
+        from(
+          fetch(
+            `https://hdgspoapahmnkjkjeiyi.supabase.co/functions/v1/smooth-worker/getSuggestions?title=${encodeURIComponent(
+              title
+            )}&type=${encodeURIComponent(type)}`,
+            {
+              method: 'GET',
+              headers: {
+                Authorization: `Bearer ${token.data.session?.access_token}`,
+              },
+            }
+          ).then((res) => {
+            if (!res.ok) {
+              throw new Error(`HTTP Error: ${res.status}`);
+            }
+            return res.json();
+          })
+        )
+      )
     );
   }
 
