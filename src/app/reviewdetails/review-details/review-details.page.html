@@ -15,6 +15,15 @@
 </ion-header>
 
 <ion-content>
+  <ion-refresher
+    slot="fixed"
+    pullMin="60"
+    pullMax="120"
+    (ionRefresh)="doRefresh($event)"
+    mode="ios"
+  >
+    <ion-refresher-content pullingIcon="arrow-down"> </ion-refresher-content>
+  </ion-refresher>
   <div class="image-container">
     <img
       class="card-list-image"

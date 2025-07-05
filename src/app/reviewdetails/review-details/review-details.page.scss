@@ -27,6 +27,20 @@ ion-avatar img {
   object-fit: cover;
 }
 
+ion-refresher {
+  --ion-refresher-background: transparent;
+  height: 80px;
+}
+
+ion-refresher-content {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  --color: var(--ion-color-primary);
+}
 .ion-padding {
   border: none var(--ion-color-primary);
   border-right: 2px;

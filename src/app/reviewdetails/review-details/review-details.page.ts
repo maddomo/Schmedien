@@ -28,6 +28,8 @@ import {
   IonButton,
   PopoverController,
   ToastController,
+  IonRefresher,
+  IonRefresherContent,
   IonModal,
   IonCol,
   IonGrid,
@@ -56,6 +58,8 @@ type Review = {
   styleUrls: ['./review-details.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonRow,
     IonGrid,
     IonCol,
@@ -218,6 +222,23 @@ export class ReviewDetailsPage implements OnInit {
         });
         await toast.present();
       });
+  }
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadReview();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   async edit(review: any) {

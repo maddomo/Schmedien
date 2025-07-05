@@ -28,6 +28,8 @@ import {
   IonCardContent,
   IonFab,
   IonFabButton,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { compileDeclareInjectableFromMetadata } from '@angular/compiler';
@@ -46,6 +48,8 @@ interface MediaItem {
   styleUrls: ['./media-list.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonFabButton,
     IonFab,
     IonCardContent,
@@ -236,5 +240,23 @@ export class MediaListPage implements OnInit {
 
   goToLogin() {
     this.router.navigate(['signup']);
+  }
+
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadUserData();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }

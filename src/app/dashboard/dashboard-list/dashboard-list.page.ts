@@ -15,6 +15,8 @@ import {
   IonText,
   IonToast,
   IonTitle,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import { TagsPickerPage } from '../filtertags/tags-picker/tags-picker.page';
@@ -27,6 +29,8 @@ import { AuthService } from 'src/app/supabase/auth.service';
   styleUrls: ['./dashboard-list.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonTitle,
     IonToast,
     IonIcon,
@@ -156,12 +160,27 @@ export class DashboardListPage implements OnInit {
       this.filteredCardList = this.CardList;
       this.tagsList = [];
     }
-
     console.log('Gefilterte Tags:', selectedTags);
   }
 
   //async selectTags() {}
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
 
+    try {
+      const load = this.loadReviews();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
   toggleSearchbar() {
     this.searchVisible = !this.searchVisible;
     setTimeout(() => {
