@@ -21,6 +21,10 @@ type MediaData = {
 @Injectable({
   providedIn: 'root',
 })
+
+/*
+ * Hier werden auf die Supabase Edgefunctions zugegriffn
+ */
 export class EdgefunctionUploadService {
   private supabase: SupabaseClient;
 
@@ -31,6 +35,7 @@ export class EdgefunctionUploadService {
     this.supabase = clientService.supabase;
   }
 
+  //Edgefunction um ein Medium in unsere Datenbank zu laden
   async mediaUpload(mediaData: MediaData) {
     const token = await this.authService.session();
     const res = await fetch(
@@ -52,6 +57,7 @@ export class EdgefunctionUploadService {
     return data;
   }
 
+  //Edgefunction um Filme und Serien in der OMDBI API zu suchen
   async searchMedia(title: string, type: string): Promise<Observable<any>> {
     const token = await this.authService.session();
     const url = `https://hdgspoapahmnkjkjeiyi.supabase.co/functions/v1/movie-series-api/searchMedia?title=${encodeURIComponent(
@@ -73,6 +79,7 @@ export class EdgefunctionUploadService {
     );
   }
 
+  //Edgefunction um die Vorschläge für Filme und Serien zu bekommen
   getSuggestions(title: string, type: string): Observable<any> {
     return from(this.authService.session()).pipe(
       switchMap((token) =>
@@ -98,6 +105,7 @@ export class EdgefunctionUploadService {
     );
   }
 
+  //Edgefunction Aufruf um ein Angebot hochzuladen
   async offerUpload(offerData: OfferData) {
     const token = await this.authService.session();
     const res = await fetch(
