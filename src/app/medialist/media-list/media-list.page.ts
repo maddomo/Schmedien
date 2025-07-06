@@ -15,7 +15,6 @@ import {
   IonList,
   IonItem,
   IonLabel,
-  IonButtons,
   IonButton,
   IonIcon,
   IonSearchbar,
@@ -32,7 +31,6 @@ import {
   IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
-import { compileDeclareInjectableFromMetadata } from '@angular/compiler';
 
 interface MediaItem {
   id: string;
@@ -63,7 +61,6 @@ interface MediaItem {
     IonSearchbar,
     IonIcon,
     IonButton,
-    IonButtons,
     IonItem,
     IonList,
     IonContent,

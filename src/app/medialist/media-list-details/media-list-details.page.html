@@ -1,21 +1,23 @@
 <ion-header [translucent]="true">
   <ion-toolbar *ngIf="!showSearchbar && !isLongPress">
+    <ion-title>{{ listName }}</ion-title>
     <ion-buttons slot="start">
       <ion-button (click)="goBack()">
         <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
       </ion-button>
-    </ion-buttons>
-    <ion-title>{{ listName }}</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="showSearchbarClick()">
-        <ion-icon slot="icon-only" name="search"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-buttons slot="start">
       <ion-button (click)="shareList()">
         <ion-icon slot="icon-only" name="share-social-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
+    
+    <ion-button slot="end" fill="clear" (click)="showSearchbarClick()">
+      <ion-icon
+        class="searchIcon"
+        slot="icon-only"
+        name="search"
+        color="dark"
+        ></ion-icon>
+    </ion-button>
   </ion-toolbar>
   <ion-toolbar *ngIf="isLongPress">
     <ion-buttons slot="start">

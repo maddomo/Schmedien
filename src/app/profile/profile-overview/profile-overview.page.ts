@@ -1,4 +1,3 @@
-// Zeigt das Benutzerprofil mit Profilbild, Reviews und Account-Aktionen (Bearbeiten, Abmelden).
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +15,7 @@ import {
   IonTitle,
   IonRefresher,
   IonRefresherContent,
+  IonIcon,
 } from '@ionic/angular/standalone';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
@@ -38,6 +38,7 @@ type User = {
   styleUrls: ['./profile-overview.page.scss'],
   standalone: true,
   imports: [
+    IonIcon,
     IonTitle,
     IonRefresherContent,
     IonRefresher,
