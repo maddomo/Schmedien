@@ -5,6 +5,10 @@ import { FormBuilder, Validators } from '@angular/forms';
 @Injectable({
   providedIn: 'root',
 })
+
+/*
+ * Fügt alle Informationen der verschiedenen Uploadseiten zusammen
+ */
 export class UploadDataService {
   public formData: any = {};
   form1: FormGroup;

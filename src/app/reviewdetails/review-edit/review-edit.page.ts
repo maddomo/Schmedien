@@ -7,9 +7,7 @@ import { ImageService } from 'src/app/supabase/image.service';
 import { NgOptimizedImage } from '@angular/common';
 import { ModalController } from '@ionic/angular';
 import { AlertController } from '@ionic/angular';
-
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
-
 import {
   IonContent,
   IonHeader,
@@ -62,6 +60,10 @@ type Review = {
     NgOptimizedImage,
   ],
 })
+
+/*
+ * Seite um die Reviews zu bearbeiten
+ */
 export class ReviewEditPage implements OnInit {
   @Input() reviewData!: Review;
 

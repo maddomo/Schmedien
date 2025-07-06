@@ -9,6 +9,10 @@ type ListData = {
 @Injectable({
   providedIn: 'root',
 })
+
+/*
+ * Supabase edgefunction aufrufen, um eine Liste zu erstellen
+ */
 export class CreateListEdgeService {
   constructor(private authService: AuthService) {}
 

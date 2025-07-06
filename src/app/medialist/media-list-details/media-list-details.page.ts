@@ -68,6 +68,10 @@ interface Medium {
     LongPressDirective,
   ],
 })
+
+/*
+ * Diese Seite zeigt den Inhalt der Listen an
+ */
 export class MediaListDetailsPage implements OnInit {
   listName: string;
   listId: string | null;
@@ -96,7 +100,7 @@ export class MediaListDetailsPage implements OnInit {
   async ionViewWillEnter() {
     this.loadData();
   }
-
+  //Listeninhalte laden
   async loadData() {
     this.route.queryParams.subscribe((params) => {
       this.listName = params['name'];
@@ -120,7 +124,7 @@ export class MediaListDetailsPage implements OnInit {
       this.isLoading = false;
     }
   }
-
+  //Einzelne Karte mit Informationen bekommen
   getMediaData() {
     return (
       this.cardItem.map((medium) => ({
@@ -171,7 +175,7 @@ export class MediaListDetailsPage implements OnInit {
     if (this.isLongPress) return;
     this.router.navigate(['media-details', { id: id }]);
   }
-
+  //Liste teilen
   shareList() {
     Share.canShare().then((canShare) => {
       if (canShare.value) {
@@ -191,7 +195,7 @@ export class MediaListDetailsPage implements OnInit {
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;
   }
-
+  //Zum löschen der Karten
   toggleSelection(id: string, event: Event) {
     event.stopPropagation(); // Verhindert, dass Karte geklickt wird
     const index = this.selectedCardIds.indexOf(id);
