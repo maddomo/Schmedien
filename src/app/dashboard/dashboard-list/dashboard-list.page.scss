@@ -64,6 +64,22 @@
   gap: 5px;
   white-space: nowrap;
 }
+
+.tag.type-tag {
+  background-color: #3a1870;
+  color: var(--ion-color-primary-contrast);
+  margin-top: 5px;
+  border-radius: 16px;
+  padding: 8px 12px; // vertikal und horizontal
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: inline-flex; // kompakter als `flex`
+  align-items: center;
+  border: 1px solid transparent; // schöner
+  height: 34px;
+  flex-direction: row;
+  gap: 5px;
+}
 .remove-icon {
   font-size: 1rem;
   width: 16px;

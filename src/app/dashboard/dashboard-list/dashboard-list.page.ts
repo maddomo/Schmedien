@@ -12,7 +12,6 @@ import {
   IonSearchbar,
   IonButton,
   IonIcon,
-  IonText,
   IonToast,
   IonTitle,
   IonRefresher,
@@ -135,9 +134,9 @@ export class DashboardListPage implements OnInit {
   }
 
   filteredCardList = this.CardList;
+  tagsList: string[] = [];
+  typesList: string[] = [];
   tagsFilteredCardList = this.CardList;
-
-  tagsList: String[] = [];
 
   async selectTags() {
     const modal = await this.modalController.create({
@@ -146,24 +145,104 @@ export class DashboardListPage implements OnInit {
     });
     await modal.present();
 
-    const { data: selectedTags } = await modal.onWillDismiss();
+    const { data } = await modal.onWillDismiss();
 
-    if (selectedTags && selectedTags.length > 0) {
-      this.tagsFilteredCardList = this.CardList.filter((card) =>
-        card.Medium?.genre
-          .split(',')
-          .some((t: string) => selectedTags.includes(t.trim()))
-      );
-      this.filteredCardList = this.tagsFilteredCardList;
-      this.tagsList = selectedTags;
-    } else {
-      this.filteredCardList = this.CardList;
-      this.tagsList = [];
+    if (data) {
+      const selectedTags: string[] = data.tags || [];
+      const selectedTypes: string[] = data.types || [];
+
+      if (selectedTags && selectedTags.length > 0) {
+        this.tagsFilteredCardList = this.CardList.filter((card) =>
+          card.Medium?.genre
+            .split(',')
+            .some((t: string) => selectedTags.includes(t.trim()))
+        );
+        this.filteredCardList = this.tagsFilteredCardList;
+        this.tagsList = selectedTags;
+        this.typesList = selectedTypes;
+
+        this.filteredCardList = this.tagsFilteredCardList.filter((card) => {
+          const cardType = card.Medium?.mediatype;
+          const cardGenres = (card.Medium?.genre || '')
+            .split(',')
+            .map((g: string) => g.trim());
+
+          const matchesType =
+            selectedTypes.length === 0 || selectedTypes.includes(cardType);
+          const matchesTag =
+            selectedTags.length === 0 ||
+            cardGenres.some((tag: string) => selectedTags.includes(tag));
+
+          return matchesType && matchesTag;
+        });
+      } else {
+        this.filteredCardList = this.CardList;
+        this.tagsList = [];
+        this.typesList = [];
+      }
     }
-    console.log('Gefilterte Tags:', selectedTags);
   }
 
-  //async selectTags() {}
+  removeTags(tag: string) {
+    this.tagsList = this.tagsList.filter((t) => t !== tag);
+
+    const selectedTags = this.tagsList;
+    const selectedTypes = this.typesList;
+
+    if (this.tagsList.length === 0 && this.typesList.length === 0) {
+      this.filteredCardList = this.CardList;
+      this.tagsFilteredCardList = this.CardList;
+    } else {
+      this.tagsFilteredCardList = this.CardList.filter((card) => {
+        const cardGenres: string[] = (card.Medium?.genre || '')
+          .split(',')
+          .map((t: string) => t.trim());
+
+        const matchesTag =
+          selectedTags.length === 0 ||
+          cardGenres.some((g: string) => selectedTags.includes(g));
+
+        const matchesType =
+          selectedTypes.length === 0 ||
+          selectedTypes.includes(card.Medium?.mediatype);
+
+        return matchesTag && matchesType;
+      });
+      this.filteredCardList = this.tagsFilteredCardList;
+    }
+    this.searchVisible = false;
+  }
+
+  removeType(type: string) {
+    this.typesList = this.typesList.filter((t) => t !== type);
+
+    const selectedTags = this.tagsList;
+    const selectedTypes = this.typesList;
+
+    if (this.tagsList.length === 0 && this.typesList.length === 0) {
+      this.filteredCardList = this.CardList;
+      this.tagsFilteredCardList = this.CardList;
+    } else {
+      this.tagsFilteredCardList = this.CardList.filter((card) => {
+        const cardGenres: string[] = (card.Medium?.genre || '')
+          .split(',')
+          .map((t: string) => t.trim());
+
+        const matchesTag =
+          selectedTags.length === 0 ||
+          cardGenres.some((g: string) => selectedTags.includes(g));
+
+        const matchesType =
+          selectedTypes.length === 0 ||
+          selectedTypes.includes(card.Medium?.mediatype);
+
+        return matchesTag && matchesType;
+      });
+      this.filteredCardList = this.tagsFilteredCardList;
+    }
+    this.searchVisible = false;
+  }
+
   async doRefresh(event: any) {
     const minTime = this.delay(1000);
     const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
@@ -228,21 +307,6 @@ export class DashboardListPage implements OnInit {
       this.#searchbar.value = '';
     }
     this.tagsList = [];
-  }
-
-  removeTags(tag: String) {
-    this.tagsList = this.tagsList.filter((t) => t !== tag);
-    if (this.tagsList.length === 0) {
-      this.filteredCardList = this.CardList;
-      this.tagsFilteredCardList = this.CardList;
-    } else {
-      this.tagsFilteredCardList = this.CardList.filter((card) =>
-        card.Medium?.genre
-          .split(',')
-          .some((t: string) => this.tagsList.includes(t.trim()))
-      );
-      this.filteredCardList = this.tagsFilteredCardList;
-    }
   }
 
   viewReview(id: string) {
