@@ -1,3 +1,4 @@
+// Diese Seite zeigt Details zu einem Medium, ermöglicht das Schreiben von Rezensionen, das Anzeigen vorhandener Bewertungen und das Hinzufügen zur eigenen Liste.
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -101,7 +102,7 @@ export class MediaDetailsPage implements OnInit {
     private popoverController: PopoverController,
     private toastCtrl: ToastController
   ) {}
-
+  // ID des Mediums aus der URL abrufen und die Medien- und Bewertungsdaten laden
   async ngOnInit() {
     this.paramId = this.route.snapshot.paramMap.get('id');
     if (this.paramId) {
@@ -119,7 +120,8 @@ export class MediaDetailsPage implements OnInit {
       await this.getAverageRating();
     }
   }
-
+  // Weiterleitung zur Seite zum Schreiben einer Rezension
+  // Dabei werden die Medieninformationen als Query-Parameter übergeben
   writeReview() {
     this.router.navigate(['/upload-step2'], {
       queryParams: {
@@ -204,7 +206,7 @@ export class MediaDetailsPage implements OnInit {
       );
     }
   }
-
+  // Funktion zum Hinzufügen eines Mediums zu einer Liste
   async addMediumToList(listid: string, mediaid: string, name: string) {
     await this.mediaListQueryService
       .addMediumToList(listid, mediaid)
@@ -232,7 +234,7 @@ export class MediaDetailsPage implements OnInit {
         await toast.present();
       });
   }
-
+  // Funktion zum Abrufen der durchschnittlichen Bewertung des Mediums
   async getAverageRating() {
     if (!!this.paramId) {
       await this.reviewQueryService

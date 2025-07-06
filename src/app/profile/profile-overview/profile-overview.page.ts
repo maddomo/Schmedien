@@ -1,3 +1,4 @@
+// Zeigt das Benutzerprofil mit Profilbild, Reviews und Account-Aktionen (Bearbeiten, Abmelden).
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -177,6 +178,7 @@ export class ProfileOverviewPage implements OnInit {
   viewReview(id: string) {
     this.router.navigate(['review-details', { id: id }]);
   }
+  // Funktion zum Aktualisieren der Reviews beim Herunterziehen
   async doRefresh(event: any) {
     const minTime = this.delay(1000);
     const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
