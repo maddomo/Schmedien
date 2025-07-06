@@ -32,6 +32,17 @@
       <ion-icon slot="start" name="filter-outline"></ion-icon>
       <span>Filters</span>
     </ion-button>
+    @for (type of typesList ; track type){
+      <div class="tag type-tag">
+        {{ type }}
+        <ion-icon
+          name="close-circle-outline"
+          class="remove-icon"
+          (click)="removeType(type)"
+        ></ion-icon>
+      </div>
+    }
+
     @for (tag of tagsList ; track tag){
     <div class="tag">
       {{tag}}

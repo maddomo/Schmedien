@@ -6,7 +6,10 @@
         ><ion-icon name="arrow-back" slot="start"> </ion-icon
       ></ion-button>
     </ion-buttons>
-    <ion-title> Wähle dein Lieblingsgenre </ion-title>
+    <ion-title> Rezensionen filtern </ion-title>
+    <ion-button slot="end" (click)="toggleSearchbar()" class="search-button">
+      <ion-icon color="primary" name="search"></ion-icon>
+    </ion-button>
     } @if (filterSearchVisible) {
     <div class="tb-sb">
       <ion-searchbar
@@ -14,42 +17,46 @@
         (ionInput)="doFilterSearch($event)"
         (ionClear)="resetFilterSearch()"
         showCancelButton="always"
-        placeholder="Modul suchen"
+        placeholder="Genre suchen"
       >
       </ion-searchbar>
     </div>
     }
-    <ion-button slot="end" (click)="toggleSearchbar()" class="search-button">
-      <ion-icon color="primary" name="search"></ion-icon>
-    </ion-button>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
   <div class="type-content">
-    <h3>Tags filtern nach Medien</h3>
+    <h3>Medienart</h3>
     <div class="type-btn-row">
       <button
         class="type-btn"
-        [ngClass]="{'selected': selectedTypes.has(1)}"
-        (click)="tagFilterByType(1)"
+        [ngClass]="{'selected': selectedTypes.has('Film')}"
+        (click)="tagFilterByType('Film')"
       >
-        Filme/Serien
+        Film
       </button>
       <button
         class="type-btn"
-        [ngClass]="{'selected': selectedTypes.has(2)}"
-        (click)="tagFilterByType(2)"
+        [ngClass]="{'selected': selectedTypes.has('Serie')}"
+        (click)="tagFilterByType('Serie')"
       >
-        Bücher
+        Serie
+      </button>
+      <button
+        class="type-btn"
+        [ngClass]="{'selected': selectedTypes.has('Buch')}"
+        (click)="tagFilterByType('Buch')"
+      >
+        Buch
       </button>
     </div>
   </div>
-
-  <div class="tags-scroll-wrapper">
-    <h3 style="text-align: center">Genre wählen</h3>
-    <div class="tag-content">
-      @for (tag of filteredTagsList; track tag){
+  
+<div class="tags-scroll-wrapper">
+  <h3 style="text-align: center">Genre wählen</h3>
+  <div class="tag-content">
+    @for (tag of visibleTags; track tag) {
       <button
         class="tag"
         [ngClass]="{ selected: tagsSelectionList.includes(tag) }"
@@ -57,9 +64,18 @@
       >
         {{ tag }}
       </button>
-      }
-    </div>
+    }
   </div>
-
-  <button class="btn-save" (click)="dismissWithModule()">Speichern</button>
+  <div style="text-align:center; margin-top: 10px;">
+    @if (filteredTagsList.length > 10) {
+      <button class="show-all-button" (click)="toggleShowAllTags()">
+        {{ showAllTags ? 'Weniger anzeigen' : 'Alle anzeigen' }}
+      </button>
+    }
+  </div>
+</div>
+  @if(tagsSelectionList.length > 0 || selectedTypes.size > 0){
+    <button class="btn-save" (click)="dismissWithModule()">Speichern</button>
+  }
+  
 </ion-content>

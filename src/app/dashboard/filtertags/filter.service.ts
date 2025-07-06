@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
+import { MediaQueryService } from 'src/app/supabase/database-queries/media-query.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FilterService {
+  /*
   movieGenres: string[] = [
     'Action',
     'Adventure',
@@ -64,18 +66,36 @@ export class FilterService {
     'Travel',
     'True Crime',
   ];
-  constructor() {}
+  */
 
-  findAll(): string[] {
-    const allGenres = this.bookGenres.concat(this.movieGenres);
-    return allGenres;
+  bookGenres: string[] = [];
+  movieGenres: string[] = [];
+  seriesGenres: string[] = [];
+  constructor(private mediaQueryServie: MediaQueryService) {}
+
+  async findAll(): Promise<string[]> {
+    const allGenres = await this.mediaQueryServie.getAllTags();
+    return Array.from(new Set(allGenres)).filter((tag) => tag !== '{}');
   }
-  findBookTags(): string[] {
-    const bookCategory = this.bookGenres;
-    return bookCategory;
+
+  async findMovieTags(): Promise<string[]> {
+    this.movieGenres = await this.mediaQueryServie.getAllMovieTags();
+    return this.movieGenres
+      .map((tag) => tag.trim())
+      .filter((tag) => tag.length > 0);
   }
-  findFilmSeriesTags(): string[] {
-    const filmSeriesCategory = this.movieGenres;
-    return filmSeriesCategory;
+
+  async findSeriesTags(): Promise<string[]> {
+    this.seriesGenres = await this.mediaQueryServie.getAllSeriesTags();
+    return this.seriesGenres
+      .map((tag) => tag.trim())
+      .filter((tag) => tag.length > 0);
+  }
+
+  async findBookTags(): Promise<string[]> {
+    this.bookGenres = await this.mediaQueryServie.getAllBookTags(); // <-- Fix hier
+    return this.bookGenres
+      .map((tag) => tag.trim())
+      .filter((tag) => tag.length > 0);
   }
 }
