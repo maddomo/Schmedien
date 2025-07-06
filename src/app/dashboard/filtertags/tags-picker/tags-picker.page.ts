@@ -10,8 +10,6 @@ import {
   IonIcon,
   IonTitle,
   IonButtons,
-  IonBackButton,
-  IonFooter,
 } from '@ionic/angular/standalone';
 import { FilterService } from '../filter.service';
 import { ModalController } from '@ionic/angular';
@@ -22,7 +20,6 @@ import { ModalController } from '@ionic/angular';
   styleUrls: ['./tags-picker.page.scss'],
   standalone: true,
   imports: [
-    IonFooter,
     IonButtons,
     IonTitle,
     IonContent,

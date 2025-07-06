@@ -19,6 +19,7 @@ import {
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
+import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-upload-step2',
   templateUrl: './upload-step2.page.html',
@@ -59,6 +60,7 @@ export class UploadStep2Page implements OnInit {
 
   constructor(
     private router: Router,
+    private route: ActivatedRoute,
     private dataService: UploadDataService,
     private edgeFunctionUploadService: EdgefunctionUploadService
   ) {
@@ -68,13 +70,28 @@ export class UploadStep2Page implements OnInit {
   ngOnInit() {}
 
   ionViewWillEnter() {
-    this.typestep = this.dataService.getAllData().typestep || {};
-    this.description = this.dataService.getAllData().description || {};
-    this.author = this.dataService.getAllData().author || {};
-    this.tags = this.dataService.getAllData().tags || {};
-    this.year = this.dataService.getAllData().year || {};
-    this.image = this.dataService.getAllData().image || {};
-    this.title = this.dataService.getAllData().title || {};
+    this.route.queryParams.subscribe((params) => {
+      const data = this.dataService.getAllData();
+
+      this.typestep = params['typestep'] ?? data.typestep ?? '';
+      this.description = params['description'] ?? data.description ?? '';
+      this.author = params['author'] ?? data.author ?? '';
+      this.tags = params['tags'] ?? data.tags ?? '';
+      this.year = params['year'] ?? data.year ?? '';
+      this.image = params['image'] ?? data.image ?? '';
+      this.title = params['title'] ?? data.title ?? '';
+
+      // Optional: Formulare mit den Werten aus Variablen füllen
+      this.dataService.form1.patchValue({ type: this.typestep });
+      this.dataService.form2.patchValue({ title: this.title });
+      this.dataService.form3.patchValue({
+        author: this.author,
+        year: this.year,
+        tags: this.tags,
+        description: this.description,
+        image: this.image,
+      });
+    });
   }
 
   async submit() {
