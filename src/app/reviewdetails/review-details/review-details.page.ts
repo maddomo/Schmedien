@@ -37,7 +37,6 @@ import {
   IonGrid,
   IonRow,
 } from '@ionic/angular/standalone';
-import { share } from 'rxjs';
 
 type Review = {
   id: string;
@@ -86,6 +85,10 @@ type Review = {
   ],
   providers: [ModalController],
 })
+
+/*
+ * Seite um die geschriebenen Reviews eines Users anzuzeigen
+ */
 export class ReviewDetailsPage implements OnInit {
   paramId: string | null = null;
   review: Review = {
