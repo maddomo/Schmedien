@@ -1,10 +1,17 @@
 import { Injectable } from '@angular/core';
 import { MediaQueryService } from 'src/app/supabase/database-queries/media-query.service';
 
+/**
+ * FilterService dient zur Bereitstellung und Filterung von Genre-Tags
+ * für Bücher sowie Filme & Serien. Die Genres sind in zwei separaten
+ * Arrays definiert und können einzeln oder kombiniert abgerufen werden.
+ */
+
 @Injectable({
   providedIn: 'root',
 })
 export class FilterService {
+  // Liste aller Film- und Serien-Genres
   /*
   movieGenres: string[] = [
     'Action',
@@ -31,7 +38,7 @@ export class FilterService {
     'War',
     'Western',
   ];
-
+  // Liste aller Buch-Genres
   bookGenres: string[] = [
     'Fiction',
     'Nonfiction',
