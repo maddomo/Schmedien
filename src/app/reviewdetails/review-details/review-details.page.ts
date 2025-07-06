@@ -12,6 +12,8 @@ import { NgOptimizedImage } from '@angular/common';
 import { ReviewEditPage } from '../review-edit/review-edit.page';
 import { ModalController } from '@ionic/angular';
 import { AlertController } from '@ionic/angular';
+import { Share } from '@capacitor/share';
+import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 
 import {
   IonContent,
@@ -27,7 +29,15 @@ import {
   IonButton,
   PopoverController,
   ToastController,
+  IonToast,
+  IonRefresher,
+  IonRefresherContent,
+  IonModal,
+  IonCol,
+  IonGrid,
+  IonRow,
 } from '@ionic/angular/standalone';
+import { share } from 'rxjs';
 
 type Review = {
   id: string;
@@ -51,6 +61,13 @@ type Review = {
   styleUrls: ['./review-details.page.scss'],
   standalone: true,
   imports: [
+    IonToast,
+    IonRefresherContent,
+    IonRefresher,
+    IonRow,
+    IonGrid,
+    IonCol,
+    IonModal,
     IonButton,
     IonAvatar,
     IonIcon,
@@ -65,6 +82,7 @@ type Review = {
     CommonModule,
     FormsModule,
     NgOptimizedImage,
+    ReviewCardComponent,
   ],
   providers: [ModalController],
 })
@@ -85,7 +103,11 @@ export class ReviewDetailsPage implements OnInit {
       picurl: '',
     },
   };
+  isModalOpen = false;
 
+  cardItems: any[] = [];
+
+  listOfReviews: any[] = [];
   userLists: any[] = [];
   userid: string = '';
   isUserSession: boolean = false;
@@ -94,6 +116,9 @@ export class ReviewDetailsPage implements OnInit {
     'https://avatar.iran.liara.run/public/boy?username=Ash';
 
   editIsOpen = false;
+
+  toastMessage = '';
+  isToastOpen = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -124,6 +149,9 @@ export class ReviewDetailsPage implements OnInit {
       try {
         this.review = await this.reviewQueryService.getReview(this.paramId);
         this.profileImageUrl = await this.imageService.getImageUrl(
+          this.review.userid
+        );
+        this.listOfReviews = await this.reviewQueryService.getUserReviews(
           this.review.userid
         );
       } catch (error) {
@@ -202,6 +230,23 @@ export class ReviewDetailsPage implements OnInit {
         await toast.present();
       });
   }
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadReview();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
 
   async edit(review: any) {
     if (this.isUserSession) {
@@ -249,5 +294,46 @@ export class ReviewDetailsPage implements OnInit {
     await this.reviewQueryService.deleteReview(reviewId);
     await this.loadReview(); // <-- neu laden
     this.goBack();
+  }
+
+  shareReview() {
+    Share.canShare().then((canShare) => {
+      if (canShare.value) {
+        Share.share({
+          title: this.review.title,
+          text:
+            'Titel: ' +
+            this.review.title +
+            '\nBewertung: ' +
+            this.review.score +
+            ' von 5 Sterne \nMeine Meinung dazu: ' +
+            this.review.body,
+
+          dialogTitle: 'Rezension teilen',
+        })
+          .then((m) => console.log('ok', m))
+          .catch((e) => console.log(3));
+      } else {
+        this.toastMessage = 'Teilen auf diesem Gerät ist nicht möglich';
+        this.isToastOpen = true;
+      }
+    });
+  }
+  setOpen(setBol: boolean) {
+    this.isToastOpen = setBol;
+  }
+  async viewReview(id: string) {
+    const modal = await this.modalController.getTop();
+    if (modal) {
+      await modal.dismiss();
+    }
+    this.isModalOpen = false;
+    this.router.navigate(['review-details', { id: id }]);
+  }
+  openModal() {
+    this.isModalOpen = true;
+  }
+  handleModalDismiss(event: any) {
+    this.isModalOpen = false;
   }
 }

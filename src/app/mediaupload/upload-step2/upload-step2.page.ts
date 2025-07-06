@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { EdgefunctionUploadService } from '../edgefunction-upload.service';
 import { FormsModule, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import {
@@ -14,7 +14,6 @@ import {
   IonCard,
   IonIcon,
   IonButtons,
-  IonBackButton,
   IonText,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
@@ -27,7 +26,6 @@ import { ActivatedRoute } from '@angular/router';
   standalone: true,
   imports: [
     IonText,
-    IonBackButton,
     IonButtons,
     IonIcon,
     IonCard,
@@ -62,7 +60,8 @@ export class UploadStep2Page implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private dataService: UploadDataService,
-    private edgeFunctionUploadService: EdgefunctionUploadService
+    private edgeFunctionUploadService: EdgefunctionUploadService,
+    private location: Location
   ) {
     this.form = this.dataService.form4;
   }
@@ -124,8 +123,10 @@ export class UploadStep2Page implements OnInit {
     }
   }
 
-  back() {
-    this.router.navigate(['search-media']);
+  goBack() {
+    this.form.get('rating')?.reset();
+    this.form.get('ratingStars')?.reset();
+    this.location.back();
   }
 
   setRating(value: number) {

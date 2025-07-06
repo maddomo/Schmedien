@@ -36,7 +36,7 @@
 
   .profile-info {
     display: flex;
-    flex:1;
+    flex: 1;
     flex-direction: column;
     justify-content: center;
     margin-top: 10px;
@@ -54,8 +54,8 @@
       color: var(--text-color-default);
     }
 
-    .profile-buttons{
-      display:flex;
+    .profile-buttons {
+      display: flex;
     }
 
     ion-button {
@@ -67,9 +67,9 @@
   }
 }
 
-.profile-content{
-  ion-col{
-    padding:0
+.profile-content {
+  ion-col {
+    padding: 0;
   }
 }
 
@@ -93,4 +93,18 @@
   font-size: 1.2rem;
   color: var(--ion-color-medium);
   padding: 16px;
+}
+ion-refresher {
+  --ion-refresher-background: transparent;
+  height: 80px;
+}
+
+ion-refresher-content {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  --color: var(--ion-color-primary);
 }
