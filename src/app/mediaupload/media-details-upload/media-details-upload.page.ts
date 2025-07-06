@@ -43,6 +43,10 @@ import {
     IonInput,
   ],
 })
+
+/*
+ * Upload-Seite um die Detils eines Medium einzutragen, falls das Buch in keiner DB is.
+ */
 export class MediaDetailsUploadPage implements OnInit {
   @ViewChild('titleInput', { static: false }) titleInput!: IonInput;
   form: FormGroup;

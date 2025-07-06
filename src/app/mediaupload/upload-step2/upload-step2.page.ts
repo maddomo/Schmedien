@@ -42,6 +42,10 @@ import { ActivatedRoute } from '@angular/router';
     IonTextarea,
   ],
 })
+
+/*
+ * Letzte Uploadseite, speichert das Medium in der DB
+ */
 export class UploadStep2Page implements OnInit {
   form: FormGroup;
 

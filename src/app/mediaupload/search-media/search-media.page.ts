@@ -52,6 +52,10 @@ import {
     IonInput,
   ],
 })
+
+/*
+ * Upload-Seite auf der man das Buch, die Serie oder den Film sucht und auswählt
+ */
 export class SearchMediaPage implements OnInit {
   @ViewChild('titleInput', { static: false }) titleInput!: IonInput;
   form: FormGroup;
@@ -76,6 +80,7 @@ export class SearchMediaPage implements OnInit {
     this.getSuggestions();
   }
 
+  //Bücher, Filme und Serien vorschlagen bei Einabe
   getSuggestions() {
     const type = this.dataService.formData['typestep'];
     if (type === 'Buch') {

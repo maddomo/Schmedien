@@ -47,6 +47,10 @@ import {
     ReactiveFormsModule,
   ],
 })
+
+/*
+ * Upload-Seite um den Typ des Medium auszuwählen
+ */
 export class SelectTypePage implements OnInit {
   @ViewChild('typeSelect') typeSelect!: IonSelect;
 
