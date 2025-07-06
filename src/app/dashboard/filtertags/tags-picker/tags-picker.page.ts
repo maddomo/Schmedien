@@ -45,11 +45,14 @@ import { ModalController } from '@ionic/angular';
 })
 export class TagsPickerPage implements OnInit {
   filterSearchVisible = false;
+  genresVisible = false;
   #filterSearchBar: IonSearchbar | undefined;
-  filteredTagsList: String[] = [];
-  tagsList: String[] = [];
-  tagsSelectionList: String[] = [];
-  selectedTypes: Set<number> = new Set();
+  filteredTagsList: string[] = [];
+  tagsList: string[] = [];
+  tagsSelectionList: string[] = [];
+  selectedTypes: Set<string> = new Set();
+  showAllTags = false;
+  visibleTags: string[] = [];
 
   @ViewChild('filterSearchBar', { static: false }) filterSearchBar!:
     | IonSearchbar
@@ -59,10 +62,15 @@ export class TagsPickerPage implements OnInit {
     private filterService: FilterService
   ) {}
 
-  ngOnInit() {
-    this.tagsList = this.filterService.findAll();
+  async ngOnInit() {
+    const allTags = await this.filterService.findAll();
+    this.tagsList = [...new Set(allTags)]
+      .filter((tag) => tag && tag.trim() !== '{}')
+      .sort((a, b) => a.localeCompare(b));
     this.filteredTagsList = [...this.tagsList];
+    this.updateVisibleTags();
   }
+
   toggleSearchbar() {
     this.filterSearchVisible = !this.filterSearchVisible;
     setTimeout(() => {
@@ -71,8 +79,9 @@ export class TagsPickerPage implements OnInit {
   }
   /** Schließt das Modal und gibt die ausgewählten Tags an die aufrufende Komponente zurück */
   public dismissWithModule() {
-    const tags: String[] = this.selectionReturn();
-    this.modalController.dismiss(tags);
+    const tags: string[] = this.selectionReturn();
+    const types: string[] = Array.from(this.selectedTypes);
+    this.modalController.dismiss({ tags, types });
   }
 
   /** Schließt das Modal, ohne Daten zurückzugeben (z. B. bei Abbruch) */
@@ -87,35 +96,37 @@ export class TagsPickerPage implements OnInit {
    * @param event - Das Eingabeereignis aus der Suchleiste.
    */
 
-  doFilterSearch(event: any) {
+  async doFilterSearch(event: any) {
     const query = (event.target.value || '').toLowerCase().trim();
 
+    const allTags = await this.filterService.findAll();
+
     if (!query) {
-      this.filteredTagsList = this.filterService.findAll();
+      this.filteredTagsList = allTags;
+      this.updateVisibleTags();
       return;
     }
 
-    this.filteredTagsList = this.filterService
-      .findAll()
-      .filter((tag) => tag.toLowerCase().includes(query));
+    this.filteredTagsList = allTags.filter((tag) =>
+      tag.toLowerCase().includes(query)
+    );
+    this.updateVisibleTags();
   }
 
   cancelFilterSearch() {
     this.modalController.dismiss(null);
   }
-  resetFilterSearch() {
-    if (this.filteredTagsList.length === this.filterService.findAll().length) {
+  async resetFilterSearch() {
+    const allTags = await this.filterService.findAll();
+
+    if (this.filteredTagsList.length === allTags.length) {
       this.modalController.dismiss(null);
     } else {
-      this.filteredTagsList = this.filterService.findAll();
+      this.filteredTagsList = allTags;
+      this.updateVisibleTags();
     }
   }
-
-  /**
-   * Mit der Methode `selection(tag)` kann der Benutzer Tags auswählen oder abwählen.
-   * Ausgewählte Tags werden in der Liste `tagsSelectionList` gespeichert.
-   */
-  selection(tag: String) {
+  selection(tag: string) {
     const index = this.tagsSelectionList.indexOf(tag);
 
     if (index === -1) {
@@ -124,10 +135,11 @@ export class TagsPickerPage implements OnInit {
       this.tagsSelectionList.splice(index, 1);
     }
   }
+
   /**
    * Die Methode `selectionReturn()` gibt die aktuell ausgewählten Tags zurück.
    */
-  selectionReturn(): String[] {
+  selectionReturn(): string[] {
     return this.tagsSelectionList;
   }
 
@@ -143,21 +155,56 @@ export class TagsPickerPage implements OnInit {
    * - Ist nur "Film & Serie" (1) ausgewählt, werden entsprechende Tags angezeigt.
    * - In allen anderen Fällen (nur Buch) werden nur Buch-Tags angezeigt.
    */
-  tagFilterByType(i: number) {
+  async tagFilterByType(i: string) {
     if (this.selectedTypes.has(i)) {
       this.selectedTypes.delete(i);
     } else {
       this.selectedTypes.add(i);
     }
-    if (this.selectedTypes.size === 0 || this.selectedTypes.size === 2) {
-      this.filteredTagsList = this.filterService.findAll();
-      return;
-    } else if (this.selectedTypes.has(1) && this.selectedTypes.size === 1) {
-      this.filteredTagsList = this.filterService.findFilmSeriesTags();
-      return;
-    } else {
-      this.filteredTagsList = this.filterService.findBookTags();
+
+    if (this.selectedTypes.size === 0) {
+      this.genresVisible = false;
+      const allTags = await this.filterService.findAll();
+      this.filteredTagsList = [...new Set(allTags)]
+        .filter((tag) => tag && tag.trim() !== '{}')
+        .sort((a, b) => a.localeCompare(b));
+      this.updateVisibleTags();
       return;
     }
+
+    this.genresVisible = true;
+
+    let allTags: string[] = [];
+
+    if (this.selectedTypes.has('Buch')) {
+      const bookTags = await this.filterService.findBookTags();
+      allTags.push(...bookTags);
+    }
+
+    if (this.selectedTypes.has('Film')) {
+      const movieTags = await this.filterService.findMovieTags();
+      allTags.push(...movieTags);
+    }
+
+    if (this.selectedTypes.has('Serie')) {
+      const seriesTags = await this.filterService.findSeriesTags();
+      allTags.push(...seriesTags);
+    }
+
+    this.filteredTagsList = [...new Set(allTags)]
+      .filter((tag) => tag && tag.trim() !== '{}')
+      .sort((a, b) => a.localeCompare(b));
+    this.updateVisibleTags();
+  }
+
+  toggleShowAllTags() {
+    this.showAllTags = !this.showAllTags;
+    this.updateVisibleTags();
+  }
+
+  updateVisibleTags() {
+    this.visibleTags = this.showAllTags
+      ? this.filteredTagsList
+      : this.filteredTagsList.slice(0, 10);
   }
 }

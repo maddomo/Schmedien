@@ -88,6 +88,7 @@ export class MediaDetailsPage implements OnInit {
   userLists: any[] = [];
   userid: string = '';
   mediaReviews: any[] = [];
+  averageRating: number | null = null;
 
   constructor(
     private router: Router,
@@ -113,8 +114,24 @@ export class MediaDetailsPage implements OnInit {
     this.loadReviews();
   }
 
+  async ionViewWillEnter() {
+    if (!!this.paramId) {
+      await this.getAverageRating();
+    }
+  }
+
   writeReview() {
-    this.router.navigate(['upload-step1', { media: this.media }]);
+    this.router.navigate(['/upload-step2'], {
+      queryParams: {
+        title: this.media.title,
+        author: this.media.Author?.firstname || '',
+        typestep: this.media.mediatype,
+        year: this.media.releasedate,
+        tags: this.media.genre,
+        description: this.media.description,
+        image: this.media.picurl,
+      },
+    });
   }
 
   loadMedia() {
@@ -199,7 +216,10 @@ export class MediaDetailsPage implements OnInit {
           position: 'bottom',
         });
         await toast.present();
-        this.router.navigate(["media-list-details", {id: listid, name: name} ] )
+        this.router.navigate([
+          'media-list-details',
+          { id: listid, name: name },
+        ]);
       })
       .catch(async (error) => {
         console.log(error);
@@ -211,5 +231,15 @@ export class MediaDetailsPage implements OnInit {
         });
         await toast.present();
       });
+  }
+
+  async getAverageRating() {
+    if (!!this.paramId) {
+      await this.reviewQueryService
+        .getMediumScores(this.paramId)
+        .then((result) => {
+          this.averageRating = result;
+        });
+    }
   }
 }
