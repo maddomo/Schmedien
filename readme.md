@@ -231,6 +231,8 @@ Die folgenden Benennungskonventionen sind einzuhalten, um eine konsistente Namen
     • auf sinnvolle Namensgebung achten
 
 ### App aufsetzen
+Supabase:
+
 
 Ionic serve: Um die App im Browser zu starten.
 
