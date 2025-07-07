@@ -231,15 +231,16 @@ Die folgenden Benennungskonventionen sind einzuhalten, um eine konsistente Namen
     • auf sinnvolle Namensgebung achten
 
 ### App aufsetzen
-Supabase aufsetzen in der environment.prod.ts:
+#### Supabase aufsetzen in der environment.prod.ts:
 ```
 #Supabase URL
 supabaseUrl="URL_TO_SUPABASE"
+
 #Supabase Anon Key
 supabaseAnonKey="SUPABASE_ANON_KEY"
 ```
 
-Supabase Secrets:
+#### Supabase Secrets in den Einstellugen von Supabase:
 
 Supabase URL “Settings” -> “API”
 
@@ -249,10 +250,10 @@ Ionic serve: Um die App im Browser zu starten.
 
 Emulator Andriod: Um die App in einem Emulator zu starten, ist erforderlich Android Studio installiert zu haben und folgende Befehle im Terminal von VSCode müssen eingegeben werden.
 
-    •	ionic cap add android
-    •	ionic cap open android --> öffnet Android Studio
-    •	Dort kannst du die App auf einem Emulator oder physischen Gerät starten.
-    •	ionic cap sync android --> Aktualisiert das Android-Projekt auf den neusten Stand
+    • ionic cap add android
+    • ionic cap open android --> öffnet Android Studio
+    • Dort kannst du die App auf einem Emulator oder physischen Gerät starten.
+    • ionic cap sync android --> Aktualisiert das Android-Projekt auf den neusten Stand
 
 ## Systemarchitektur
 
