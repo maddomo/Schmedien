@@ -121,6 +121,7 @@ Diese Dokumentation richtet sich an Nutzer, Entwickler und Administratoren, die 
 node version - v23.10.0
 
 ### Projekt Struktur
+```
 
 ├── angular.json
 
@@ -205,6 +206,7 @@ node version - v23.10.0
 ├── tsconfig.json
 
 └── tsconfig.spec.json
+```
 
 ### Projektstandards
 
