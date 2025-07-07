@@ -246,6 +246,10 @@ Supabase URL “Settings” -> “API”
 
 Anon Key “Settings” -> “API”
 
+
+#### Ionic und Emulator:
+
+
 Ionic serve: Um die App im Browser zu starten.
 
 Emulator Andriod: Um die App in einem Emulator zu starten, ist erforderlich Android Studio installiert zu haben und folgende Befehle im Terminal von VSCode müssen eingegeben werden.
