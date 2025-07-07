@@ -17,6 +17,7 @@ Diese Dokumentation richtet sich an Nutzer, Entwickler und Administratoren, die 
 ## Technische Umsetzung
 
 ### Verwendete Technologien
+```
 
 ├── @angular-devkit/build-angular@19.2.12
 
@@ -119,6 +120,7 @@ Diese Dokumentation richtet sich an Nutzer, Entwickler und Administratoren, die 
 └── zone.js@0.15.0
 
 node version - v23.10.0
+```
 
 ### Projekt Struktur
 ```
