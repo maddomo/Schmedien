@@ -227,8 +227,8 @@ Die folgenden Benennungskonventionen sind einzuhalten, um eine konsistente Namen
     • Variablen: lowerCamelCase
     • Komponenten: lowerCase
     • Funktionen: lowerCamelCase
-    • englische Sprache
-    • auf sinnvolle Namensgebung achten
+    • Englische Sprache
+    • Sinnvolle Namensgebung achten
 
 ### App aufsetzen
 #### Supabase aufsetzen in der environment.prod.ts:
