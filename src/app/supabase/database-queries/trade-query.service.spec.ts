@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { TradelistQueryService } from './tradelist-query.service';
+import { TradeQueryService } from './trade-query.service';
 
 describe('TradelistQueryService', () => {
-  let service: TradelistQueryService;
+  let service: TradeQueryService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(TradelistQueryService);
+    service = TestBed.inject(TradeQueryService);
   });
 
   it('should be created', () => {

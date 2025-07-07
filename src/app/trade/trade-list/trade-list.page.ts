@@ -23,7 +23,7 @@ import {
 } from '@ionic/angular/standalone';
 
 import { ChatPage } from '../chat/chat.page';
-import { TradelistQueryService } from 'src/app/supabase/database-queries/tradelist-query.service';
+import { TradeQueryService } from 'src/app/supabase/database-queries/trade-query.service';
 import type { Medium, TradeItem } from 'src/app/types';
 import { OfferUploadPage } from '../offer-upload/offer-upload.page';
 import { Subscription } from 'rxjs';
@@ -79,7 +79,7 @@ export class TradeListPage implements OnInit {
   };
 
   constructor(
-    private tradelistQueryService: TradelistQueryService,
+    private tradelistQueryService: TradeQueryService,
     private modalController: ModalController,
     private authService: AuthService,
     private router: Router

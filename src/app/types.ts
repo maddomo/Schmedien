@@ -33,3 +33,12 @@ type Author = {
   id: number;
   firstname: string;
 };
+
+export type Message = {
+  id: string;
+  created_at: string;
+  text: string;
+  tradeitem_id: string;
+  to_id: string;
+  from_id: string;
+};

@@ -23,7 +23,7 @@ import {
 } from '@ionic/angular/standalone';
 
 import { OfferUploadPage } from '../offer-upload/offer-upload.page';
-import { TradelistQueryService } from 'src/app/supabase/database-queries/tradelist-query.service';
+import { TradeQueryService } from 'src/app/supabase/database-queries/trade-query.service';
 import type { Medium, TradeItem } from 'src/app/types';
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/supabase/auth.service';
@@ -67,7 +67,6 @@ export class MyRequestsPage implements OnInit {
   user: User | null = null;
   private sessionSubscription!: Subscription;
   isSignedin: boolean = false;
-
   tradeList: TradeItem[] = [];
   filteredTradeList: TradeItem[] = [];
   mediaList: Medium[] = [];
@@ -83,7 +82,7 @@ export class MyRequestsPage implements OnInit {
   isLongPress: boolean = false;
 
   constructor(
-    private tradelistQueryService: TradelistQueryService,
+    private tradelistQueryService: TradeQueryService,
     private modalController: ModalController,
     private authService: AuthService,
     private router: Router
