@@ -231,8 +231,19 @@ Die folgenden Benennungskonventionen sind einzuhalten, um eine konsistente Namen
     • auf sinnvolle Namensgebung achten
 
 ### App aufsetzen
-Supabase:
+Supabase aufsetzen in der environment.prod.ts:
+```
+#Supabase URL
+supabaseUrl="URL_TO_SUPABASE"
+#Supabase Anon Key
+supabaseAnonKey="SUPABASE_ANON_KEY"
+```
 
+Supabase Secrets:
+
+Supabase URL “Settings” -> “API”
+
+Anon Key “Settings” -> “API”
 
 Ionic serve: Um die App im Browser zu starten.
 
