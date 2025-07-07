@@ -11,6 +11,8 @@ import {
   IonButton,
   IonButtons,
   IonTextarea,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { ModalController, NavParams } from '@ionic/angular';
 import { AfterViewInit, ViewChild } from '@angular/core';
@@ -21,6 +23,8 @@ import { AfterViewInit, ViewChild } from '@angular/core';
   styleUrls: ['./chat.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonTextarea,
     IonButtons,
     IonButton,

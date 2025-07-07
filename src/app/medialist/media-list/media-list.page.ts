@@ -15,7 +15,6 @@ import {
   IonList,
   IonItem,
   IonLabel,
-  IonButtons,
   IonButton,
   IonIcon,
   IonSearchbar,
@@ -28,9 +27,10 @@ import {
   IonCardContent,
   IonFab,
   IonFabButton,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
-import { compileDeclareInjectableFromMetadata } from '@angular/compiler';
 
 interface MediaItem {
   id: string;
@@ -46,6 +46,8 @@ interface MediaItem {
   styleUrls: ['./media-list.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonFabButton,
     IonFab,
     IonCardContent,
@@ -59,7 +61,6 @@ interface MediaItem {
     IonSearchbar,
     IonIcon,
     IonButton,
-    IonButtons,
     IonItem,
     IonList,
     IonContent,
@@ -70,6 +71,10 @@ interface MediaItem {
     FormsModule,
   ],
 })
+
+/*
+ * Diese Seite ist für die Erstellung und das Anzeigen der Listen zuständig
+ */
 export class MediaListPage implements OnInit {
   session: any = null;
   showSearchbar = false;
@@ -115,7 +120,7 @@ export class MediaListPage implements OnInit {
       this.isEmpty = true;
     }
   }
-
+  //userdaten laden
   async loadUserData() {
     const { data, error } = await this.authService.session();
     if (error) throw error;
@@ -124,28 +129,28 @@ export class MediaListPage implements OnInit {
     this.listItems = await this.mediaListQuery.getList(this.userid);
     this.isEmpty = this.listItems.length === 0;
   }
-
+  //userdaten löschen
   clearUserData() {
     this.listItems = [];
     this.session = null;
     this.userid = '';
   }
-
+  //suchleiste anzeigen
   showSearchbarClick() {
     this.showSearchbar = true;
   }
-
+  //suchleiste schließen
   closeSearchbarClick() {
     this.showSearchbar = false;
     this.searchText = '';
   }
-
+  //zur Liste navigieren
   goToDetails(id: string, name: string) {
     this.router.navigate(['media-list-details', { id: id }], {
       queryParams: { name: name },
     });
   }
-
+  //die gesuchten Listen bekommen
   get filteredLists(): MediaItem[] {
     const term = this.searchText.toLowerCase().trim();
     if (!term) {
@@ -183,7 +188,7 @@ export class MediaListPage implements OnInit {
     });
     await alert.present();
   }
-
+  //Liste hinzufügen
   async addList() {
     const alert = await this.alertCtrl.create({
       header: 'Erstelle deine Liste',
@@ -233,8 +238,26 @@ export class MediaListPage implements OnInit {
     });
     await alert.present();
   }
-
+  //zum Login navigieren falls nicht angemeldet
   goToLogin() {
     this.router.navigate(['signup']);
+  }
+  //Seite per runerzeihen refreshen
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadUserData();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }

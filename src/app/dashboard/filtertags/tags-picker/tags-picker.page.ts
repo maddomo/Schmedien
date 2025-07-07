@@ -10,10 +10,20 @@ import {
   IonIcon,
   IonTitle,
   IonButtons,
-  IonBackButton,
 } from '@ionic/angular/standalone';
 import { FilterService } from '../filter.service';
 import { ModalController } from '@ionic/angular';
+
+/**
+ * TagsPickerPage-Komponente
+ *
+ * Diese Komponente wird im Dashboard verwendet, um die Inhalte anhand von Tags zu filtern.
+ * Der Benutzer hat die Möglichkeit, spezifische Tags auszuwählen, die entweder Büchern
+ * oder Filmen & Serien zugeordnet sind.
+ *
+ * Die Auswahl erfolgt über eine modale Ansicht (ModalController), die bei Bestätigung
+ * die gewählten Tags an die aufrufende Komponente zurückgibt.
+ */
 
 @Component({
   selector: 'app-tags-picker',
@@ -21,7 +31,6 @@ import { ModalController } from '@ionic/angular';
   styleUrls: ['./tags-picker.page.scss'],
   standalone: true,
   imports: [
-    IonBackButton,
     IonButtons,
     IonTitle,
     IonContent,
@@ -36,11 +45,14 @@ import { ModalController } from '@ionic/angular';
 })
 export class TagsPickerPage implements OnInit {
   filterSearchVisible = false;
+  genresVisible = false;
   #filterSearchBar: IonSearchbar | undefined;
-  filteredTagsList: String[] = [];
-  tagsList: String[] = [];
-  tagsSelectionList: String[] = [];
-  selectedTypes: Set<number> = new Set();
+  filteredTagsList: string[] = [];
+  tagsList: string[] = [];
+  tagsSelectionList: string[] = [];
+  selectedTypes: Set<string> = new Set();
+  showAllTags = false;
+  visibleTags: string[] = [];
 
   @ViewChild('filterSearchBar', { static: false }) filterSearchBar!:
     | IonSearchbar
@@ -50,49 +62,71 @@ export class TagsPickerPage implements OnInit {
     private filterService: FilterService
   ) {}
 
-  ngOnInit() {
-    this.tagsList = this.filterService.findAll();
+  async ngOnInit() {
+    const allTags = await this.filterService.findAll();
+    this.tagsList = [...new Set(allTags)]
+      .filter((tag) => tag && tag.trim() !== '{}')
+      .sort((a, b) => a.localeCompare(b));
     this.filteredTagsList = [...this.tagsList];
+    this.updateVisibleTags();
   }
+
   toggleSearchbar() {
     this.filterSearchVisible = !this.filterSearchVisible;
     setTimeout(() => {
       this.filterSearchBar?.setFocus();
     }, 100);
   }
+  /** Schließt das Modal und gibt die ausgewählten Tags an die aufrufende Komponente zurück */
   public dismissWithModule() {
-    const tags: String[] = this.selectionReturn();
-    this.modalController.dismiss(tags);
+    const tags: string[] = this.selectionReturn();
+    const types: string[] = Array.from(this.selectedTypes);
+    this.modalController.dismiss({ tags, types });
   }
+
+  /** Schließt das Modal, ohne Daten zurückzugeben (z. B. bei Abbruch) */
 
   public goBack() {
     this.modalController.dismiss();
   }
+  /**
+   * Führt eine Filterung der Tags basierend auf der Benutzereingabe durch.
+   * Diese Methode wird aufgerufen, wenn der Benutzer etwas in die Suchleiste eingibt.
+   *
+   * @param event - Das Eingabeereignis aus der Suchleiste.
+   */
 
-  doFilterSearch(event: any) {
+  async doFilterSearch(event: any) {
     const query = (event.target.value || '').toLowerCase().trim();
 
+    const allTags = await this.filterService.findAll();
+
     if (!query) {
-      this.filteredTagsList = this.filterService.findAll();
+      this.filteredTagsList = allTags;
+      this.updateVisibleTags();
       return;
     }
 
-    this.filteredTagsList = this.filterService
-      .findAll()
-      .filter((tag) => tag.toLowerCase().includes(query));
+    this.filteredTagsList = allTags.filter((tag) =>
+      tag.toLowerCase().includes(query)
+    );
+    this.updateVisibleTags();
   }
 
   cancelFilterSearch() {
     this.modalController.dismiss(null);
   }
-  resetFilterSearch() {
-    if (this.filteredTagsList.length === this.filterService.findAll().length) {
+  async resetFilterSearch() {
+    const allTags = await this.filterService.findAll();
+
+    if (this.filteredTagsList.length === allTags.length) {
       this.modalController.dismiss(null);
     } else {
-      this.filteredTagsList = this.filterService.findAll();
+      this.filteredTagsList = allTags;
+      this.updateVisibleTags();
     }
   }
-  selection(tag: String) {
+  selection(tag: string) {
     const index = this.tagsSelectionList.indexOf(tag);
 
     if (index === -1) {
@@ -101,24 +135,76 @@ export class TagsPickerPage implements OnInit {
       this.tagsSelectionList.splice(index, 1);
     }
   }
-  selectionReturn(): String[] {
+
+  /**
+   * Die Methode `selectionReturn()` gibt die aktuell ausgewählten Tags zurück.
+   */
+  selectionReturn(): string[] {
     return this.tagsSelectionList;
   }
-  tagFilterByType(i: number) {
+
+  /**
+   * Filtert die angezeigten Tags je nach ausgewähltem Medientyp (Buch oder Film/Serie).
+   *
+   * @param i - Der ausgewählte Typ:
+   *            0 steht für "Buch",
+   *            1 steht für "Film & Serie".
+   *
+   * - Die Methode merkt sich die Auswahl im Set `selectedTypes`.
+   * - Wenn keine oder beide Typen ausgewählt sind, werden alle Tags angezeigt.
+   * - Ist nur "Film & Serie" (1) ausgewählt, werden entsprechende Tags angezeigt.
+   * - In allen anderen Fällen (nur Buch) werden nur Buch-Tags angezeigt.
+   */
+  async tagFilterByType(i: string) {
     if (this.selectedTypes.has(i)) {
       this.selectedTypes.delete(i);
     } else {
       this.selectedTypes.add(i);
     }
-    if (this.selectedTypes.size === 0 || this.selectedTypes.size === 2) {
-      this.filteredTagsList = this.filterService.findAll();
-      return;
-    } else if (this.selectedTypes.has(1) && this.selectedTypes.size === 1) {
-      this.filteredTagsList = this.filterService.findFilmSeriesTags();
-      return;
-    } else {
-      this.filteredTagsList = this.filterService.findBookTags();
+
+    if (this.selectedTypes.size === 0) {
+      this.genresVisible = false;
+      const allTags = await this.filterService.findAll();
+      this.filteredTagsList = [...new Set(allTags)]
+        .filter((tag) => tag && tag.trim() !== '{}')
+        .sort((a, b) => a.localeCompare(b));
+      this.updateVisibleTags();
       return;
     }
+
+    this.genresVisible = true;
+
+    let allTags: string[] = [];
+
+    if (this.selectedTypes.has('Buch')) {
+      const bookTags = await this.filterService.findBookTags();
+      allTags.push(...bookTags);
+    }
+
+    if (this.selectedTypes.has('Film')) {
+      const movieTags = await this.filterService.findMovieTags();
+      allTags.push(...movieTags);
+    }
+
+    if (this.selectedTypes.has('Serie')) {
+      const seriesTags = await this.filterService.findSeriesTags();
+      allTags.push(...seriesTags);
+    }
+
+    this.filteredTagsList = [...new Set(allTags)]
+      .filter((tag) => tag && tag.trim() !== '{}')
+      .sort((a, b) => a.localeCompare(b));
+    this.updateVisibleTags();
+  }
+
+  toggleShowAllTags() {
+    this.showAllTags = !this.showAllTags;
+    this.updateVisibleTags();
+  }
+
+  updateVisibleTags() {
+    this.visibleTags = this.showAllTags
+      ? this.filteredTagsList
+      : this.filteredTagsList.slice(0, 10);
   }
 }

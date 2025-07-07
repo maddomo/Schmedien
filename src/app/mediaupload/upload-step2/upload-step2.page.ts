@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { EdgefunctionUploadService } from '../edgefunction-upload.service';
 import { FormsModule, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import {
@@ -14,11 +14,11 @@ import {
   IonCard,
   IonIcon,
   IonButtons,
-  IonBackButton,
   IonText,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { UploadDataService } from '../upload-data.service';
+import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-upload-step2',
   templateUrl: './upload-step2.page.html',
@@ -26,7 +26,6 @@ import { UploadDataService } from '../upload-data.service';
   standalone: true,
   imports: [
     IonText,
-    IonBackButton,
     IonButtons,
     IonIcon,
     IonCard,
@@ -43,6 +42,10 @@ import { UploadDataService } from '../upload-data.service';
     IonTextarea,
   ],
 })
+
+/*
+ * Letzte Uploadseite, speichert das Medium in der DB
+ */
 export class UploadStep2Page implements OnInit {
   form: FormGroup;
 
@@ -59,8 +62,10 @@ export class UploadStep2Page implements OnInit {
 
   constructor(
     private router: Router,
+    private route: ActivatedRoute,
     private dataService: UploadDataService,
-    private edgeFunctionUploadService: EdgefunctionUploadService
+    private edgeFunctionUploadService: EdgefunctionUploadService,
+    private location: Location
   ) {
     this.form = this.dataService.form4;
   }
@@ -68,13 +73,28 @@ export class UploadStep2Page implements OnInit {
   ngOnInit() {}
 
   ionViewWillEnter() {
-    this.typestep = this.dataService.getAllData().typestep || {};
-    this.description = this.dataService.getAllData().description || {};
-    this.author = this.dataService.getAllData().author || {};
-    this.tags = this.dataService.getAllData().tags || {};
-    this.year = this.dataService.getAllData().year || {};
-    this.image = this.dataService.getAllData().image || {};
-    this.title = this.dataService.getAllData().title || {};
+    this.route.queryParams.subscribe((params) => {
+      const data = this.dataService.getAllData();
+
+      this.typestep = params['typestep'] ?? data.typestep ?? '';
+      this.description = params['description'] ?? data.description ?? '';
+      this.author = params['author'] ?? data.author ?? '';
+      this.tags = params['tags'] ?? data.tags ?? '';
+      this.year = params['year'] ?? data.year ?? '';
+      this.image = params['image'] ?? data.image ?? '';
+      this.title = params['title'] ?? data.title ?? '';
+
+      // Optional: Formulare mit den Werten aus Variablen füllen
+      this.dataService.form1.patchValue({ type: this.typestep });
+      this.dataService.form2.patchValue({ title: this.title });
+      this.dataService.form3.patchValue({
+        author: this.author,
+        year: this.year,
+        tags: this.tags,
+        description: this.description,
+        image: this.image,
+      });
+    });
   }
 
   async submit() {
@@ -107,8 +127,10 @@ export class UploadStep2Page implements OnInit {
     }
   }
 
-  back() {
-    this.router.navigate(['search-media']);
+  goBack() {
+    this.form.get('rating')?.reset();
+    this.form.get('ratingStars')?.reset();
+    this.location.back();
   }
 
   setRating(value: number) {

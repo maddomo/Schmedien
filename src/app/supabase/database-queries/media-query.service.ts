@@ -35,4 +35,47 @@ export class MediaQueryService {
 
     return tagsArray;
   }
+
+  async getAllMovieTags() {
+    const { data, error } = await this.supabase
+      .from('all_tags_with_type')
+      .select('tag')
+      .eq('mediatype', 'Film')
+      .order('tag', { ascending: true });
+
+    if (error) throw error;
+    return data.map((item) => item.tag);
+  }
+
+  async getAllSeriesTags() {
+    const { data, error } = await this.supabase
+      .from('all_tags_with_type')
+      .select('tag')
+      .eq('mediatype', 'Serie')
+      .order('tag', { ascending: true });
+
+    if (error) throw error;
+    return data.map((item) => item.tag);
+  }
+
+  async getAllBookTags() {
+    const { data, error } = await this.supabase
+      .from('all_tags_with_type')
+      .select('tag')
+      .eq('mediatype', 'Buch')
+      .order('tag', { ascending: true });
+
+    if (error) throw error;
+    return data.map((item) => item.tag);
+  }
+
+  async getAllTags() {
+    const { data, error } = await this.supabase
+      .from('all_tags_with_type')
+      .select('tag')
+      .order('tag', { ascending: true });
+
+    if (error) throw error;
+    return data.map((item) => item.tag);
+  }
 }

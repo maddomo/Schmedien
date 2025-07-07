@@ -1,0 +1,126 @@
+.image-container {
+  position: relative;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 20px;
+  width: 200px;
+  height: 330px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.card-list-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.medium_title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 22px;
+  font-weight: normal;
+}
+.card-list-stars {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: 15%;
+}
+
+.stars {
+  font-size: 20px;
+  color: gold;
+}
+
+.ion-padding {
+  margin-top: 5px;
+  border-radius: 12px;
+  margin-right: 10%;
+  margin-left: 10%;
+  padding-top: 0;
+  align-items: center;
+  background-color: var(--ion-color-black);
+}
+
+.valuation {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+ion-list {
+  padding-bottom: 20px;
+}
+ion-icon {
+  font-size: 24px;
+}
+
+.rez {
+  font-weight: 600;
+  font-size: 18px;
+  background: none;
+}
+
+.review_body {
+  border: 0.9px solid var(--ion-color-medium);
+  border-radius: 8px;
+  font-size: 16px;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  height: 160px;
+  overflow-y: auto;
+  background-color: transparent;
+}
+
+.card-list-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.save_btn {
+  display: flex;
+  justify-content: center;
+  width: 50%;
+  align-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  height: 20px;
+}
+
+@media (prefers-color-scheme: light) {
+  .ion-padding {
+    margin-top: 5px;
+    border-radius: 12px;
+    margin-right: 10%;
+    margin-left: 10%;
+    padding-top: 0;
+    align-items: center;
+    background-color: transparent;
+  }
+  .medium_title {
+    font-weight: 900;
+    font-size: 18px;
+    background: none;
+  }
+}

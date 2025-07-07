@@ -1,9 +1,18 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/"></ion-back-button>
+      <ion-button slot="start" (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
     </ion-buttons>
     <ion-title>Hochladen</ion-title>
+    <ion-button slot="end" fill="clear">
+        <ion-icon
+        class="searchIcon"
+        slot="icon-only"
+        color="dark"
+        ></ion-icon>
+  </ion-button>
   </ion-toolbar>
 </ion-header>
 
@@ -57,7 +66,11 @@
   </div>
 </ion-content>
 <ion-footer
-  ><ion-button [disabled]="!session" expand="block" (click)="next()"
+  ><ion-button
+    class="next_btn"
+    [disabled]="!session"
+    expand="block"
+    (click)="next()"
     >Weiter</ion-button
   ></ion-footer
 >

@@ -94,7 +94,7 @@
 }
 
 .head {
-  width: 98%;
+  width: 100%;
 }
 
 .emptyFilteredList {
@@ -143,6 +143,7 @@
   text-overflow: ellipsis;
   overflow-x: auto; /* horizontal scroll aktivieren */
   width: auto;
+  padding-bottom: 8px;
 }
 
 .tag {
@@ -159,6 +160,7 @@
   height: 34px;
   flex-direction: row;
   gap: 5px;
+  white-space: nowrap;
 }
 .remove-icon {
   font-size: 1rem;
@@ -286,4 +288,18 @@
 }
 ion-header {
   width: 102%;
+}
+ion-refresher {
+  --ion-refresher-background: transparent;
+  height: 80px;
+}
+
+ion-refresher-content {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  --color: var(--ion-color-primary);
 }

@@ -1,3 +1,4 @@
+// Diese Seite ermöglicht es dem Nutzer, persönliche Daten, Passwort, E-Mail und Profilbild zu verwalten.
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +11,6 @@ import {
   IonButton,
   IonButtons,
   IonBackButton,
-  IonLabel,
   IonInput,
   IonGrid,
   IonRow,
@@ -18,6 +18,8 @@ import {
   IonModal,
   IonText,
   IonInputPasswordToggle,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { Router } from '@angular/router';
@@ -29,6 +31,8 @@ import { ImageService } from 'src/app/supabase/image.service';
   styleUrls: ['./usersettings.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonText,
     IonModal,
     IonToast,
@@ -67,39 +71,19 @@ export class UsersettingsPage implements OnInit {
     private router: Router,
     private imageService: ImageService
   ) {
-    this.authService
-      .getUser()
-      .then((user) => {
-        if (!user) {
-          // If a client still somehow manages to navigate here without being logged in, redirect them to the signup page.
-          this.router.navigate(['/signup']);
-          return;
-        }
-        this.userId = user.id;
-        this.username = user.user_metadata['username'] || '';
-        this.firstname = user.user_metadata['firstname'] || '';
-        this.lastname = user.user_metadata['lastname'] || '';
-        this.email = user.email || '';
-        this.imageService.getImageUrl(this.userId).then((url) => {
-          this.profileImageUrl = url;
-        });
-      })
-      .catch((error) => {
-        this.toastMessage = 'Fehler beim Laden der Benutzerdaten';
-        this.setOpen(true);
-      });
+    this.loadUserData();
   }
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;
   }
   changePersonalData() {
-    // Clear previous errors
+    // Vorherige Fehler löschen
     this.errors.clear();
-    // Check if username is empty
+    // Prüfen, ob der Nutzername leer ist
     if (!this.username.trim()) {
       this.errors.set('usernameEmpty', 'Der Nutzername darf nicht leer sein');
     }
-    // If no errors, proceed with personal data change
+    // Wenn keine Fehler vorhanden sind, mit der Aktualisierung der Daten fortfahren
     if (this.errors.size === 0) {
       this.authService
         .changePersonalData(this.username, this.firstname, this.lastname)
@@ -121,9 +105,9 @@ export class UsersettingsPage implements OnInit {
   }
 
   changePassword() {
-    // Clear previous errors
+    // Vorherige Fehler löschen
     this.errors.clear();
-    // Check if password is too short
+    // Prügen, ob das Passwort zu kurz ist
     if (this.password.length < 8) {
       this.errors.set(
         'passwordTooShort',
@@ -131,14 +115,14 @@ export class UsersettingsPage implements OnInit {
       );
     }
 
-    // Check if passwords match
+    // Prüfen, ob die Passwörter übereinstimmen
     if (this.password !== this.passwordConfirm) {
       this.errors.set(
         'passwordNotMatching',
         'Die Passwörter stimmen nicht überein'
       );
     }
-    // If no errors, proceed with password change
+    // Wenn keine Fehler vorhanden sind, mit der Aktualisierung des Passworts fortfahren
     if (this.errors.size === 0) {
       this.authService
         .changePassword(this.password)
@@ -159,9 +143,9 @@ export class UsersettingsPage implements OnInit {
     }
   }
   changeEmail() {
-    // Clear previous errors
+    // Vorherige Fehler löschen
     this.errors.clear();
-    // Check if email is empty
+    // Prüfen, ob die neue E-Mail-Adresse leer ist oder ungültig ist
     if (!this.newEmail.trim()) {
       this.errors.set('email', 'Die E-Mail-Adresse darf nicht leer sein');
     } else if (!this.newEmail.includes('@')) {
@@ -170,7 +154,7 @@ export class UsersettingsPage implements OnInit {
     if (this.newEmail === this.email) {
       this.errors.set('email', 'Die E-Mail-Adresse ist bereits aktuell');
     }
-    // If no errors, proceed with email change
+    // Wenn keine Fehler vorhanden sind, mit der Aktualisierung der E-Mail-Adresse fortfahren
     if (this.errors.size === 0) {
       this.authService
         .changeEmail(this.email)
@@ -214,17 +198,55 @@ export class UsersettingsPage implements OnInit {
           }
           this.toastMessage = 'Profilbild erfolgreich hochgeladen!';
           this.setOpen(true);
-          // Fetch the updated image URL and force a refresh
+          // Die aktualisierte Bild-URL abrufen und ein Aktualisieren erzwingen
           this.imageService.getImageUrl(this.userId).then((url) => {
-            this.profileImageUrl = `${url}?t=${new Date().getTime()}`; // Append a timestamp to force refresh
+            this.profileImageUrl = `${url}?t=${new Date().getTime()}`; // Einen Zeitstempel anhängen, um ein Aktualisieren zu erzwingen
           });
           setTimeout(() => {
-            // Clear the image after upload
+            // Bild nach dem Hochladen zurücksetzen
             this.imageToUpload = undefined;
           }, 500);
         });
     }
   }
 
+  async loadUserData() {
+    try {
+      const user = await this.authService.getUser();
+      if (!user) {
+        this.router.navigate(['/signup']);
+        return;
+      }
+
+      this.userId = user.id;
+      this.username = user.user_metadata['username'] || '';
+      this.firstname = user.user_metadata['firstname'] || '';
+      this.lastname = user.user_metadata['lastname'] || '';
+      this.email = user.email || '';
+
+      const url = await this.imageService.getImageUrl(this.userId);
+      this.profileImageUrl = url;
+    } catch (error) {
+      this.toastMessage = 'Fehler beim Laden der Benutzerdaten';
+      this.setOpen(true);
+    }
+  }
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadUserData();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
   ngOnInit() {}
 }

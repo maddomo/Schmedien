@@ -11,6 +11,13 @@
   }
 }
 
+.tb{
+  height:50px;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .description-scroll {
   max-height: 150px;
   overflow-y: auto;

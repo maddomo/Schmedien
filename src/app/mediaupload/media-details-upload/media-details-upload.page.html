@@ -1,9 +1,18 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/search-media"></ion-back-button>
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
     </ion-buttons>
     <ion-title>Hochladen</ion-title>
+    <ion-button slot="end" fill="clear">
+      <ion-icon
+        class="searchIcon"
+        slot="icon-only"
+        color="dark"
+       ></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
@@ -109,5 +118,5 @@
   </form>
 </ion-content>
 <ion-footer
-  ><ion-button expand="block" (click)="next()">Weiter</ion-button></ion-footer
+  ><ion-button class ="moritz" expand="block" (click)="next()">Weiter</ion-button></ion-footer
 >

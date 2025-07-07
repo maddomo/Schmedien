@@ -1,3 +1,5 @@
+// Diese Seite ermöglicht die Anmeldung per E-Mail und Passwort mit Validierung und Weiterleitung bei Erfolg.
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,17 +39,17 @@ export class SigninPage implements OnInit {
   constructor(private router: Router, private authService: AuthService) {}
   async signIn() {
     this.errors.clear();
-    // Check if email is empty
+    // Prüfen, ob die E-Mail-Adresse leer ist
     if (!this.email.trim()) {
       this.errors.set('emailEmpty', 'Die Email-Adresse darf nicht leer sein');
     }
 
-    // Check if password is empty
+    // Prüfen, ob das Passwort leer ist
     if (!this.password.trim()) {
       this.errors.set('passwordEmpty', 'Das Passwort darf nicht leer sein');
     }
 
-    // If no errors, proceed with sign-in
+    // Wenn keine Fehler vorhanden sind, mit Anmeldung fortfahren
     if (this.errors.size === 0) {
       await this.authService
         .signInWithEmail(this.email, this.password)
@@ -73,10 +75,10 @@ export class SigninPage implements OnInit {
     this.router.navigate(['signup']);
   }
   ngOnInit() {
-    // Ensure the user is not logged in when they reach the sign-in page
+    // Sicherstellen, dass der Benutzer nicht eingeloggt ist, wenn die Seite geladen wird
     this.authService.session().then((resp) => {
       if (resp.data.session) {
-        // If the user is already logged in, redirect them to the home page
+        // Wenn der Benutzer bereits eingeloggt ist, zur Dashboard-Liste navigieren
         this.router.navigate(['dashboard-list']);
       }
     });

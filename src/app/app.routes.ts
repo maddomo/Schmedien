@@ -102,6 +102,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'review-edit',
+    loadComponent: () =>
+      import('./reviewdetails/review-edit/review-edit.page').then(
+        (m) => m.ReviewEditPage
+      ),
+  },
+  {
     path: 'select-type',
     loadComponent: () =>
       import('./mediaupload/select-type/select-type.page').then(

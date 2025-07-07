@@ -1,9 +1,18 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/select-type"></ion-back-button>
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
     </ion-buttons>
     <ion-title>Hochladen</ion-title>
+    <ion-button slot="end" fill="clear">
+        <ion-icon
+        class="searchIcon"
+        slot="icon-only"
+        color="dark"
+        ></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 

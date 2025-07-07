@@ -47,6 +47,12 @@ ion-searchbar {
 }
 
 .btn-save {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 1000;
+
   display: block;
   margin: 24px auto; // zentriert horizontal
   padding: 10px 24px;
@@ -69,15 +75,6 @@ ion-searchbar {
   }
 }
 
-.search-button {
-  --color: #9838ff; // Icon- und Textfarbe
-  --background: transparent; // optional: kein Hintergrund
-  --box-shadow: none; // optional: keine Schatten
-
-  ion-icon {
-    font-size: 24px; // optional: Icon-Größe
-  }
-}
 .header-text {
   padding-left: 10px;
   color: var(--text-color-default);
@@ -93,7 +90,7 @@ ion-searchbar {
 .type-btn {
   background: white;
   color: #444;
-  border-color: #9838ff;
+  border-color: var(--ion-color-primary);
   border-radius: 16px;
   padding: 6px 12px;
   font-weight: 500;
@@ -108,13 +105,32 @@ ion-searchbar {
   }
 
   &.type-btn.selected {
-    background-color: #9838ff;
+    background-color: var(--ion-color-primary);
     color: white;
-    border-color: #9838ff;
+    border-color: var(--ion-color-primary);
   }
 }
 .type-btn-row {
   display: flex;
   flex-direction: row;
   gap: 20px;
+}
+
+.show-all-button {
+  background: none;
+  border: none;
+  color: var(--ion-color-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.show-all-button:hover {
+  opacity: 0.8;
+}
+
+.footer-save-button {
+  --background: transparent;
+  padding: 0.5rem;
 }

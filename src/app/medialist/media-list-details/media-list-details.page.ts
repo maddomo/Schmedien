@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, HostListener } from '@angular/core';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LongPressDirective } from 'src/app/components/longPress';
 import {
@@ -8,7 +8,6 @@ import {
   IonTitle,
   IonToolbar,
   IonButtons,
-  IonBackButton,
   IonGrid,
   IonRow,
   IonCol,
@@ -16,6 +15,8 @@ import {
   IonIcon,
   IonSearchbar,
   IonToast,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import { MedialistListQuerieService } from 'src/app/supabase/database-queries/medialist-list-query.service';
 import { MediaCardComponent } from 'src/app/components/card/media-card/media-card.component';
@@ -39,19 +40,21 @@ interface Medium {
   Review?: Review;
   picurl?: string;
 }
+
 @Component({
   selector: 'app-media-list-details',
   templateUrl: './media-list-details.page.html',
   styleUrls: ['./media-list-details.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonToast,
     IonIcon,
     IonButton,
     IonCol,
     IonRow,
     IonGrid,
-    IonBackButton,
     IonButtons,
     IonContent,
     IonHeader,
@@ -65,6 +68,10 @@ interface Medium {
     LongPressDirective,
   ],
 })
+
+/*
+ * Diese Seite zeigt den Inhalt der Listen an
+ */
 export class MediaListDetailsPage implements OnInit {
   listName: string;
   listId: string | null;
@@ -79,7 +86,8 @@ export class MediaListDetailsPage implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private mediaListQuery: MedialistListQuerieService,
-    private router: Router
+    private router: Router,
+    private location: Location
   ) {
     this.listId = '';
     this.listName = '';
@@ -92,7 +100,7 @@ export class MediaListDetailsPage implements OnInit {
   async ionViewWillEnter() {
     this.loadData();
   }
-
+  //Listeninhalte laden
   async loadData() {
     this.route.queryParams.subscribe((params) => {
       this.listName = params['name'];
@@ -116,7 +124,7 @@ export class MediaListDetailsPage implements OnInit {
       this.isLoading = false;
     }
   }
-
+  //Einzelne Karte mit Informationen bekommen
   getMediaData() {
     return (
       this.cardItem.map((medium) => ({
@@ -149,6 +157,10 @@ export class MediaListDetailsPage implements OnInit {
     this.searchText = '';
   }
 
+  goBack() {
+    this.location.back();
+  }
+
   getfilteredLists(): any[] {
     const term = this.searchText.toLowerCase().trim();
     if (!term) {
@@ -166,7 +178,7 @@ export class MediaListDetailsPage implements OnInit {
     }
     this.router.navigate(['media-details', { id: id }]);
   }
-
+  //Liste teilen
   shareList() {
     Share.canShare().then((canShare) => {
       if (canShare.value) {
@@ -186,7 +198,7 @@ export class MediaListDetailsPage implements OnInit {
   setOpen(isOpen: boolean) {
     this.isToastOpen = isOpen;
   }
-
+  //Zum löschen der Karten
   toggleSelection(id: string, event: Event) {
     if (!this.isLongPress) {
       return;
@@ -217,7 +229,7 @@ export class MediaListDetailsPage implements OnInit {
 
       console.log('Hier ist alles super', result);
       this.ngOnInit();
-      this.selectedCardIds = [];
+      this.exitSelection();
     } catch (error) {
       console.error('Hier ist nichts super', error);
     }
@@ -232,5 +244,23 @@ export class MediaListDetailsPage implements OnInit {
   exitSelection() {
     this.isLongPress = false;
     this.selectedCardIds = [];
+  }
+
+  async doRefresh(event: any) {
+    const minTime = this.delay(1000);
+    const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
+
+    try {
+      const load = this.loadData();
+
+      await Promise.race([Promise.all([load, minTime]), maxTime]);
+    } catch (error) {
+      console.error('Fehler beim Aktualisieren der Reviews:', error);
+    } finally {
+      event.target.complete();
+    }
+  }
+  delay(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }

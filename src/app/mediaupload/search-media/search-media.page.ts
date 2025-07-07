@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UploadDataService } from '../upload-data.service';
 import { MediaSearchService } from '../media-search.service';
@@ -18,7 +18,6 @@ import {
   IonTitle,
   IonToolbar,
   IonButtons,
-  IonBackButton,
   IonFooter,
   IonButton,
   IonItem,
@@ -26,6 +25,7 @@ import {
   IonInput,
   IonText,
   IonList,
+  IonIcon,
 } from '@ionic/angular/standalone';
 
 @Component({
@@ -34,6 +34,7 @@ import {
   styleUrls: ['./search-media.page.scss'],
   standalone: true,
   imports: [
+    IonIcon,
     IonList,
     IonText,
     IonLabel,
@@ -41,7 +42,6 @@ import {
     IonButton,
     IonFooter,
     ReactiveFormsModule,
-    IonBackButton,
     IonButtons,
     IonContent,
     IonHeader,
@@ -52,6 +52,10 @@ import {
     IonInput,
   ],
 })
+
+/*
+ * Upload-Seite auf der man das Buch, die Serie oder den Film sucht und auswählt
+ */
 export class SearchMediaPage implements OnInit {
   @ViewChild('titleInput', { static: false }) titleInput!: IonInput;
   form: FormGroup;
@@ -63,7 +67,8 @@ export class SearchMediaPage implements OnInit {
     private router: Router,
     private dataService: UploadDataService,
     private mediaSearch: MediaSearchService,
-    private edgeMovieApi: EdgefunctionUploadService
+    private edgeMovieApi: EdgefunctionUploadService,
+    private location: Location
   ) {
     this.form = this.dataService.form2;
   }
@@ -75,6 +80,7 @@ export class SearchMediaPage implements OnInit {
     this.getSuggestions();
   }
 
+  //Bücher, Filme und Serien vorschlagen bei Einabe
   getSuggestions() {
     const type = this.dataService.formData['typestep'];
     if (type === 'Buch') {
@@ -191,6 +197,11 @@ export class SearchMediaPage implements OnInit {
         }
       });
     }
+  }
+
+  goBack() {
+    this.form.get('title')?.reset();
+    this.location.back();
   }
 
   next() {

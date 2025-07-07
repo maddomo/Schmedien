@@ -1,5 +1,5 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar class="tb">
     <ion-buttons slot="start">
       <ion-button (click)="goBack()">
         <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
@@ -42,12 +42,26 @@
 
     <ion-item>
       <ion-label>
+        <h2>Genre</h2>
+        <p>{{media.genre}}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
         <h2>Bewertung</h2>
-        <div class="card-list-stars">
-          @for (i of [0, 1, 2, 3, 4]; track i) {
-          <ion-icon [name]="'star-outline'" class="stars"></ion-icon>
-          }
-        </div>
+        @if(averageRating !== null){
+          <div class="card-list-stars">
+            @for (i of [0, 1, 2, 3, 4]; track i) {
+              <ion-icon
+                [name]="i < averageRating ? 'star' : 'star-outline'"
+                class="stars">
+              </ion-icon>
+            }
+          </div>
+        }@else{
+          <p>Noch keine Bewertung vorhanden</p>
+        }
       </ion-label>
     </ion-item>
     <ion-item>

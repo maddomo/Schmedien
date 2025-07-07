@@ -1,3 +1,4 @@
+// Diese Seite ermöglicht die Registrierung mit Validierung.
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -51,17 +52,17 @@ export class SignupPage implements OnInit {
   async signUp() {
     this.errors.clear();
 
-    // Check if username is empty
+    // Prüfen, ob der Nutzername leer ist
     if (!this.email.trim()) {
       this.errors.set('usernameEmpty', 'Der Nutzername darf nicht leer sein');
     }
 
-    // Check if email is empty
+    // Prüen, ob die E-Mail-Adresse leer ist
     if (!this.email.trim()) {
       this.errors.set('emailEmpty', 'Die Email-Adresse darf nicht leer sein');
     }
 
-    // Check if email is valid
+    // Prüfen, ob die E-Mail-Adresse gültig ist
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (this.email && !emailRegex.test(this.email)) {
       this.errors.set(
@@ -70,12 +71,12 @@ export class SignupPage implements OnInit {
       );
     }
 
-    // Check if password is empty
+    // Prüfen, ob das Passwort leer ist
     if (!this.password.trim()) {
       this.errors.set('passwordEmpty', 'Das Passwort darf nicht leer sein');
     }
 
-    // Check if password is too short
+    // Prüfen, ob das Passwort mindestens 8 Zeichen lang ist
     if (this.password.length < 8) {
       this.errors.set(
         'passwordTooShort',
@@ -83,7 +84,7 @@ export class SignupPage implements OnInit {
       );
     }
 
-    // Check if passwords match
+    // Prüfen, ob die Passwörter übereinstimmen
     if (this.password !== this.passwordConfirm) {
       this.errors.set(
         'passwordNotMatching',
@@ -91,7 +92,7 @@ export class SignupPage implements OnInit {
       );
     }
 
-    // If no errors, proceed with sign-up
+    // Wenn keine Fehler vorhanden sind, mit der Registrierung fortfahren
     if (this.errors.size === 0) {
       await this.authService
         .signUpNewUser(this.email, this.password, {
