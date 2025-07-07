@@ -6,11 +6,11 @@ Schmedien ist eine mobile Web-Applikation zur Verwaltung verschiedener Medientyp
 
 Die App bietet folgende Hauptfunktionen:
 
-    • Ein Dashboard, das die Reviews aller Nutzern anzeigt
-    • Listen (Favouritenliste), in der Medien gespeichert werden können
-    • Eine Funktion zum Hinzufügen neuer Medien
-    • Die Möglichkeit, Tauschanfragen zwischen Nutzern zu stellen
-    • Eine Seite für Profil mit Profileinstellung und anzeigen der eigene Reviews
+    - Ein Dashboard, das die Reviews aller Nutzern anzeigt
+    - Listen (Favouritenliste), in der Medien gespeichert werden können
+    - Eine Funktion zum Hinzufügen neuer Medien
+    - Die Möglichkeit, Tauschanfragen zwischen Nutzern zu stellen
+    - Eine Seite für Profil mit Profileinstellung und anzeigen der eigene Reviews
 
 Diese Dokumentation richtet sich an Nutzer, Entwickler und Administratoren, die die Funktionen und Möglichkeiten von Schmedien besser verstehen, anpassen oder erweitern möchten. Sie gibt einen Überblick über die Technische Umsetzung, Architektur und Anforderungen umgesetzt worden.
 
