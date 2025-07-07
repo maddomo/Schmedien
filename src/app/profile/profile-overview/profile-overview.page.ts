@@ -15,6 +15,7 @@ import {
   IonTitle,
   IonRefresher,
   IonRefresherContent,
+  IonIcon,
 } from '@ionic/angular/standalone';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
@@ -37,6 +38,7 @@ type User = {
   styleUrls: ['./profile-overview.page.scss'],
   standalone: true,
   imports: [
+    IonIcon,
     IonTitle,
     IonRefresherContent,
     IonRefresher,
@@ -177,6 +179,7 @@ export class ProfileOverviewPage implements OnInit {
   viewReview(id: string) {
     this.router.navigate(['review-details', { id: id }]);
   }
+  // Funktion zum Aktualisieren der Reviews beim Herunterziehen
   async doRefresh(event: any) {
     const minTime = this.delay(1000);
     const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));

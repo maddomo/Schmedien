@@ -1,3 +1,4 @@
+// Komponente zum Ändern der Anmeldedaten
 import { Component, OnInit } from '@angular/core';
 import {
   IonGrid,

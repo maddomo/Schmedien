@@ -1,3 +1,4 @@
+// Modell für das Benutzerprofil
 export class User {
   id: string;
   createdat: string; // Alternativ: Date, wenn du direkt parst

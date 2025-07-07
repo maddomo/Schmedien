@@ -41,6 +41,7 @@
   gap: 12px;
   flex-direction: row;
   -webkit-line-clamp: 1; /* Anzahl der sichtbaren Zeilen */
+  line-clamp: 1; /* Anzahl der sichtbaren Zeilen */
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;

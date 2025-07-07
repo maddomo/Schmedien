@@ -75,15 +75,6 @@ ion-searchbar {
   }
 }
 
-.search-button {
-  --color: var(--ion-color-primary); // Icon- und Textfarbe
-  --background: transparent; // optional: kein Hintergrund
-  --box-shadow: none; // optional: keine Schatten
-
-  ion-icon {
-    font-size: 24px; // optional: Icon-Größe
-  }
-}
 .header-text {
   padding-left: 10px;
   color: var(--text-color-default);

@@ -58,12 +58,17 @@ ion-refresher-content {
   align-items: center;
 }
 
+.tb{
+  height:50px;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+}
+
 ion-icon {
   font-size: 20px;
 }
 
-.list {
-}
 .username {
   white-space: nowrap;
   overflow: hidden;

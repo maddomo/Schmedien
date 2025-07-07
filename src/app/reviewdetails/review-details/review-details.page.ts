@@ -173,66 +173,6 @@ export class ReviewDetailsPage implements OnInit {
     this.location.back();
   }
 
-  async openListPopover(ev: Event) {
-    //Listen holen
-    await this.mediaListQueryService
-      .getUserLists(this.userid)
-      .then((results) => {
-        this.userLists = results;
-        console.log(this.userLists);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-
-    const popover = await this.popoverController.create({
-      component: ListPopoverComponent,
-      event: ev,
-      componentProps: {
-        lists: this.userLists,
-      },
-    });
-
-    await popover.present();
-
-    const { data: selectedList } = await popover.onDidDismiss();
-
-    if (selectedList) {
-      this.addMediumToList(
-        selectedList.id,
-
-        selectedList.name
-      );
-    }
-  }
-
-  async addMediumToList(listid: string, name: string) {
-    await this.mediaListQueryService
-      .addMediumToList(listid, this.review.mediumid)
-      .then(async () => {
-        const toast = await this.toastCtrl.create({
-          message: `Das Medium wurde erfolgreich zur Liste ${name} hinzugefügt`,
-          duration: 2000,
-          color: 'primary',
-          position: 'bottom',
-        });
-        await toast.present();
-        this.router.navigate([
-          'media-list-details',
-          { id: listid, name: name },
-        ]);
-      })
-      .catch(async (error) => {
-        console.log(error);
-        const toast = await this.toastCtrl.create({
-          message: `Das Medium konnte nicht zur Liste ${name} hinzugefügt werden`,
-          duration: 2000,
-          color: 'danger',
-          position: 'bottom',
-        });
-        await toast.present();
-      });
-  }
   async doRefresh(event: any) {
     const minTime = this.delay(1000);
     const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
