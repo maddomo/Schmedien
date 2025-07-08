@@ -50,7 +50,7 @@
     <div class="sort-container" (click)="toggleSortOrder()">
       <ion-icon name="swap-vertical-outline" class="sort-icon"></ion-icon>
       <span class="sort-label">Sort by</span>
-      <span class="sort-order">{{ sortId === 1 ? 'A - Z' : 'Z - A' }}</span>
+      <span class="sort-order"> {{ sortMapping[sortId] }} </span>
     </div>
   </div>
   <div class="upper-content">

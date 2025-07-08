@@ -11,6 +11,8 @@ import {
   IonList,
   IonCol,
   IonRow,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 import type { Message, Chat, newMessage } from 'src/app/types';
 import { TradeQueryService } from 'src/app/supabase/database-queries/trade-query.service';
@@ -27,6 +29,8 @@ import { getChatKey } from '../chat-utils';
   styleUrls: ['./chat-list.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonRow,
     IonCol,
     IonList,
@@ -67,6 +71,13 @@ export class ChatListPage implements OnInit {
     } catch (error) {
       console.error('Error loading messages:', error);
     }
+  }
+
+  doRefresh(event: any) {
+    this.loadMessages();
+    setTimeout(() => {
+      event.target.complete();
+    }, 1000);
   }
 
   isMine(id: string): boolean {
