@@ -184,17 +184,18 @@ export class DashboardListPage implements OnInit {
       const selectedTags: string[] = data.tags || [];
       const selectedTypes: string[] = data.types || [];
 
-      if (selectedTags && selectedTags.length > 0) {
-        this.tagsFilteredCardList = this.CardList.filter((card) =>
-          card.Medium?.genre
-            .split(',')
-            .some((t: string) => selectedTags.includes(t.trim()))
-        );
-        this.filteredCardList = this.tagsFilteredCardList;
+      if (selectedTypes.length > 0 || selectedTags.length > 0) {
+        if (selectedTags && selectedTags.length > 0) {
+          this.filteredCardList = this.CardList.filter((card) =>
+            card.Medium?.genre
+              .split(',')
+              .some((t: string) => selectedTags.includes(t.trim()))
+          );
+          this.tagsFilteredCardList = this.filteredCardList;
+        }
         this.tagsList = selectedTags;
         this.typesList = selectedTypes;
-
-        this.filteredCardList = this.tagsFilteredCardList.filter((card) => {
+        this.filteredCardList = this.filteredCardList.filter((card) => {
           const cardType = card.Medium?.mediatype;
           const cardGenres = (card.Medium?.genre || '')
             .split(',')
@@ -208,6 +209,7 @@ export class DashboardListPage implements OnInit {
 
           return matchesType && matchesTag;
         });
+        this.tagsFilteredCardList = this.filteredCardList;
       } else {
         this.filteredCardList = this.CardList;
         this.tagsList = [];
@@ -367,6 +369,9 @@ export class DashboardListPage implements OnInit {
    */
   viewReview(id: string) {
     this.router.navigate(['review-details', { id: id }]);
+    this.tagsList = [];
+    this.typesList = [];
+    this.filteredCardList = this.CardList;
   }
 
   /**
