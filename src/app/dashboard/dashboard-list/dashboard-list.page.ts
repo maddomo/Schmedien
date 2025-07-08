@@ -72,6 +72,23 @@ export class DashboardListPage implements OnInit {
   typesList: string[] = [];
   tagsFilteredCardList = this.CardList;
 
+  saveToCache(key: string, data: any, ttlMs: number) {
+    const expiry = Date.now() + ttlMs;
+    localStorage.setItem(key, JSON.stringify({ data, expiry }));
+  }
+
+  loadFromCache(key: string): any | null {
+    const cached = localStorage.getItem(key);
+    if (!cached) return null;
+
+    const { data, expiry } = JSON.parse(cached);
+    if (Date.now() > expiry) {
+      localStorage.removeItem(key);
+      return null;
+    }
+    return data;
+  }
+
   constructor(
     private modalController: ModalController,
     private router: Router,
@@ -357,12 +374,27 @@ export class DashboardListPage implements OnInit {
    */
 
   async loadReviews() {
-    try {
-      this.CardList = await this.reviewQueryService.getAllReviews();
+    const cacheKey = 'cached_reviews';
+    const cachedData = this.loadFromCache(cacheKey);
+
+    if (cachedData) {
+      this.CardList = cachedData;
       this.filteredCardList = this.CardList;
       this.tagsFilteredCardList = this.CardList;
+      console.log('📦 Reviews aus Cache geladen');
+      return;
+    }
+
+    try {
+      const data = await this.reviewQueryService.getAllReviews();
+      this.CardList = data;
+      this.filteredCardList = data;
+      this.tagsFilteredCardList = data;
+
+      this.saveToCache(cacheKey, data, 1000 * 60 * 5); // 5 Minuten TTL
+      console.log('🌐 Reviews aus Supabase geladen und gecached');
     } catch (error) {
-      console.log('error while loading reviews');
+      console.error('Fehler beim Laden der Reviews:', error);
     }
   }
 

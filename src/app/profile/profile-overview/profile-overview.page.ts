@@ -16,6 +16,7 @@ import {
   IonRefresher,
   IonRefresherContent,
   IonIcon,
+  IonHeader,
 } from '@ionic/angular/standalone';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
@@ -38,6 +39,7 @@ type User = {
   styleUrls: ['./profile-overview.page.scss'],
   standalone: true,
   imports: [
+    IonHeader,
     IonIcon,
     IonTitle,
     IonRefresherContent,
@@ -123,6 +125,22 @@ export class ProfileOverviewPage implements OnInit {
     this.loadReviews(this.userid);
   }
 
+  saveToCache(key: string, data: any, ttlMs: number) {
+    const expiry = Date.now() + ttlMs;
+    localStorage.setItem(key, JSON.stringify({ data, expiry }));
+  }
+
+  loadFromCache(key: string): any | null {
+    const cached = localStorage.getItem(key);
+    if (!cached) return null;
+
+    const { data, expiry } = JSON.parse(cached);
+    if (Date.now() > expiry) {
+      localStorage.removeItem(key);
+      return null;
+    }
+    return data;
+  }
   clearUserData() {
     this.userid = '';
     this.userItem = { id: '', email: '' };
