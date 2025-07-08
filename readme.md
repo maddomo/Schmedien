@@ -246,6 +246,10 @@ Supabase URL “Settings” -> “API”
 
 Anon Key “Settings” -> “API”
 
+### Supabase Edgefunctions:
+
+Im Ordner Edgefunctions finden sie die Edgefunctions
+Fügen sie diese in Supabase unter Edgefunctions ein und setzen Sie die richtigen Links im Repository
 
 #### Ionic und Emulator:
 
