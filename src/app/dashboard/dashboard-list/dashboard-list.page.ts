@@ -291,7 +291,7 @@ export class DashboardListPage implements OnInit {
 
     try {
       const load = this.loadReviews();
-
+      localStorage.removeItem('cached_reviews');
       await Promise.race([Promise.all([load, minTime]), maxTime]);
     } catch (error) {
       console.error('Fehler beim Aktualisieren der Reviews:', error);

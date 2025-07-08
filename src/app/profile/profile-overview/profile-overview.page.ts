@@ -173,10 +173,19 @@ export class ProfileOverviewPage implements OnInit {
   }
 
   loadReviews(userId: string) {
+    const cacheKey = `user_reviews_${userId}`;
+    const cachedData = this.loadFromCache(cacheKey);
+
+    if (cachedData) {
+      this.cardItems = cachedData;
+      return;
+    }
+
     this.reviewQueryService
       .getUserReviews(userId)
       .then((result) => {
         this.cardItems = result;
+        this.saveToCache(cacheKey, result, 1000 * 60 * 5); // 5 Minuten Cache
       })
       .catch((error) => {
         console.log(error);
@@ -203,6 +212,7 @@ export class ProfileOverviewPage implements OnInit {
     const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
 
     try {
+      localStorage.removeItem(`user_reviews_${this.userid}`); // Cache löschen
       const load = this.loadUserData();
 
       await Promise.race([Promise.all([load, minTime]), maxTime]);
