@@ -11,6 +11,11 @@
         <ion-icon slot="icon-only" name="add"></ion-icon>
       </ion-button>
     </ion-buttons>
+    @if(isAndriod === false){
+    <ion-button fill="clear">
+      <ion-icon class="searchIcon" slot="icon-only" color="dark"></ion-icon>
+    </ion-button>
+    }
   </ion-toolbar>
 </ion-header>
 
@@ -51,16 +56,17 @@
       <ion-label>
         <h2>Bewertung</h2>
         @if(averageRating !== null){
-          <div class="card-list-stars">
-            @for (i of [0, 1, 2, 3, 4]; track i) {
-              <ion-icon
-                [name]="i < averageRating ? 'star' : 'star-outline'"
-                class="stars">
-              </ion-icon>
-            }
-          </div>
+        <div class="card-list-stars">
+          @for (i of [0, 1, 2, 3, 4]; track i) {
+          <ion-icon
+            [name]="i < averageRating ? 'star' : 'star-outline'"
+            class="stars"
+          >
+          </ion-icon>
+          }
+        </div>
         }@else{
-          <p>Noch keine Bewertung vorhanden</p>
+        <p>Noch keine Bewertung vorhanden</p>
         }
       </ion-label>
     </ion-item>

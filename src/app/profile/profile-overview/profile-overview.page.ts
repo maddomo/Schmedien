@@ -16,6 +16,7 @@ import {
   IonRefresher,
   IonRefresherContent,
   IonIcon,
+  IonHeader,
 } from '@ionic/angular/standalone';
 import { UserProfilQueriesService } from 'src/app/supabase/database-queries/user-profil-queries.service';
 import { AuthService } from 'src/app/supabase/auth.service';
@@ -38,6 +39,7 @@ type User = {
   styleUrls: ['./profile-overview.page.scss'],
   standalone: true,
   imports: [
+    IonHeader,
     IonIcon,
     IonTitle,
     IonRefresherContent,
@@ -123,6 +125,22 @@ export class ProfileOverviewPage implements OnInit {
     this.loadReviews(this.userid);
   }
 
+  saveToCache(key: string, data: any, ttlMs: number) {
+    const expiry = Date.now() + ttlMs;
+    localStorage.setItem(key, JSON.stringify({ data, expiry }));
+  }
+
+  loadFromCache(key: string): any | null {
+    const cached = localStorage.getItem(key);
+    if (!cached) return null;
+
+    const { data, expiry } = JSON.parse(cached);
+    if (Date.now() > expiry) {
+      localStorage.removeItem(key);
+      return null;
+    }
+    return data;
+  }
   clearUserData() {
     this.userid = '';
     this.userItem = { id: '', email: '' };
@@ -155,10 +173,19 @@ export class ProfileOverviewPage implements OnInit {
   }
 
   loadReviews(userId: string) {
+    const cacheKey = `user_reviews_${userId}`;
+    const cachedData = this.loadFromCache(cacheKey);
+
+    if (cachedData) {
+      this.cardItems = cachedData;
+      return;
+    }
+
     this.reviewQueryService
       .getUserReviews(userId)
       .then((result) => {
         this.cardItems = result;
+        this.saveToCache(cacheKey, result, 1000 * 60 * 5); // 5 Minuten Cache
       })
       .catch((error) => {
         console.log(error);
@@ -185,6 +212,7 @@ export class ProfileOverviewPage implements OnInit {
     const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));
 
     try {
+      localStorage.removeItem(`user_reviews_${this.userid}`); // Cache löschen
       const load = this.loadUserData();
 
       await Promise.race([Promise.all([load, minTime]), maxTime]);

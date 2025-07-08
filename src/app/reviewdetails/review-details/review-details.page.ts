@@ -14,6 +14,7 @@ import { ModalController } from '@ionic/angular';
 import { AlertController } from '@ionic/angular';
 import { Share } from '@capacitor/share';
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
+import { Platform } from '@ionic/angular';
 
 import {
   IonContent,
@@ -122,6 +123,7 @@ export class ReviewDetailsPage implements OnInit {
 
   toastMessage = '';
   isToastOpen = false;
+  isAndriod: boolean = true;
 
   constructor(
     private route: ActivatedRoute,
@@ -134,7 +136,8 @@ export class ReviewDetailsPage implements OnInit {
     private popoverController: PopoverController,
     private toastCtrl: ToastController,
     private modalController: ModalController,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private platform: Platform
   ) {}
 
   async ngOnInit() {
@@ -145,6 +148,11 @@ export class ReviewDetailsPage implements OnInit {
     const userObj = await this.authService.getUser();
     this.userid = userObj?.id || '';
     this.isUserSession = this.review.userid === this.userid ? true : false;
+    if (this.platform.is('android')) {
+      this.isAndriod = true;
+    } else {
+      this.isAndriod = false;
+    }
   }
 
   async loadReview() {

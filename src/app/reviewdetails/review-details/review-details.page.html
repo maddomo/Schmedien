@@ -1,4 +1,4 @@
-<ion-header translucent>
+<ion-header translucent="true">
   <ion-toolbar class="tb">
     <ion-buttons slot="start">
       <ion-button (click)="goBack()">
@@ -7,10 +7,13 @@
     </ion-buttons>
     <ion-title>{{ review.Medium?.title || 'Kein Titel' }}</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="viewMedia(review.mediumid)">
-        Details
-      </ion-button>
+      <ion-button (click)="viewMedia(review.mediumid)"> Details </ion-button>
     </ion-buttons>
+    @if(isAndriod === false){
+    <ion-button fill="clear">
+      <ion-icon class="searchIcon" slot="icon-only" color="dark"></ion-icon>
+    </ion-button>
+    }
   </ion-toolbar>
 </ion-header>
 
