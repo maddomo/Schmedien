@@ -85,3 +85,10 @@ ion-refresher-content {
   margin-top: 10px;
   margin-left: 13px;
 }
+
+ion-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100%;
+}
