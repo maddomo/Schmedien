@@ -37,6 +37,15 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <ion-refresher
+    slot="fixed"
+    pullMin="60"
+    pullMax="120"
+    (ionRefresh)="doRefresh($event)"
+    mode="ios"
+  >
+    <ion-refresher-content pullingIcon="arrow-down"> </ion-refresher-content>
+  </ion-refresher>
   <div class="upper-sort-content">
     <div class="sort-container" (click)="toggleSortOrder()">
       <ion-icon name="swap-vertical-outline" class="sort-icon"></ion-icon>

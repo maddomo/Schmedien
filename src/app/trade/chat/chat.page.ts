@@ -11,11 +11,14 @@ import {
   IonButton,
   IonButtons,
   IonTextarea,
-  IonRefresher,
-  IonRefresherContent,
+  IonAvatar,
 } from '@ionic/angular/standalone';
 import { ModalController, NavParams } from '@ionic/angular';
 import { AfterViewInit, ViewChild } from '@angular/core';
+import type { Chat, newMessage } from 'src/app/types';
+import { TradeQueryService } from 'src/app/supabase/database-queries/trade-query.service';
+import { getChatKey } from '../chat-utils';
+import { ImageService } from 'src/app/supabase/image.service';
 
 @Component({
   selector: 'app-chat',
@@ -23,8 +26,7 @@ import { AfterViewInit, ViewChild } from '@angular/core';
   styleUrls: ['./chat.page.scss'],
   standalone: true,
   imports: [
-    IonRefresherContent,
-    IonRefresher,
+    IonAvatar,
     IonTextarea,
     IonButtons,
     IonButton,
@@ -39,16 +41,38 @@ import { AfterViewInit, ViewChild } from '@angular/core';
   ],
 })
 export class ChatPage implements OnInit, AfterViewInit {
-  @Input() user: any;
+  @Input() chat: Chat = {
+    tradeItemId: '',
+    tradeItemName: '',
+    messages: [],
+    from_user: { id: '', username: '' }, // Provide a default value
+    to_user: { id: '', username: '' }, // Provide a default value
+  }; // Provide a default value
+  @Input() currentUserId: string = '';
   @ViewChild(IonContent) content: IonContent | undefined;
   @ViewChild('messageInput', { static: false }) messageInput!: IonTextarea;
 
-  inputModel: String = '';
   messages: any[] = [];
   newMessage: string = '';
-  nextId = 3;
+  profileImageUrl: string =
+    'https://avatar.iran.liara.run/public/boy?username=Ash';
 
-  constructor(private modalCtrl: ModalController) {}
+  constructor(
+    private modalCtrl: ModalController,
+    private tradeQueryService: TradeQueryService,
+    private imageService: ImageService
+  ) {
+    // Initialize chat if needed
+    if (!this.chat) {
+      this.chat = {
+        tradeItemId: '',
+        tradeItemName: '',
+        messages: [],
+        from_user: { id: '', username: '' }, // Replace with a valid default User object
+        to_user: { id: '', username: '' }, // Replace with a valid default User object
+      }; // Replace with a valid default Chat object
+    }
+  }
 
   inputMessage(event: CustomEvent) {
     this.newMessage = (event.detail?.value ?? '').toString();
@@ -56,19 +80,64 @@ export class ChatPage implements OnInit, AfterViewInit {
 
   sendMessage() {
     console.log('Sending:', this.newMessage); // <--- add this
-
     if (this.newMessage.trim()) {
-      this.messages.push({
-        id: this.nextId++,
-        text: this.newMessage,
-        fromMe: true,
-      });
-      this.newMessage = '';
-      setTimeout(() => {
-        this.content?.scrollToBottom(300);
-      }, 100);
+      this.tradeQueryService
+        .sendMessage(
+          this.chat.tradeItemId,
+          this.currentUserId,
+          this.isMine(this.chat.to_user.id)
+            ? this.chat.from_user.id
+            : this.chat.to_user.id,
+          this.newMessage
+        )
+        .then(() => {
+          setTimeout(() => {
+            this.content?.scrollToBottom(300);
+          }, 100);
+          this.newMessage = ''; // Clear the input field after sending
+        })
+        .catch((error) => {
+          console.error('Error sending message:', error);
+        });
     }
   }
+
+  private async subscribeToNewMessages() {
+    (await this.tradeQueryService.subscribeToMessages())
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'Message',
+        },
+        (payload) => {
+          console.log('New message received:', payload);
+          const newMessage = payload.new as newMessage;
+          if (
+            getChatKey(
+              newMessage.tradeitem_id,
+              newMessage.from_id,
+              newMessage.to_id
+            ) ===
+            getChatKey(
+              this.chat.tradeItemId,
+              this.chat.from_user.id,
+              this.chat.to_user.id
+            )
+          ) {
+            this.messages.push({
+              text: newMessage.text,
+              created_at: newMessage.created_at,
+              from_id: newMessage.from_id,
+              to_id: newMessage.to_id,
+            });
+          }
+        }
+      )
+      .subscribe();
+  }
+
   handleKeyDown(event: KeyboardEvent) {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault(); // verhindert Zeilenumbruch
@@ -80,15 +149,30 @@ export class ChatPage implements OnInit, AfterViewInit {
     return this.messages;
   }
 
-  close() {
-    this.modalCtrl.dismiss();
+  isMine(id: string): boolean {
+    return id === this.currentUserId;
   }
 
-  ngOnInit() {
-    this.messages = [
-      { id: 1, text: 'Hello!', fromMe: false },
-      { id: 2, text: 'Hi, how can I help you?', fromMe: true },
-    ];
+  close() {
+    this.modalCtrl.dismiss();
+    this.chat = {
+      tradeItemId: '',
+      tradeItemName: '',
+      messages: [],
+      from_user: { id: '', username: '' }, // Provide a default value
+      to_user: { id: '', username: '' }, // Provide a default value
+    }; // Provide a default value
+    this.messages = [];
+  }
+
+  async ngOnInit() {
+    this.profileImageUrl = await this.imageService.getImageUrl(
+      this.isMine(this.chat.to_user.id)
+        ? this.chat.from_user.id
+        : this.chat.to_user.id
+    );
+    this.messages = this.chat.messages || [];
+    this.subscribeToNewMessages();
   }
   ngAfterViewInit() {
     setTimeout(() => {

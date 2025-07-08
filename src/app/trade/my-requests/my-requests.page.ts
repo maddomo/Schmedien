@@ -20,6 +20,8 @@ import {
   IonFabButton,
   IonCard,
   IonButtons,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/angular/standalone';
 
 import { OfferUploadPage } from '../offer-upload/offer-upload.page';
@@ -37,6 +39,8 @@ import { LongPressDirective } from 'src/app/components/longPress';
   styleUrls: ['./my-requests.page.scss'],
   standalone: true,
   imports: [
+    IonRefresherContent,
+    IonRefresher,
     IonButtons,
     IonCard,
     IonIcon,
@@ -149,6 +153,13 @@ export class MyRequestsPage implements OnInit {
       .catch((error) => {
         console.error('Error fetching trade list:', error);
       });
+  }
+
+  doRefresh(event: any) {
+    this.getTradeList();
+    setTimeout(() => {
+      event.target.complete();
+    }, 1000);
   }
 
   formatDate(isoDate: string): string {

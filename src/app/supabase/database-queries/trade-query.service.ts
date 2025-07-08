@@ -8,33 +8,9 @@ import type { TradeItem, Message } from 'src/app/types';
 })
 export class TradeQueryService {
   private supabase: SupabaseClient;
-  private changes: RealtimeChannel | undefined;
   messages: Message[] = [];
   constructor(private clientService: ClientService) {
     this.supabase = clientService.supabase;
-  }
-
-  async ngOnInit() {
-    const { data, error } = await this.supabase.from('Message').select();
-    if (error) throw error;
-    console.log('Messages:', data);
-    this.messages = data as Message[];
-    this.changes = this.supabase
-      .channel('table-db-changes')
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'Message',
-        },
-        (payload) => {
-          console.log(payload);
-          this.messages.push(payload.new as Message);
-        }
-      )
-      .subscribe();
-    console.log('Message variable:', this.messages);
   }
 
   async getList(): Promise<TradeItem[]> {
@@ -60,7 +36,41 @@ export class TradeQueryService {
   }
 
   // Get trade_item ids and latest message for list
-  async getMessagePreviews() {
-    await this.supabase.from('Message').select();
+  async getMessages(): Promise<Message[]> {
+    const { data, error } = await this.supabase
+      .from('Message')
+      .select(
+        `
+        *,
+        tradeitem:TradeItem(*, Medium(title,picurl)),
+        from_user:User!Message_from_user_id_fkey(id, username),
+        to_user:User!Message_to_user_id_fkey(id, username)
+        `
+      )
+      .order('created_at', { ascending: true });
+    if (error) throw error;
+    console.log(data);
+    return data as Message[];
+  }
+
+  async sendMessage(
+    tradeItemId: string,
+    fromUserId: string,
+    toUserId: string,
+    text: string
+  ) {
+    console.log(tradeItemId);
+    const { data, error } = await this.supabase.from('Message').insert({
+      tradeitem_id: tradeItemId,
+      from_id: fromUserId,
+      to_id: toUserId,
+      text: text,
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async subscribeToMessages() {
+    return this.supabase.channel('table-db-changes');
   }
 }

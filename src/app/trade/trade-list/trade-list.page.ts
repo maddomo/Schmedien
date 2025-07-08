@@ -32,6 +32,7 @@ import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { Router } from '@angular/router';
 import type { User } from '@supabase/supabase-js';
+import { ImageService } from 'src/app/supabase/image.service';
 
 @Component({
   selector: 'app-trade-list',
@@ -74,6 +75,9 @@ export class TradeListPage implements OnInit {
   filteredTradeList: TradeItem[] = [];
   mediaList: Medium[] = [];
   tagsList: String[] = [];
+  typesList: string[] = [];
+  tagsFilteredTradeList: TradeItem[] = [];
+
   sortId = 1;
   stateMapping: Record<number, string> = {
     0: 'neu',
@@ -86,7 +90,8 @@ export class TradeListPage implements OnInit {
     private tradelistQueryService: TradeQueryService,
     private modalController: ModalController,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private imageService: ImageService
   ) {}
 
   async ngOnInit() {
@@ -138,8 +143,16 @@ export class TradeListPage implements OnInit {
     }
     this.tradelistQueryService
       .getList()
-      .then((tradeList) => {
-        this.tradeList = tradeList.filter(
+      .then(async (tradeList) => {
+        // Fetch image URLs for each trade item
+        const tradeListWithImages = await Promise.all(
+          tradeList.map(async (trade) => {
+            const imageUrl = await this.getImageUrl(trade.User.id);
+            return { ...trade, userImageUrl: imageUrl };
+          })
+        );
+
+        this.tradeList = tradeListWithImages.filter(
           (trade) => trade.User.id !== this.user?.id
         );
         this.filteredTradeList = this.tradeList;
@@ -150,6 +163,24 @@ export class TradeListPage implements OnInit {
       });
   }
 
+  doRefresh(event: any) {
+    this.getTradeList();
+    setTimeout(() => {
+      event.target.complete();
+    }, 1000);
+  }
+
+  async getImageUrl(userId: string): Promise<string> {
+    try {
+      const url = await this.imageService.getImageUrl(userId);
+      console.log(`Image URL for user ${userId}:`, url); // Debugging
+      return url;
+    } catch (error) {
+      console.error(`Error fetching image URL for user ${userId}:`, error);
+      return 'assets/default-user.png'; // Return a default image on error
+    }
+  }
+
   formatDate(isoDate: string): string {
     const [year, month, day] = isoDate.split('-');
     return `${day}.${month}.${year}`;
@@ -157,11 +188,24 @@ export class TradeListPage implements OnInit {
   getAvailableTrades(mediaId: string) {
     return this.tradeList.filter((trade) => trade.Medium.id === mediaId);
   }
-  async openChat(user: any) {
+  async openChat(tradeItemId: string) {
+    const tradeItem = this.tradeList.find((trade) => trade.id === tradeItemId);
     const modal = await this.modalController.create({
       component: ChatPage,
       componentProps: {
-        user: user,
+        chat: {
+          tradeItemId: tradeItemId,
+          tradeItemName: tradeItem?.Medium.title,
+          from_user: {
+            id: this.user?.id,
+            username: this.user?.user_metadata?.['username'],
+          },
+          to_user: {
+            id: tradeItem?.User.id,
+            username: tradeItem?.User.username,
+          },
+        },
+        currentUserId: this.user?.id,
       },
     });
     await modal.present();
@@ -173,21 +217,73 @@ export class TradeListPage implements OnInit {
     });
     await modal.present();
 
-    const { data: selectedTags } = await modal.onWillDismiss();
+    const { data } = await modal.onWillDismiss();
 
-    if (selectedTags && selectedTags.length > 0) {
-      this.filteredTradeList = this.tradeList.filter((tl) => {
-        const genres = tl.Medium.genre.split(',').map((genre) => genre.trim());
-        console.log(genres);
-        return genres.some((t: string) => selectedTags.includes(t.trim()));
-      });
-      this.tagsList = selectedTags;
-    } else {
-      this.filteredTradeList = this.tradeList;
-      this.tagsList = [];
+    if (data) {
+      const selectedTags: string[] = data.tags || [];
+      const selectedTypes: string[] = data.types || [];
+
+      if (selectedTags && selectedTags.length > 0) {
+        this.tagsFilteredTradeList = this.tradeList.filter((trade) =>
+          trade.Medium?.genre
+            .split(',')
+            .some((t: string) => selectedTags.includes(t.trim()))
+        );
+        this.filteredTradeList = this.tagsFilteredTradeList;
+        this.tagsList = selectedTags;
+        this.typesList = selectedTypes;
+
+        this.filteredTradeList = this.tagsFilteredTradeList.filter((trade) => {
+          const tradeType = trade.Medium?.mediatype;
+          const tradeGenres = (trade.Medium?.genre || '')
+            .split(',')
+            .map((g: string) => g.trim());
+
+          const matchesType =
+            selectedTypes.length === 0 || selectedTypes.includes(tradeType);
+          const matchesTag =
+            selectedTags.length === 0 ||
+            tradeGenres.some((tag: string) => selectedTags.includes(tag));
+
+          return matchesType && matchesTag;
+        });
+      } else {
+        this.filteredTradeList = this.tradeList;
+        this.tagsList = [];
+        this.typesList = [];
+      }
     }
-    console.log('Gefilterte Tags:', selectedTags);
     this.setMediaList();
+  }
+
+  removeType(type: string) {
+    this.typesList = this.typesList.filter((t) => t !== type);
+
+    const selectedTags = this.tagsList;
+    const selectedTypes = this.typesList;
+
+    if (this.tagsList.length === 0 && this.typesList.length === 0) {
+      this.filteredTradeList = this.tradeList;
+      this.tagsFilteredTradeList = this.tradeList;
+    } else {
+      this.tagsFilteredTradeList = this.tradeList.filter((card) => {
+        const cardGenres: string[] = (card.Medium?.genre || '')
+          .split(',')
+          .map((t: string) => t.trim());
+
+        const matchesTag =
+          selectedTags.length === 0 ||
+          cardGenres.some((g: string) => selectedTags.includes(g));
+
+        const matchesType =
+          selectedTypes.length === 0 ||
+          selectedTypes.includes(card.Medium?.mediatype);
+
+        return matchesTag && matchesType;
+      });
+      this.filteredTradeList = this.tagsFilteredTradeList;
+    }
+    this.searchVisible = false;
   }
 
   toggleSearchbar() {
@@ -238,6 +334,7 @@ export class TradeListPage implements OnInit {
     this.searchVisible = !this.searchVisible;
 
     this.filteredTradeList = this.tradeList;
+    this.tagsFilteredTradeList = this.tradeList;
     if (this.#searchbar) {
       this.#searchbar.value = '';
     }
