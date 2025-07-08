@@ -40,7 +40,7 @@
   width: 100%;
 }
 .chat-content {
-  --padding-bottom: 80px; // Platz für Footer
+  --padding-bottom: 0; // Platz für Footer
 }
 
 .chat-messages {
@@ -82,8 +82,6 @@ ion-refresher-content {
 .profile-picture {
   width: 45px;
   height: 45px;
-  margin-top: 10px;
-  margin-left: 13px;
 }
 
 ion-avatar {
