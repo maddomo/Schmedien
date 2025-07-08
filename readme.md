@@ -6,11 +6,11 @@ Schmedien ist eine mobile Web-Applikation zur Verwaltung verschiedener Medientyp
 
 Die App bietet folgende Hauptfunktionen:
 
-    • Ein Dashboard, das die Reviews aller Nutzern anzeigt
-    • Listen (Favouritenliste), in der Medien gespeichert werden können
-    • Eine Funktion zum Hinzufügen neuer Medien
-    • Die Möglichkeit, Tauschanfragen zwischen Nutzern zu stellen
-    • Eine Seite für Profil mit Profileinstellung und anzeigen der eigene Reviews
+    - Ein Dashboard, das die Reviews aller Nutzern anzeigt
+    - Listen (Favouritenliste), in der Medien gespeichert werden können
+    - Eine Funktion zum Hinzufügen neuer Medien
+    - Die Möglichkeit, Tauschanfragen zwischen Nutzern zu stellen
+    - Eine Seite für Profil mit Profileinstellung und anzeigen der eigene Reviews
 
 Diese Dokumentation richtet sich an Nutzer, Entwickler und Administratoren, die die Funktionen und Möglichkeiten von Schmedien besser verstehen, anpassen oder erweitern möchten. Sie gibt einen Überblick über die Technische Umsetzung, Architektur und Anforderungen umgesetzt worden.
 
@@ -127,6 +127,8 @@ node version - v23.10.0
 
 ├── angular.json
 
+├── Edgefunctions
+
 ├── capacitor.config.ts
 
 ├── ionic.config.json
@@ -227,19 +229,41 @@ Die folgenden Benennungskonventionen sind einzuhalten, um eine konsistente Namen
     • Variablen: lowerCamelCase
     • Komponenten: lowerCase
     • Funktionen: lowerCamelCase
-    • englische Sprache
-    • auf sinnvolle Namensgebung achten
+    • Englische Sprache
+    • Sinnvolle Namensgebung achten
 
 ### App aufsetzen
+#### Supabase aufsetzen in der environment.prod.ts:
+```
+#Supabase URL
+supabaseUrl="URL_TO_SUPABASE"
+
+#Supabase Anon Key
+supabaseAnonKey="SUPABASE_ANON_KEY"
+```
+
+#### Supabase Secrets in den Einstellugen von Supabase:
+
+Supabase URL “Settings” -> “API”
+
+Anon Key “Settings” -> “API”
+
+### Supabase Edgefunctions:
+
+Im Ordner Edgefunctions finden sie die Edgefunctions
+Fügen sie diese in Supabase unter Edgefunctions ein und setzen Sie die richtigen Links im Repository
+
+#### Ionic und Emulator:
+
 
 Ionic serve: Um die App im Browser zu starten.
 
 Emulator Andriod: Um die App in einem Emulator zu starten, ist erforderlich Android Studio installiert zu haben und folgende Befehle im Terminal von VSCode müssen eingegeben werden.
 
-    •	ionic cap add android
-    •	ionic cap open android --> öffnet Android Studio
-    •	Dort kannst du die App auf einem Emulator oder physischen Gerät starten.
-    •	ionic cap sync android --> Aktualisiert das Android-Projekt auf den neusten Stand
+    • ionic cap add android
+    • ionic cap open android --> öffnet Android Studio
+    • Dort kannst du die App auf einem Emulator oder physischen Gerät starten.
+    • ionic cap sync android --> Aktualisiert das Android-Projekt auf den neusten Stand
 
 ## Systemarchitektur
 
