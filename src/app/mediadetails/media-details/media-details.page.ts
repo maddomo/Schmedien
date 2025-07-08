@@ -11,6 +11,9 @@ import { AuthService } from 'src/app/supabase/auth.service';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import { ListPopoverComponent } from 'src/app/components/popover/list-popover';
+
+import { Platform } from '@ionic/angular';
+
 import {
   IonContent,
   IonHeader,
@@ -90,6 +93,7 @@ export class MediaDetailsPage implements OnInit {
   userid: string = '';
   mediaReviews: any[] = [];
   averageRating: number | null = null;
+  isAndriod: boolean = true;
 
   constructor(
     private router: Router,
@@ -100,7 +104,8 @@ export class MediaDetailsPage implements OnInit {
     private mediaListQueryService: MedialistListQuerieService,
     private authService: AuthService,
     private popoverController: PopoverController,
-    private toastCtrl: ToastController
+    private toastCtrl: ToastController,
+    private platform: Platform
   ) {}
   // ID des Mediums aus der URL abrufen und die Medien- und Bewertungsdaten laden
   async ngOnInit() {
@@ -113,6 +118,11 @@ export class MediaDetailsPage implements OnInit {
     this.userid = userObj?.id || '';
 
     this.loadReviews();
+    if (this.platform.is('android')) {
+      this.isAndriod = true;
+    } else {
+      this.isAndriod = false;
+    }
   }
 
   async ionViewWillEnter() {
