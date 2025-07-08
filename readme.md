@@ -127,6 +127,8 @@ node version - v23.10.0
 
 ├── angular.json
 
+├── Edgefunctions
+
 ├── capacitor.config.ts
 
 ├── ionic.config.json
