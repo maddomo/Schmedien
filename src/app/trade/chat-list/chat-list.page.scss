@@ -13,17 +13,38 @@
 
 .chat-title {
   color: var(--ion-color-primary);
-  padding-bottom: 16px;
+  padding-bottom: 5px;
   font-size: 18px;
   font-weight: bold;
 }
 
+.chat-subtitle {
+  color: var(--ion-color-medium);
+  font-size: 14px;
+  padding-bottom: 10px;
+}
+
 .message {
   font-size: 16px;
-  padding-bottom: 5px;
+  padding-bottom: 10px;
 }
 
 .chat-date {
   font-size: 13px;
   color: var(--ion-color-medium);
+}
+
+ion-refresher {
+  --ion-refresher-background: transparent;
+  height: 80px;
+}
+
+ion-refresher-content {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  --color: var(--ion-color-primary);
 }

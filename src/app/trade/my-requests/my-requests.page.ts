@@ -75,12 +75,18 @@ export class MyRequestsPage implements OnInit {
   filteredTradeList: TradeItem[] = [];
   mediaList: Medium[] = [];
   tagsList: String[] = [];
-  sortId = 1;
+  sortId = 2;
   stateMapping: Record<number, string> = {
     0: 'neu',
     1: 'sehr gut',
     2: 'gut',
     3: 'mängel',
+  };
+  sortMapping: Record<number, string> = {
+    0: 'A-Z',
+    1: 'Z-A',
+    2: 'Neuste Zuerst',
+    3: 'Älteste Zuerst',
   };
   selectedMediaIds: string[] = [];
   isLongPress: boolean = false;
@@ -248,18 +254,28 @@ export class MyRequestsPage implements OnInit {
     this.setMediaList();
   }
   sort(sort_id: number) {
-    if (sort_id === 1) {
+    if (sort_id === 0) {
       this.filteredTradeList = [...this.filteredTradeList].sort((a, b) =>
         a.Medium.title.localeCompare(b.Medium.title)
       );
-    } else if (sort_id === 2) {
+    } else if (sort_id === 1) {
       this.filteredTradeList = [...this.filteredTradeList].sort((a, b) =>
         b.Medium.title.localeCompare(a.Medium.title)
       );
+    } else if (sort_id === 2) {
+      this.filteredTradeList = [...this.filteredTradeList].sort((a, b) =>
+        b.created_at.localeCompare(a.created_at)
+      );
+    } else if (sort_id === 3) {
+      this.filteredTradeList = [...this.filteredTradeList].sort((a, b) =>
+        a.created_at.localeCompare(b.created_at)
+      );
     }
+
+    this.setMediaList();
   }
   toggleSortOrder() {
-    this.sortId = this.sortId === 1 ? 2 : 1;
+    this.sortId = (this.sortId + 1) % 4;
     this.sort(this.sortId);
   }
   goToLogin() {

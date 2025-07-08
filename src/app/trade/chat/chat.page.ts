@@ -91,9 +91,6 @@ export class ChatPage implements OnInit, AfterViewInit {
           this.newMessage
         )
         .then(() => {
-          setTimeout(() => {
-            this.content?.scrollToBottom(300);
-          }, 100);
           this.newMessage = ''; // Clear the input field after sending
         })
         .catch((error) => {
@@ -132,6 +129,10 @@ export class ChatPage implements OnInit, AfterViewInit {
               from_id: newMessage.from_id,
               to_id: newMessage.to_id,
             });
+            setTimeout(() => {
+              console.log(this.content);
+              this.content?.scrollToBottom(300);
+            }, 100);
           }
         }
       )

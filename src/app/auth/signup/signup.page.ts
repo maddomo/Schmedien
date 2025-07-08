@@ -111,11 +111,11 @@ export class SignupPage implements OnInit {
             return;
           }
           this.toastMessage =
-            'Registrierung erfolgreich, bitte bestätigen Sie Ihre Email-Adresse.';
+            'Registrierung erfolgreich. Sie werden zum Login weitergeleitet.';
           this.isToastOpen = true;
           setTimeout(() => {
             this.router.navigate(['signin']);
-          }, 8000);
+          }, 3100);
         })
         .catch(() => {
           this.toastMessage =
