@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { TradePage } from './trade/trade.page';
 
 export const routes: Routes = [
   {
@@ -61,11 +62,6 @@ export const routes: Routes = [
       import('./mediaupload/upload-step2/upload-step2.page').then(
         (m) => m.UploadStep2Page
       ),
-  },
-  {
-    path: 'trade-list',
-    loadComponent: () =>
-      import('./trade/trade-list/trade-list.page').then((m) => m.TradeListPage),
   },
   {
     path: 'chat',
@@ -133,5 +129,37 @@ export const routes: Routes = [
       import(
         './mediaupload/media-details-upload/media-details-upload.page'
       ).then((m) => m.MediaDetailsUploadPage),
+  },
+  {
+    path: 'trade',
+    component: TradePage,
+    children: [
+      {
+        path: 'trade-list',
+        loadComponent: () =>
+          import('./trade/trade-list/trade-list.page').then(
+            (m) => m.TradeListPage
+          ),
+      },
+      {
+        path: 'my-requests',
+        loadComponent: () =>
+          import('./trade/my-requests/my-requests.page').then(
+            (m) => m.MyRequestsPage
+          ),
+      },
+      {
+        path: 'chat-list',
+        loadComponent: () =>
+          import('./trade/chat-list/chat-list.page').then(
+            (m) => m.ChatListPage
+          ),
+      },
+      {
+        path: '',
+        redirectTo: '/trade/trade-list',
+        pathMatch: 'full',
+      },
+    ],
   },
 ];

@@ -1,7 +1,7 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LongPressDirective } from './longPress';
+import { LongPressDirective } from 'src/app/components/longPress';
 import {
   IonContent,
   IonHeader,
@@ -171,8 +171,11 @@ export class MediaListDetailsPage implements OnInit {
     );
   }
 
-  goToCardDetail(id: string) {
-    if (this.isLongPress) return;
+  goToCardDetail(id: string, event: Event) {
+    if (this.isLongPress) {
+      this.toggleSelection(id, event);
+      return;
+    }
     this.router.navigate(['media-details', { id: id }]);
   }
   //Liste teilen
@@ -197,12 +200,18 @@ export class MediaListDetailsPage implements OnInit {
   }
   //Zum löschen der Karten
   toggleSelection(id: string, event: Event) {
+    if (!this.isLongPress) {
+      return;
+    }
     event.stopPropagation(); // Verhindert, dass Karte geklickt wird
     const index = this.selectedCardIds.indexOf(id);
     if (index >= 0) {
       this.selectedCardIds.splice(index, 1);
     } else {
       this.selectedCardIds.push(id);
+    }
+    if (this.selectedCardIds.length == 0) {
+      this.isLongPress = false;
     }
   }
 
@@ -227,13 +236,9 @@ export class MediaListDetailsPage implements OnInit {
   }
 
   onLongPress(id: string) {
-    if (!this.isLongPress) {
-      this.isLongPress = true;
-    }
-
-    if (!this.selectedCardIds.includes(id)) {
-      this.selectedCardIds.push(id);
-    }
+    if (this.isLongPress) return;
+    this.isLongPress = true;
+    this.selectedCardIds.push(id);
   }
 
   exitSelection() {
@@ -241,16 +246,6 @@ export class MediaListDetailsPage implements OnInit {
     this.selectedCardIds = [];
   }
 
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent) {
-    if (this.isLongPress) {
-      const clickedElement = event.target as HTMLElement;
-
-      if (!clickedElement.closest('app-media-card')) {
-        this.exitSelection();
-      }
-    }
-  }
   async doRefresh(event: any) {
     const minTime = this.delay(1000);
     const maxTime = new Promise((resolve) => setTimeout(resolve, 5000));

@@ -1,4 +1,7 @@
+import { from } from 'rxjs';
+
 export type TradeItem = {
+  userImageUrl: string | null;
   id: string;
   created_at: string;
   mediaId: string;
@@ -32,4 +35,39 @@ type User = {
 type Author = {
   id: number;
   firstname: string;
+};
+
+export type Message = {
+  id: number;
+  created_at: string;
+  text: string;
+  tradeitem: TradeItem;
+  from_user: User;
+  to_user: User;
+  tradeitem_id: string;
+};
+
+type ChatMessage = {
+  from_id: string;
+  to_id: string;
+  text: string;
+  created_at: string;
+};
+
+export type Chat = {
+  tradeItemId: string;
+  tradeItemName: string;
+  from_user: User;
+  to_user: User;
+  messages: ChatMessage[];
+  picurl?: string | null;
+};
+
+export type newMessage = {
+  id: number;
+  created_at: string;
+  text: string;
+  tradeitem_id: string;
+  from_id: string;
+  to_id: string;
 };

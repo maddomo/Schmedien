@@ -1,14 +1,15 @@
 <ion-header>
   <ion-toolbar>
     <div class="user-info">
-      <img
-        class="user-pic"
-        [src]=""
-        alt="UserCover"
-        width="60px"
-        height="60px"
-      />
-      <ion-title>{{ user.username }}</ion-title>
+      <div class="user-avatar">
+        <ion-avatar slot="start">
+          <img [src]="profileImageUrl" alt="" class="profile-picture" />
+        </ion-avatar>
+      </div>
+      <ion-title
+        >{{ isMine(chat.from_user.id) ? chat.to_user.username :
+        chat.from_user.username }}</ion-title
+      >
     </div>
     <ion-buttons slot="end">
       <ion-button color="secondary" (click)="close()">Close</ion-button>
@@ -17,20 +18,11 @@
 </ion-header>
 
 <ion-content #content fullscreen="true" class="chat-content">
-  <ion-refresher
-    slot="fixed"
-    pullMin="60"
-    pullMax="120"
-    (ionRefresh)="null"
-    mode="ios"
-  >
-    <ion-refresher-content pullingIcon="arrow-down"> </ion-refresher-content>
-  </ion-refresher>
   <div class="chat-messages">
     @for (msg of messages; track msg.id) {
     <div
       class="chat-bubble"
-      [ngClass]="{ 'mine': msg.fromMe, 'theirs': !msg.fromMe }"
+      [ngClass]="isMine(msg.from_id) ? 'mine' : 'theirs'"
     >
       {{ msg.text }}
     </div>

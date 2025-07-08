@@ -2,7 +2,7 @@
   @if(!searchVisible){
   <ion-toolbar class="head">
     @if(!searchVisible){
-    <ion-title>Tauschanfragen</ion-title>
+    <ion-title>Tauschbörse</ion-title>
     }
     <ion-button slot="end" fill="clear" (click)="toggleSearchbar()">
       <ion-icon slot="icon-only" name="search" color="dark"></ion-icon>
@@ -22,12 +22,13 @@
   </ion-toolbar>
   }
 </ion-header>
+
 <ion-content [fullscreen]="true">
   <ion-refresher
     slot="fixed"
     pullMin="60"
     pullMax="120"
-    (ionRefresh)="null"
+    (ionRefresh)="doRefresh($event)"
     mode="ios"
   >
     <ion-refresher-content pullingIcon="arrow-down"> </ion-refresher-content>
@@ -44,7 +45,16 @@
       <ion-icon slot="start" name="filter-outline"></ion-icon>
       Filter
     </ion-button>
-    @for (tag of tagsList ; track tag){
+    @for (type of typesList ; track type){
+    <div class="tag type-tag">
+      {{ type }}
+      <ion-icon
+        name="close-circle-outline"
+        class="remove-icon"
+        (click)="removeType(type)"
+      ></ion-icon>
+    </div>
+    } @for (tag of tagsList ; track tag){
     <div class="tag">
       {{tag}}
       <ion-icon
@@ -107,13 +117,13 @@
               <ion-row class="accordion-row">
                 <!-- User Image -->
                 <ion-col size="2" class="user-pic-col">
-                  <img
-                    class="user-pic"
-                    [src]=""
-                    alt="UserCover"
-                    width="45px"
-                    height="45px"
-                  />
+                  <div class="custom-avatar">
+                    <img
+                      [src]="tradeItem.userImageUrl || 'https://avatar.iran.liara.run/public/boy?username=Ash'"
+                      alt=""
+                      class="profile-picture"
+                    />
+                  </div>
                 </ion-col>
 
                 <!-- User Info -->
@@ -126,7 +136,10 @@
 
                 <!-- Action Button -->
                 <ion-col size="4" class="action-button-col">
-                  <ion-button class="accordion-btn" (click)="null">
+                  <ion-button
+                    class="accordion-btn"
+                    (click)="openChat(tradeItem.id)"
+                  >
                     Anfrage <br />senden
                   </ion-button>
                 </ion-col>
@@ -140,11 +153,11 @@
     }
   </div>
   <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="custom-fab">
-    <ion-fab-button>
-      <ion-icon name="add" button (click)="uploadOffer()"></ion-icon>
+    <ion-fab-button (click)="uploadOffer()">
+      <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>
-  <div *ngIf="!session" class="session-overlay">
+  <div *ngIf="!user" class="session-overlay">
     <ion-card class="overlay-content">
       <h2>Bitte anmelden</h2>
       <p>Um fortzufahren, musst du angemeldet sein.</p>

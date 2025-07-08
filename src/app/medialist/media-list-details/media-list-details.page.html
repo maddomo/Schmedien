@@ -9,14 +9,14 @@
         <ion-icon slot="icon-only" name="share-social-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-    
+
     <ion-button slot="end" fill="clear" (click)="showSearchbarClick()">
       <ion-icon
         class="searchIcon"
         slot="icon-only"
         name="search"
         color="dark"
-        ></ion-icon>
+      ></ion-icon>
     </ion-button>
   </ion-toolbar>
   <ion-toolbar *ngIf="isLongPress">
@@ -27,7 +27,7 @@
     </ion-buttons>
     <ion-buttons slot="end">
       <ion-button (click)="deleteCard()">
-        <ion-icon name="trash"></ion-icon>
+        <ion-icon color="danger" name="trash"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -76,14 +76,13 @@
           >
             <app-media-card
               [card]="card"
-              (click)="isLongPress ? toggleSelection(card.id, $event) : goToCardDetail(card.id)"
+              (click)="goToCardDetail(card.id, $event)"
             ></app-media-card>
             <div *ngIf="isLongPress">
               <ion-icon
                 name="checkbox"
                 *ngIf="isSelected(card.id)"
                 class="select-box"
-                (click)="toggleSelection(card.id, $event)"
                 color="primary"
               ></ion-icon>
 
@@ -91,7 +90,6 @@
                 name="square-outline"
                 *ngIf="!isSelected(card.id)"
                 class="select-box"
-                (click)="toggleSelection(card.id, $event)"
                 color="medium"
               ></ion-icon>
             </div>

@@ -53,7 +53,6 @@ export class ImageService {
       .list('', { search: userId });
   }
   async getImageUrl(userId: string): Promise<string> {
-    // CHANGE TO ROYALTY FREE IMAGE
     let url = 'https://avatar.iran.liara.run/public/boy?username=Ash';
     await this.hasImage(userId).then((result) => {
       if (result.error) {

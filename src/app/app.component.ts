@@ -34,8 +34,9 @@ import {
   checkbox,
   squareOutline,
   arrowBack,
-  pencilSharp,
   swapHorizontal,
+  swapHorizontalOutline,
+  pencilSharp,
 } from 'ionicons/icons';
 
 @Component({
@@ -81,8 +82,9 @@ export class AppComponent implements OnInit {
       checkbox,
       squareOutline,
       arrowBack,
-      pencilSharp,
       swapHorizontal,
+      swapHorizontalOutline,
+      pencilSharp,
     });
   }
   async ngOnInit(): Promise<void> {

@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Chats</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <!-- Chat Overview -->
+    <ion-item *ngFor="let chat of chats" (click)="openChat(chat)" button>
+      <ion-label>
+        <ion-row>
+          <ion-col size="3">
+            <img
+              class="media-pic"
+              [src]="chat.picurl"
+              alt="MediaCover"
+              width="100%"
+              height="100%"
+            />
+          </ion-col>
+          <ion-col size="9">
+            <h2 class="chat-title">
+              {{ isMine(chat.from_user.id) ? chat.to_user.username :
+              chat.from_user.username}}
+            </h2>
+            <p class="message">
+              {{ chat.messages[chat.messages.length - 1].text }}
+            </p>
+            <p class="chat-date">
+              {{ chat.messages[chat.messages.length - 1].created_at | date:
+              'dd/MM/yy HH:mm' }}
+            </p>
+          </ion-col>
+        </ion-row>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
