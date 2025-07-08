@@ -74,7 +74,7 @@ export class TradeListPage implements OnInit {
   tradeList: TradeItem[] = [];
   filteredTradeList: TradeItem[] = [];
   mediaList: Medium[] = [];
-  tagsList: String[] = [];
+  tagsList: string[] = [];
   typesList: string[] = [];
   tagsFilteredTradeList: TradeItem[] = [];
 
@@ -223,17 +223,18 @@ export class TradeListPage implements OnInit {
       const selectedTags: string[] = data.tags || [];
       const selectedTypes: string[] = data.types || [];
 
-      if (selectedTags && selectedTags.length > 0) {
-        this.tagsFilteredTradeList = this.tradeList.filter((trade) =>
-          trade.Medium?.genre
-            .split(',')
-            .some((t: string) => selectedTags.includes(t.trim()))
-        );
-        this.filteredTradeList = this.tagsFilteredTradeList;
+      if (selectedTypes.length > 0 || selectedTags.length > 0) {
+        if (selectedTags && selectedTags.length > 0) {
+          this.filteredTradeList = this.tradeList.filter((trade) =>
+            trade.Medium?.genre
+              .split(',')
+              .some((t: string) => selectedTags.includes(t.trim()))
+          );
+          this.tagsFilteredTradeList = this.filteredTradeList;
+        }
         this.tagsList = selectedTags;
         this.typesList = selectedTypes;
-
-        this.filteredTradeList = this.tagsFilteredTradeList.filter((trade) => {
+        this.filteredTradeList = this.filteredTradeList.filter((trade) => {
           const tradeType = trade.Medium?.mediatype;
           const tradeGenres = (trade.Medium?.genre || '')
             .split(',')
@@ -247,6 +248,7 @@ export class TradeListPage implements OnInit {
 
           return matchesType && matchesTag;
         });
+        this.tagsFilteredTradeList = this.filteredTradeList;
       } else {
         this.filteredTradeList = this.tradeList;
         this.tagsList = [];
@@ -266,8 +268,8 @@ export class TradeListPage implements OnInit {
       this.filteredTradeList = this.tradeList;
       this.tagsFilteredTradeList = this.tradeList;
     } else {
-      this.tagsFilteredTradeList = this.tradeList.filter((card) => {
-        const cardGenres: string[] = (card.Medium?.genre || '')
+      this.tagsFilteredTradeList = this.tradeList.filter((trade) => {
+        const cardGenres: string[] = (trade.Medium?.genre || '')
           .split(',')
           .map((t: string) => t.trim());
 
@@ -277,13 +279,13 @@ export class TradeListPage implements OnInit {
 
         const matchesType =
           selectedTypes.length === 0 ||
-          selectedTypes.includes(card.Medium?.mediatype);
-
+          selectedTypes.includes(trade.Medium?.mediatype);
         return matchesTag && matchesType;
       });
       this.filteredTradeList = this.tagsFilteredTradeList;
     }
     this.searchVisible = false;
+    this.setMediaList();
   }
 
   toggleSearchbar() {
@@ -302,7 +304,7 @@ export class TradeListPage implements OnInit {
     if (query === '') {
       this.filteredTradeList = this.tradeList;
     }
-    this.filteredTradeList = this.tradeList.filter((tl) => {
+    this.filteredTradeList = this.tagsFilteredTradeList.filter((tl) => {
       const titleMatch = tl.Medium.title.toLowerCase().includes(query);
 
       const bodyMatch = tl.Medium.description
@@ -323,7 +325,7 @@ export class TradeListPage implements OnInit {
   cancelSearch() {
     this.searchVisible = !this.searchVisible;
 
-    this.filteredTradeList = this.tradeList;
+    this.filteredTradeList = this.tagsFilteredTradeList;
     if (this.#searchbar) {
       this.#searchbar.value = '';
     }
@@ -341,17 +343,34 @@ export class TradeListPage implements OnInit {
     this.tagsList = [];
     this.setMediaList();
   }
-  removeTags(tag: String) {
+  removeTags(tag: string) {
     this.tagsList = this.tagsList.filter((t) => t !== tag);
-    if (this.tagsList.length === 0) this.filteredTradeList = this.tradeList;
-    else {
-      this.filteredTradeList = this.tradeList.filter((trade) => {
-        const genres = trade.Medium.genre
+
+    const selectedTags = this.tagsList;
+    const selectedTypes = this.typesList;
+
+    if (this.tagsList.length === 0 && this.typesList.length === 0) {
+      this.filteredTradeList = this.tradeList;
+      this.tagsFilteredTradeList = this.tradeList;
+    } else {
+      this.tagsFilteredTradeList = this.tradeList.filter((trade) => {
+        const cardGenres: string[] = (trade.Medium?.genre || '')
           .split(',')
-          .map((genre) => genre.trim());
-        return genres.some((t) => this.tagsList.includes(t));
+          .map((t: string) => t.trim());
+
+        const matchesTag =
+          selectedTags.length === 0 ||
+          cardGenres.some((g: string) => selectedTags.includes(g));
+
+        const matchesType =
+          selectedTypes.length === 0 ||
+          selectedTypes.includes(trade.Medium?.mediatype);
+
+        return matchesTag && matchesType;
       });
+      this.filteredTradeList = this.tagsFilteredTradeList;
     }
+    this.searchVisible = false;
     this.setMediaList();
   }
   sort(sort_id: number) {

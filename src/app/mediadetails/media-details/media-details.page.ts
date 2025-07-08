@@ -11,9 +11,7 @@ import { AuthService } from 'src/app/supabase/auth.service';
 import { ReviewQueryService } from 'src/app/supabase/database-queries/review-query.service';
 import { ReviewCardComponent } from 'src/app/components/card/review-card/review-card.component';
 import { ListPopoverComponent } from 'src/app/components/popover/list-popover';
-
 import { Platform } from '@ionic/angular';
-
 import {
   IonContent,
   IonHeader,

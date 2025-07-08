@@ -1,6 +1,11 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>Chats</ion-title>
+    @if(isAndriod === false){
+      <ion-button fill="clear">
+        <ion-icon class="searchIcon" slot="icon-only" color="dark"></ion-icon>
+      </ion-button>
+    }
   </ion-toolbar>
 </ion-header>
 

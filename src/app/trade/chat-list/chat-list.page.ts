@@ -11,6 +11,8 @@ import {
   IonList,
   IonCol,
   IonRow,
+  IonButton,
+  IonIcon,
 } from '@ionic/angular/standalone';
 import type { Message, Chat, newMessage } from 'src/app/types';
 import { TradeQueryService } from 'src/app/supabase/database-queries/trade-query.service';
@@ -20,6 +22,7 @@ import { ModalController } from '@ionic/angular';
 import type { User } from '@supabase/supabase-js';
 import { AuthService } from 'src/app/supabase/auth.service';
 import { getChatKey } from '../chat-utils';
+import { Platform } from '@ionic/angular';
 
 @Component({
   selector: 'app-chat-list',
@@ -27,6 +30,8 @@ import { getChatKey } from '../chat-utils';
   styleUrls: ['./chat-list.page.scss'],
   standalone: true,
   imports: [
+    IonIcon,
+    IonButton,
     IonRow,
     IonCol,
     IonList,
@@ -45,14 +50,21 @@ export class ChatListPage implements OnInit {
   chats: Chat[] = [];
   user: User | null = null;
   private messagesSubscription: RealtimeChannel | null = null;
+  isAndriod: boolean = false;
 
   constructor(
     private tradeQueryService: TradeQueryService,
     private authService: AuthService,
-    private modalController: ModalController
+    private modalController: ModalController,
+    private platform: Platform
   ) {}
 
   ngOnInit() {
+    if (this.platform.is('android')) {
+      this.isAndriod = true;
+    } else {
+      this.isAndriod = false;
+    }
     this.loadMessages();
     this.subscribeToNewMessages();
     this.loadUserData();
