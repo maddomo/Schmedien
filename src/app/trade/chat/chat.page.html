@@ -17,22 +17,17 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content #content fullscreen="true" class="chat-content">
-  <div class="chat-messages">
-    @for (msg of messages; track msg.id) {
-    <div
-      class="chat-bubble"
-      [ngClass]="isMine(msg.from_id) ? 'mine' : 'theirs'"
-    >
-      {{ msg.text }}
+<ion-content fullscreen="true" class="chat-content">
+  <div class="chat-wrapper">
+    <div class="chat-messages">
+      @for (msg of messages; track msg.id) {
+        <div class="chat-bubble" [ngClass]="isMine(msg.from_id) ? 'mine' : 'theirs'">
+          {{ msg.text }}
+        </div>
+      }
     </div>
-    }
-  </div>
-</ion-content>
 
-<ion-footer>
-  <ion-toolbar>
-    <ion-item>
+    <div class="chat-input-bar">
       <ion-textarea
         #messageInput
         auto-grow="false"
@@ -41,12 +36,12 @@
         (keydown)="handleKeyDown($event)"
         placeholder="Schreibe eine Nachricht..."
         rows="3"
-        style="max-height: 12em; overflow-y: auto"
         class="chat-textarea"
       ></ion-textarea>
       <ion-button color="primary" class="text-btn" (click)="sendMessage()">
         <span class="text-in-btn">Senden</span>
       </ion-button>
-    </ion-item>
-  </ion-toolbar>
-</ion-footer>
+    </div>
+  </div>
+</ion-content>
+
