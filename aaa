@@ -1,0 +1,39 @@
+@startuml
+
+node "Ionic und Angular Frontend" {
+  [SupabaseJs-Client]
+}
+
+
+cloud {
+  frame "Supabase" {
+    [Auth]
+    [Storage Bucket]
+    [Realtime]
+    [Datenbank]
+    [Edge Functions]
+  }
+  database "PostgreSQL" {
+    folder "Auth-DB" {
+      [users]
+  }
+    folder "Anwendungs-Schema" {
+      [Messages]
+    }
+  }
+}
+
+
+
+[SupabaseJs-Client] --> [Datenbank]: Zugriff auf Daten
+[SupabaseJs-Client] --> [Edge Functions]
+[Datenbank] --> [PostgreSQL]
+[Auth] --> [Auth-Schema]
+[Auth] --> [Anwendungs-Schema]
+[Datenbank] --> [Auth]
+[SupabaseJs-Client] --> [Storage Bucket]
+[SupabaseJs-Client] --> [Realtime]: Zugriff mit RLS
+[Realtime] --> [Messages]
+
+
+@enduml
